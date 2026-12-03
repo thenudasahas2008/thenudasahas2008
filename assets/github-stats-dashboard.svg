@@ -267,7 +267,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', 
   </g>
   <text x="472" y="217" text-anchor="middle" font-size="12" font-weight="600" fill="#8B949E">days</text>
   <text x="574" y="162" font-size="19" font-weight="700" fill="#F0F6FC">Current streak</text>
-  <text class="fade-in-text" x="574" y="188" font-size="14" fill="#5EEAD4" font-weight="600">Dec 2</text>
+  <text class="fade-in-text" x="574" y="188" font-size="14" fill="#5EEAD4" font-weight="600">Dec 3</text>
   <text class="fade-in-text" x="574" y="216" font-size="13" fill="#8B949E">Matches the longest streak</text>
 
   <!-- Top Card 3: Longest Streak -->
