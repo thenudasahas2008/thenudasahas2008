@@ -321,7 +321,7 @@ def build_forensic_telemetry(
 
   <!-- Header -->
   <rect x="24" y="16" width="4" height="14" rx="1" fill="{CRIMSON}" />
-  <text x="36" y="27" class="mono" font-size="11" font-weight="700" fill="{TXT_WHITE}" letter-spacing="1.2">FORENSIC TELEMETRY LEDGER  //  LIVE GITHUB METRICS</text>
+  <text x="36" y="27" class="mono" font-size="11" font-weight="700" fill="{TXT_WHITE}" letter-spacing="1.2">GITHUB TELEMETRY  //  LIVE REPOSITORY METRICS</text>
   <circle class="pulse" cx="772" cy="23" r="3" fill="{CRIMSON_BRIGHT}" />
   <text x="936" y="27" text-anchor="end" class="mono" font-size="10" fill="{TXT_MUTED}">SYNC {synced}</text>
 
@@ -496,7 +496,7 @@ def build_evidence_timeline(events: list[dict[str, Any]], now: datetime) -> str:
 
   <!-- Header -->
   <rect x="24" y="16" width="4" height="14" rx="1" fill="{CRIMSON}" />
-  <text x="36" y="27" class="mono" font-size="11" font-weight="700" fill="{TXT_WHITE}" letter-spacing="1.2">CHAIN-OF-CUSTODY TIMELINE  //  RECENT PUBLIC ACTIVITY</text>
+  <text x="36" y="27" class="mono" font-size="11" font-weight="700" fill="{TXT_WHITE}" letter-spacing="1.2">LIVE EVENT STREAM  //  RECENT PUBLIC ACTIVITY</text>
   <circle class="pulse" cx="876" cy="23" r="3" fill="{CRIMSON_BRIGHT}" filter="url(#tGlow)" />
   <text x="936" y="27" text-anchor="end" class="mono" font-size="10" font-weight="600" fill="{CRIMSON_BRIGHT}">LIVE LOG</text>
 
