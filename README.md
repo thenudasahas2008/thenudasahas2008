@@ -50,7 +50,7 @@
 ## Live Telemetry
 
 <p align="center">
-  <img src="assets/cyber-interceptor-grid.svg?v=7" width="100%" alt="Sentinel-01 Animated 52-Week Contribution Matrix" />
+  <img src="assets/cyber-interceptor-grid.svg?v=8" width="100%" alt="Sentinel-01 Animated 52-Week Contribution Matrix" />
 </p>
 
 <p align="center">

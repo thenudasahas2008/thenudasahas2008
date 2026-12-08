@@ -257,8 +257,6 @@ def build_drone_matrix(weeks: list[dict[str, Any]], total: int, streak: dict[str
     step = cell + gap
     grid_x = 58.0
     grid_y = 74.0
-    grid_w = len(weeks) * step
-    grid_h = 7 * step - gap
 
     non_zero = sorted(
         d["contributionCount"]
@@ -282,26 +280,63 @@ def build_drone_matrix(weeks: list[dict[str, Any]], total: int, streak: dict[str
             return "#0284C7", "#38BDF8", False
         if c <= q3:
             return "#38BDF8", "#7DD3FC", True
-        return "#F43F5E", "#FDA4AF", True  # Peak bursts glow in Red-Team Crimson!
+        return "#F43F5E", "#FDA4AF", True
 
-    cells_svg = []
+    base_cells_svg = []
+    active_cells: list[dict[str, Any]] = []
     months_svg = []
     last_m = ""
+
     for wi, week in enumerate(weeks):
         x = grid_x + wi * step
         days = week["contributionDays"]
         if days:
             ml = datetime.strptime(days[0]["date"], "%Y-%m-%d").strftime("%b")
             if ml != last_m and (wi == 0 or wi < len(weeks) - 1):
-                months_svg.append(f'  <text x="{x:.1f}" y="62" class="mono" font-size="10" fill="{TXT_MUTED}">{ml}</text>')
+                months_svg.append(
+                    f'  <text x="{x:.1f}" y="62" class="mono" font-size="10" fill="{TXT_MUTED}">{ml}</text>'
+                )
                 last_m = ml
+
+        col_active = []
         for di, day in enumerate(days):
             y = grid_y + di * step
-            fill, brd, gl = style_for(day["contributionCount"])
-            flt = ' filter="url(#cGlow)"' if gl else ""
-            cells_svg.append(
-                f'  <rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2.8" fill="{fill}" stroke="{brd}" stroke-width="0.7"{flt} />'
+            # Always render the empty dark socket underneath so destroyed cells reveal an empty grid slot
+            base_cells_svg.append(
+                f'  <rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />'
             )
+            cnt = day["contributionCount"]
+            if cnt > 0:
+                fill, brd, gl = style_for(cnt)
+                col_active.append(
+                    {
+                        "wi": wi,
+                        "di": di,
+                        "x": x,
+                        "y": y,
+                        "cx": x + cell / 2.0,
+                        "cy": y + cell / 2.0,
+                        "fill": fill,
+                        "brd": brd,
+                        "glow": gl,
+                        "is_peak": cnt > q3,
+                    }
+                )
+        # Alternate top-down / bottom-up per active column for silky smooth 2D drone routing
+        if col_active:
+            if len(active_cells) % 2 == 1:
+                col_active.reverse()
+            active_cells.extend(col_active)
+
+    # Cap animated target sequence cleanly if user accumulates > 36 active days
+    if len(active_cells) > 36:
+        stride = len(active_cells) / 36.0
+        targets = [active_cells[int(i * stride)] for i in range(36)]
+        target_set = {(t["wi"], t["di"]) for t in targets}
+        passive_active = [c for c in active_cells if (c["wi"], c["di"]) not in target_set]
+    else:
+        targets = active_cells
+        passive_active = []
 
     day_svg = [
         f'  <text x="24" y="{grid_y + idx * step + 10.5:.1f}" class="mono" font-size="10" fill="{TXT_MUTED}">{lbl}</text>'
@@ -311,66 +346,194 @@ def build_drone_matrix(weeks: list[dict[str, Any]], total: int, streak: dict[str
     leg_cols = ["#0C1324", "#0B3654", "#0284C7", "#38BDF8", "#F43F5E"]
     leg_svg = [f'  <text x="774" y="222" class="mono" font-size="9.5" fill="{TXT_MUTED}">IDLE</text>']
     for i, col in enumerate(leg_cols):
-        leg_svg.append(f'  <rect x="{806 + i * 15}" y="212" width="11" height="11" rx="2.3" fill="{col}" stroke="#1E2C4A" stroke-width="0.7" />')
-    leg_svg.append(f'  <text x="888" y="222" class="mono" font-size="9.5" font-weight="700" fill="{CRIMSON}">PEAK</text>')
+        leg_svg.append(
+            f'  <rect x="{806 + i * 15}" y="212" width="11" height="11" rx="2.3" fill="{col}" stroke="#1E2C4A" stroke-width="0.7" />'
+        )
+    leg_svg.append(
+        f'  <text x="888" y="222" class="mono" font-size="9.5" font-weight="700" fill="{CRIMSON}">PEAK</text>'
+    )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 242" width="960" height="242" role="img" aria-label="Sentinel Drone 52-Week Activity Matrix">
+    # Build frame-locked synchronized animation timeline (all elements share total_dur)
+    n_t = len(targets)
+    standby_x = 124.0
+    standby_y = grid_y + 3 * step + cell / 2.0
+
+    css_rules: list[str] = []
+    active_rects_svg: list[str] = []
+    fx_svg: list[str] = []
+
+    # Render any passive active cells (only when >36 active days)
+    for c in passive_active:
+        flt = ' filter="url(#cGlow)"' if c["glow"] else ""
+        active_rects_svg.append(
+            f'  <rect x="{c["x"]:.1f}" y="{c["y"]:.1f}" width="{cell}" height="{cell}" rx="2.8" fill="{c["fill"]}" stroke="{c["brd"]}" stroke-width="0.7"{flt} />'
+        )
+
+    if n_t > 0:
+        total_dur = max(13.0, n_t * 0.62 + 3.2)
+        hunt_start_p = 6.0
+        hunt_end_p = 86.0
+        respawn_start_p = 93.0
+        slot_p = (hunt_end_p - hunt_start_p) / n_t
+
+        drone_kf: list[str] = [
+            f"      0% {{ transform: translate({standby_x:.1f}px, {standby_y:.1f}px); }}"
+        ]
+
+        for idx, t in enumerate(targets):
+            t_start = hunt_start_p + idx * slot_p
+            t_arrive = t_start + slot_p * 0.42
+            t_fire = t_start + slot_p * 0.54
+            t_hit = t_start + slot_p * 0.70
+            t_leave = t_start + slot_p * 0.94
+
+            # Hover cleanly 42px to the left of the target cell
+            hx = max(72.0, t["cx"] - 42.0)
+            hy = t["cy"]
+
+            drone_kf.append(f"      {t_arrive:.2f}% {{ transform: translate({hx:.1f}px, {hy:.1f}px); }}")
+            drone_kf.append(f"      {t_leave:.2f}% {{ transform: translate({hx:.1f}px, {hy:.1f}px); }}")
+
+            # 1) Active cell stays lit until t_hit, flashes bright, shrinks/vanishes, then recharges at respawn
+            flt = ' filter="url(#cGlow)"' if t["glow"] else ""
+            active_rects_svg.append(
+                f'  <rect class="tcell-{idx}" x="{t["x"]:.1f}" y="{t["y"]:.1f}" width="{cell}" height="{cell}" rx="2.8" '
+                f'fill="{t["fill"]}" stroke="{t["brd"]}" stroke-width="0.7"{flt} '
+                f'style="transform-origin: {t["cx"]:.1f}px {t["cy"]:.1f}px; animation: die-{idx} {total_dur:.2f}s linear infinite;" />'
+            )
+            t_flash = max(0.01, t_hit - 0.35)
+            t_gone = min(respawn_start_p - 0.5, t_hit + 0.95)
+            t_rev = min(99.2, respawn_start_p + (idx / max(n_t, 1)) * 4.5)
+            css_rules.append(
+                f"      @keyframes die-{idx} {{\n"
+                f"        0%, {t_flash:.2f}% {{ opacity: 1; fill: {t['fill']}; transform: scale(1); }}\n"
+                f"        {t_hit:.2f}% {{ opacity: 1; fill: #FFFFFF; transform: scale(1.3); }}\n"
+                f"        {t_gone:.2f}%, {t_rev - 0.4:.2f}% {{ opacity: 0; fill: {t['fill']}; transform: scale(0.15); }}\n"
+                f"        {t_rev + 1.2:.2f}%, 100% {{ opacity: 1; fill: {t['fill']}; transform: scale(1); }}\n"
+                f"      }}"
+            )
+
+            # 2) Crisp Plasma Bolt firing from drone nose (hx + 16, hy) into target (t["cx"], t["cy"])
+            bolt_col = CRIMSON if t["is_peak"] else CYAN_BRIGHT
+            bx_start = hx + 15.0
+            bx_end = t["cx"] - 4.0
+            fx_svg.append(
+                f'  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="{bolt_col}" filter="url(#cGlow)" '
+                f'style="animation: bolt-{idx} {total_dur:.2f}s linear infinite;" />'
+            )
+            css_rules.append(
+                f"      @keyframes bolt-{idx} {{\n"
+                f"        0%, {max(0.0, t_fire - 0.15):.2f}% {{ opacity: 0; transform: translate({bx_start:.1f}px, {hy:.1f}px) scaleX(0.4); }}\n"
+                f"        {t_fire:.2f}% {{ opacity: 1; transform: translate({bx_start:.1f}px, {hy:.1f}px) scaleX(1.1); }}\n"
+                f"        {t_hit:.2f}% {{ opacity: 1; transform: translate({bx_end:.1f}px, {hy:.1f}px) scaleX(0.8); }}\n"
+                f"        {min(99.9, t_hit + 0.35):.2f}%, 100% {{ opacity: 0; transform: translate({bx_end:.1f}px, {hy:.1f}px) scaleX(0.2); }}\n"
+                f"      }}"
+            )
+
+            # 3) Impact Shockwave Ring + 4 Micro-Sparks bursting at exact target center (cx, cy)
+            ring_col = CRIMSON if t["is_peak"] else CYAN_BRIGHT
+            t_boom_end = min(99.5, t_hit + 2.2)
+            fx_svg.append(
+                f'  <g transform="translate({t["cx"]:.1f}, {t["cy"]:.1f})">\n'
+                f'    <circle cx="0" cy="0" r="10" fill="none" stroke="{ring_col}" stroke-width="2" filter="url(#cGlow)" '
+                f'style="animation: boom-{idx} {total_dur:.2f}s ease-out infinite;" />\n'
+                f'    <g style="animation: spk-{idx} {total_dur:.2f}s ease-out infinite;">\n'
+                f'      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="{TXT_WHITE}" stroke-width="1.4" stroke-linecap="round" />\n'
+                f'      <line x1="10" y1="-10" x2="5" y2="-5" stroke="{ring_col}" stroke-width="1.4" stroke-linecap="round" />\n'
+                f'      <line x1="-10" y1="10" x2="-5" y2="5" stroke="{ring_col}" stroke-width="1.4" stroke-linecap="round" />\n'
+                f'      <line x1="10" y1="10" x2="5" y2="5" stroke="{TXT_WHITE}" stroke-width="1.4" stroke-linecap="round" />\n'
+                f'    </g>\n'
+                f'  </g>'
+            )
+            css_rules.append(
+                f"      @keyframes boom-{idx} {{\n"
+                f"        0%, {max(0.0, t_hit - 0.1):.2f}% {{ opacity: 0; transform: scale(0.2); }}\n"
+                f"        {t_hit + 0.15:.2f}% {{ opacity: 1; transform: scale(0.65); }}\n"
+                f"        {t_boom_end:.2f}%, 100% {{ opacity: 0; transform: scale(1.75); }}\n"
+                f"      }}\n"
+                f"      @keyframes spk-{idx} {{\n"
+                f"        0%, {max(0.0, t_hit - 0.1):.2f}% {{ opacity: 0; transform: scale(0.3); }}\n"
+                f"        {t_hit + 0.2:.2f}% {{ opacity: 1; transform: scale(0.85); }}\n"
+                f"        {t_boom_end:.2f}%, 100% {{ opacity: 0; transform: scale(1.55); }}\n"
+                f"      }}"
+            )
+
+        drone_kf.append(f"      92.50%, 100% {{ transform: translate({standby_x:.1f}px, {standby_y:.1f}px); }}")
+        drone_anim_css = (
+            f"      .sentinel-drone {{ animation: droneHunt {total_dur:.2f}s linear infinite; }}\n"
+            f"      @keyframes droneHunt {{\n"
+            + "\n".join(drone_kf)
+            + "\n      }"
+        )
+    else:
+        drone_anim_css = (
+            f"      .sentinel-drone {{ transform: translate({standby_x:.1f}px, {standby_y:.1f}px); }}"
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 242" width="960" height="242" role="img" aria-label="Sentinel-01 Contribution Interceptor Matrix">
   <defs>
     <linearGradient id="dmBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#091122" />
       <stop offset="100%" stop-color="#050811" />
     </linearGradient>
-    <linearGradient id="coneGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{CRIMSON}" stop-opacity="0.34" />
-      <stop offset="70%" stop-color="{CYAN}" stop-opacity="0.10" />
+    <linearGradient id="hullGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0D182E" />
+      <stop offset="100%" stop-color="#1D3354" />
+    </linearGradient>
+    <linearGradient id="thrusterGrad" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="{CYAN_BRIGHT}" stop-opacity="0.95" />
+      <stop offset="60%" stop-color="{CYAN}" stop-opacity="0.4" />
       <stop offset="100%" stop-color="{CYAN}" stop-opacity="0" />
     </linearGradient>
-    <filter id="cGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="2.1" result="b" />
+    <filter id="cGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2" result="b" />
       <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
     </filter>
-    <clipPath id="dmClip">
-      <rect x="48" y="44" width="880" height="154" />
-    </clipPath>
     <style>
       .mono {{ font-family: {FONT_MONO}; }}
-      .patrol {{ animation: dronePatrol 14s ease-in-out infinite; }}
-      @keyframes dronePatrol {{
-        0% {{ transform: translateX(0px); }}
-        50% {{ transform: translateX(780px); }}
-        100% {{ transform: translateX(0px); }}
+      .thruster {{ animation: thrustPulse 0.35s ease-in-out infinite; }}
+      @keyframes thrustPulse {{
+        0%, 100% {{ opacity: 0.95; transform: scaleX(1); }}
+        50% {{ opacity: 0.55; transform: scaleX(0.72); }}
       }}
+{drone_anim_css}
+{chr(10).join(css_rules)}
     </style>
   </defs>
 
   <rect x="0.5" y="0.5" width="959" height="241" rx="14" fill="url(#dmBg)" stroke="{BORDER}" stroke-width="1" />
 
   <rect x="24" y="18" width="4" height="15" rx="2" fill="{CYAN}" />
-  <text x="36" y="30" class="mono" font-size="11.5" font-weight="700" fill="{TXT_WHITE}" letter-spacing="1.2">SENTINEL-01  //  52-WEEK LIVE CONTRIBUTION MATRIX</text>
-  <text x="936" y="30" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="{CYAN_BRIGHT}" letter-spacing="0.8">AUTONOMOUS SCANNER [52W GRID]</text>
+  <text x="36" y="30" class="mono" font-size="11.5" font-weight="700" fill="{TXT_WHITE}" letter-spacing="1.2">SENTINEL-01  //  CONTRIBUTION INTERCEPTOR MATRIX</text>
+  <text x="936" y="30" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="{CYAN_BRIGHT}" letter-spacing="0.8">LIVE TARGET LOCK [{n_t} NODES]</text>
 
 {chr(10).join(months_svg)}
 {chr(10).join(day_svg)}
-{chr(10).join(cells_svg)}
 
-  <!-- Autonomous Cyber-Sentinel Stealth Drone Patrolling Grid -->
-  <g clip-path="url(#dmClip)">
-    <g class="patrol">
-      <!-- Downward Volumetric Scanning Cone -->
-      <polygon points="88,78 52,190 124,190" fill="url(#coneGrad)" />
-      <line x1="88" y1="78" x2="88" y2="190" stroke="{CRIMSON}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.75" />
+  <!-- Base Empty Grid Sockets -->
+{chr(10).join(base_cells_svg)}
 
-      <!-- Sleek Diamond-Wing Stealth Drone -->
-      <polygon points="88,64 106,72 88,80 70,72" fill="#0F1B33" stroke="{CYAN_BRIGHT}" stroke-width="1.5" filter="url(#cGlow)" />
-      <polygon points="88,68 97,72 88,76 79,72" fill="{CYAN_DIM}" />
-      <circle cx="88" cy="72" r="2.6" fill="{CRIMSON}" filter="url(#cGlow)" />
-      <circle cx="70" cy="72" r="1.8" fill="{CYAN_BRIGHT}" />
-      <circle cx="106" cy="72" r="1.8" fill="{CYAN_BRIGHT}" />
-    </g>
+  <!-- Destructible Active Contribution Nodes -->
+{chr(10).join(active_rects_svg)}
+
+  <!-- Synchronized Plasma Bolts & Shockwave Detonations -->
+{chr(10).join(fx_svg)}
+
+  <!-- Sleek Stealth Cyber-Interceptor Drone (No red vertical line) -->
+  <g class="sentinel-drone">
+    <!-- Dual Plasma Thruster Plumes -->
+    <polygon class="thruster" points="-12,-3.5 -27,0 -12,3.5" fill="url(#thrusterGrad)" style="transform-origin: -12px 0px;" />
+    <!-- Outer Swept Stealth Wings -->
+    <polygon points="16,0 -4,-10 -14,-6 -8,0 -14,6 -4,10" fill="url(#hullGrad)" stroke="{CYAN_BRIGHT}" stroke-width="1.35" stroke-linejoin="round" filter="url(#cGlow)" />
+    <!-- Inner Cockpit Ridge -->
+    <polygon points="10,0 -2,-4.2 -6,0 -2,4.2" fill="#081529" stroke="{CYAN}" stroke-width="0.9" />
+    <!-- Glowing Crimson Sensor Core & Cannon Tip -->
+    <circle cx="1.5" cy="0" r="2.1" fill="{CRIMSON}" filter="url(#cGlow)" />
+    <circle cx="16" cy="0" r="1.5" fill="{TXT_WHITE}" />
   </g>
 
   <line x1="24" y1="201" x2="936" y2="201" stroke="{BORDER_DIM}" stroke-width="1" />
-  <text x="24" y="222" class="mono" font-size="10.5" fill="{TXT_SLATE}">CONTRIBUTIONS: <tspan fill="{TXT_WHITE}" font-weight="700">{total:,}</tspan>   •   ACTIVE DAYS: <tspan fill="{TXT_WHITE}" font-weight="700">{streak['active_days']}</tspan>   •   PEAK BURST: <tspan fill="{CRIMSON}" font-weight="700">{streak['peak_day']}</tspan>   •   BEST STREAK: <tspan fill="{CYAN_BRIGHT}" font-weight="700">{streak['longest_len']}d</tspan></text>
+  <text x="24" y="222" class="mono" font-size="10.5" fill="{TXT_SLATE}">CONTRIBUTIONS: <tspan fill="{TXT_WHITE}" font-weight="700">{total:,}</tspan>   •   TARGETS: <tspan fill="{CYAN_BRIGHT}" font-weight="700">{n_t}</tspan>   •   PEAK BURST: <tspan fill="{CRIMSON}" font-weight="700">{streak['peak_day']}</tspan>   •   BEST STREAK: <tspan fill="{TXT_WHITE}" font-weight="700">{streak['longest_len']}d</tspan></text>
 {chr(10).join(leg_svg)}
 </svg>
 '''

@@ -1,28 +1,513 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 242" width="960" height="242" role="img" aria-label="Sentinel Drone 52-Week Activity Matrix">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 242" width="960" height="242" role="img" aria-label="Sentinel-01 Contribution Interceptor Matrix">
   <defs>
     <linearGradient id="dmBg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#091122" />
       <stop offset="100%" stop-color="#050811" />
     </linearGradient>
-    <linearGradient id="coneGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.34" />
-      <stop offset="70%" stop-color="#38BDF8" stop-opacity="0.10" />
+    <linearGradient id="hullGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0D182E" />
+      <stop offset="100%" stop-color="#1D3354" />
+    </linearGradient>
+    <linearGradient id="thrusterGrad" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.95" />
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.4" />
       <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
     </linearGradient>
-    <filter id="cGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="2.1" result="b" />
+    <filter id="cGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2" result="b" />
       <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
     </filter>
-    <clipPath id="dmClip">
-      <rect x="48" y="44" width="880" height="154" />
-    </clipPath>
     <style>
       .mono { font-family: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
-      .patrol { animation: dronePatrol 14s ease-in-out infinite; }
-      @keyframes dronePatrol {
-        0% { transform: translateX(0px); }
-        50% { transform: translateX(780px); }
-        100% { transform: translateX(0px); }
+      .thruster { animation: thrustPulse 0.35s ease-in-out infinite; }
+      @keyframes thrustPulse {
+        0%, 100% { opacity: 0.95; transform: scaleX(1); }
+        50% { opacity: 0.55; transform: scaleX(0.72); }
+      }
+      .sentinel-drone { animation: droneHunt 15.60s linear infinite; }
+      @keyframes droneHunt {
+      0% { transform: translate(124.0px, 130.0px); }
+      7.68% { transform: translate(732.0px, 163.0px); }
+      9.76% { transform: translate(732.0px, 163.0px); }
+      11.68% { transform: translate(748.5px, 130.0px); }
+      13.76% { transform: translate(748.5px, 130.0px); }
+      15.68% { transform: translate(781.5px, 97.0px); }
+      17.76% { transform: translate(781.5px, 97.0px); }
+      19.68% { transform: translate(781.5px, 113.5px); }
+      21.76% { transform: translate(781.5px, 113.5px); }
+      23.68% { transform: translate(781.5px, 130.0px); }
+      25.76% { transform: translate(781.5px, 130.0px); }
+      27.68% { transform: translate(781.5px, 179.5px); }
+      29.76% { transform: translate(781.5px, 179.5px); }
+      31.68% { transform: translate(798.0px, 113.5px); }
+      33.76% { transform: translate(798.0px, 113.5px); }
+      35.68% { transform: translate(798.0px, 179.5px); }
+      37.76% { transform: translate(798.0px, 179.5px); }
+      39.68% { transform: translate(814.5px, 80.5px); }
+      41.76% { transform: translate(814.5px, 80.5px); }
+      43.68% { transform: translate(814.5px, 97.0px); }
+      45.76% { transform: translate(814.5px, 97.0px); }
+      47.68% { transform: translate(814.5px, 113.5px); }
+      49.76% { transform: translate(814.5px, 113.5px); }
+      51.68% { transform: translate(814.5px, 146.5px); }
+      53.76% { transform: translate(814.5px, 146.5px); }
+      55.68% { transform: translate(814.5px, 163.0px); }
+      57.76% { transform: translate(814.5px, 163.0px); }
+      59.68% { transform: translate(814.5px, 179.5px); }
+      61.76% { transform: translate(814.5px, 179.5px); }
+      63.68% { transform: translate(831.0px, 80.5px); }
+      65.76% { transform: translate(831.0px, 80.5px); }
+      67.68% { transform: translate(831.0px, 146.5px); }
+      69.76% { transform: translate(831.0px, 146.5px); }
+      71.68% { transform: translate(847.5px, 163.0px); }
+      73.76% { transform: translate(847.5px, 163.0px); }
+      75.68% { transform: translate(864.0px, 113.5px); }
+      77.76% { transform: translate(864.0px, 113.5px); }
+      79.68% { transform: translate(864.0px, 97.0px); }
+      81.76% { transform: translate(864.0px, 97.0px); }
+      83.68% { transform: translate(864.0px, 80.5px); }
+      85.76% { transform: translate(864.0px, 80.5px); }
+      92.50%, 100% { transform: translate(124.0px, 130.0px); }
+      }
+      @keyframes die-0 {
+        0%, 8.45% { opacity: 1; fill: #0284C7; transform: scale(1); }
+        8.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        9.75%, 92.60% { opacity: 0; fill: #0284C7; transform: scale(0.15); }
+        94.20%, 100% { opacity: 1; fill: #0284C7; transform: scale(1); }
+      }
+      @keyframes bolt-0 {
+        0%, 8.01% { opacity: 0; transform: translate(747.0px, 163.0px) scaleX(0.4); }
+        8.16% { opacity: 1; transform: translate(747.0px, 163.0px) scaleX(1.1); }
+        8.80% { opacity: 1; transform: translate(770.0px, 163.0px) scaleX(0.8); }
+        9.15%, 100% { opacity: 0; transform: translate(770.0px, 163.0px) scaleX(0.2); }
+      }
+      @keyframes boom-0 {
+        0%, 8.70% { opacity: 0; transform: scale(0.2); }
+        8.95% { opacity: 1; transform: scale(0.65); }
+        11.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-0 {
+        0%, 8.70% { opacity: 0; transform: scale(0.3); }
+        9.00% { opacity: 1; transform: scale(0.85); }
+        11.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-1 {
+        0%, 12.45% { opacity: 1; fill: #38BDF8; transform: scale(1); }
+        12.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        13.75%, 92.82% { opacity: 0; fill: #38BDF8; transform: scale(0.15); }
+        94.42%, 100% { opacity: 1; fill: #38BDF8; transform: scale(1); }
+      }
+      @keyframes bolt-1 {
+        0%, 12.01% { opacity: 0; transform: translate(763.5px, 130.0px) scaleX(0.4); }
+        12.16% { opacity: 1; transform: translate(763.5px, 130.0px) scaleX(1.1); }
+        12.80% { opacity: 1; transform: translate(786.5px, 130.0px) scaleX(0.8); }
+        13.15%, 100% { opacity: 0; transform: translate(786.5px, 130.0px) scaleX(0.2); }
+      }
+      @keyframes boom-1 {
+        0%, 12.70% { opacity: 0; transform: scale(0.2); }
+        12.95% { opacity: 1; transform: scale(0.65); }
+        15.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-1 {
+        0%, 12.70% { opacity: 0; transform: scale(0.3); }
+        13.00% { opacity: 1; transform: scale(0.85); }
+        15.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-2 {
+        0%, 16.45% { opacity: 1; fill: #38BDF8; transform: scale(1); }
+        16.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        17.75%, 93.05% { opacity: 0; fill: #38BDF8; transform: scale(0.15); }
+        94.65%, 100% { opacity: 1; fill: #38BDF8; transform: scale(1); }
+      }
+      @keyframes bolt-2 {
+        0%, 16.01% { opacity: 0; transform: translate(796.5px, 97.0px) scaleX(0.4); }
+        16.16% { opacity: 1; transform: translate(796.5px, 97.0px) scaleX(1.1); }
+        16.80% { opacity: 1; transform: translate(819.5px, 97.0px) scaleX(0.8); }
+        17.15%, 100% { opacity: 0; transform: translate(819.5px, 97.0px) scaleX(0.2); }
+      }
+      @keyframes boom-2 {
+        0%, 16.70% { opacity: 0; transform: scale(0.2); }
+        16.95% { opacity: 1; transform: scale(0.65); }
+        19.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-2 {
+        0%, 16.70% { opacity: 0; transform: scale(0.3); }
+        17.00% { opacity: 1; transform: scale(0.85); }
+        19.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-3 {
+        0%, 20.45% { opacity: 1; fill: #0B3654; transform: scale(1); }
+        20.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        21.75%, 93.27% { opacity: 0; fill: #0B3654; transform: scale(0.15); }
+        94.88%, 100% { opacity: 1; fill: #0B3654; transform: scale(1); }
+      }
+      @keyframes bolt-3 {
+        0%, 20.01% { opacity: 0; transform: translate(796.5px, 113.5px) scaleX(0.4); }
+        20.16% { opacity: 1; transform: translate(796.5px, 113.5px) scaleX(1.1); }
+        20.80% { opacity: 1; transform: translate(819.5px, 113.5px) scaleX(0.8); }
+        21.15%, 100% { opacity: 0; transform: translate(819.5px, 113.5px) scaleX(0.2); }
+      }
+      @keyframes boom-3 {
+        0%, 20.70% { opacity: 0; transform: scale(0.2); }
+        20.95% { opacity: 1; transform: scale(0.65); }
+        23.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-3 {
+        0%, 20.70% { opacity: 0; transform: scale(0.3); }
+        21.00% { opacity: 1; transform: scale(0.85); }
+        23.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-4 {
+        0%, 24.45% { opacity: 1; fill: #0B3654; transform: scale(1); }
+        24.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        25.75%, 93.50% { opacity: 0; fill: #0B3654; transform: scale(0.15); }
+        95.10%, 100% { opacity: 1; fill: #0B3654; transform: scale(1); }
+      }
+      @keyframes bolt-4 {
+        0%, 24.01% { opacity: 0; transform: translate(796.5px, 130.0px) scaleX(0.4); }
+        24.16% { opacity: 1; transform: translate(796.5px, 130.0px) scaleX(1.1); }
+        24.80% { opacity: 1; transform: translate(819.5px, 130.0px) scaleX(0.8); }
+        25.15%, 100% { opacity: 0; transform: translate(819.5px, 130.0px) scaleX(0.2); }
+      }
+      @keyframes boom-4 {
+        0%, 24.70% { opacity: 0; transform: scale(0.2); }
+        24.95% { opacity: 1; transform: scale(0.65); }
+        27.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-4 {
+        0%, 24.70% { opacity: 0; transform: scale(0.3); }
+        25.00% { opacity: 1; transform: scale(0.85); }
+        27.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-5 {
+        0%, 28.45% { opacity: 1; fill: #0284C7; transform: scale(1); }
+        28.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        29.75%, 93.72% { opacity: 0; fill: #0284C7; transform: scale(0.15); }
+        95.33%, 100% { opacity: 1; fill: #0284C7; transform: scale(1); }
+      }
+      @keyframes bolt-5 {
+        0%, 28.01% { opacity: 0; transform: translate(796.5px, 179.5px) scaleX(0.4); }
+        28.16% { opacity: 1; transform: translate(796.5px, 179.5px) scaleX(1.1); }
+        28.80% { opacity: 1; transform: translate(819.5px, 179.5px) scaleX(0.8); }
+        29.15%, 100% { opacity: 0; transform: translate(819.5px, 179.5px) scaleX(0.2); }
+      }
+      @keyframes boom-5 {
+        0%, 28.70% { opacity: 0; transform: scale(0.2); }
+        28.95% { opacity: 1; transform: scale(0.65); }
+        31.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-5 {
+        0%, 28.70% { opacity: 0; transform: scale(0.3); }
+        29.00% { opacity: 1; transform: scale(0.85); }
+        31.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-6 {
+        0%, 32.45% { opacity: 1; fill: #0B3654; transform: scale(1); }
+        32.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        33.75%, 93.95% { opacity: 0; fill: #0B3654; transform: scale(0.15); }
+        95.55%, 100% { opacity: 1; fill: #0B3654; transform: scale(1); }
+      }
+      @keyframes bolt-6 {
+        0%, 32.01% { opacity: 0; transform: translate(813.0px, 113.5px) scaleX(0.4); }
+        32.16% { opacity: 1; transform: translate(813.0px, 113.5px) scaleX(1.1); }
+        32.80% { opacity: 1; transform: translate(836.0px, 113.5px) scaleX(0.8); }
+        33.15%, 100% { opacity: 0; transform: translate(836.0px, 113.5px) scaleX(0.2); }
+      }
+      @keyframes boom-6 {
+        0%, 32.70% { opacity: 0; transform: scale(0.2); }
+        32.95% { opacity: 1; transform: scale(0.65); }
+        35.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-6 {
+        0%, 32.70% { opacity: 0; transform: scale(0.3); }
+        33.00% { opacity: 1; transform: scale(0.85); }
+        35.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-7 {
+        0%, 36.45% { opacity: 1; fill: #F43F5E; transform: scale(1); }
+        36.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        37.75%, 94.17% { opacity: 0; fill: #F43F5E; transform: scale(0.15); }
+        95.78%, 100% { opacity: 1; fill: #F43F5E; transform: scale(1); }
+      }
+      @keyframes bolt-7 {
+        0%, 36.01% { opacity: 0; transform: translate(813.0px, 179.5px) scaleX(0.4); }
+        36.16% { opacity: 1; transform: translate(813.0px, 179.5px) scaleX(1.1); }
+        36.80% { opacity: 1; transform: translate(836.0px, 179.5px) scaleX(0.8); }
+        37.15%, 100% { opacity: 0; transform: translate(836.0px, 179.5px) scaleX(0.2); }
+      }
+      @keyframes boom-7 {
+        0%, 36.70% { opacity: 0; transform: scale(0.2); }
+        36.95% { opacity: 1; transform: scale(0.65); }
+        39.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-7 {
+        0%, 36.70% { opacity: 0; transform: scale(0.3); }
+        37.00% { opacity: 1; transform: scale(0.85); }
+        39.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-8 {
+        0%, 40.45% { opacity: 1; fill: #0B3654; transform: scale(1); }
+        40.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        41.75%, 94.40% { opacity: 0; fill: #0B3654; transform: scale(0.15); }
+        96.00%, 100% { opacity: 1; fill: #0B3654; transform: scale(1); }
+      }
+      @keyframes bolt-8 {
+        0%, 40.01% { opacity: 0; transform: translate(829.5px, 80.5px) scaleX(0.4); }
+        40.16% { opacity: 1; transform: translate(829.5px, 80.5px) scaleX(1.1); }
+        40.80% { opacity: 1; transform: translate(852.5px, 80.5px) scaleX(0.8); }
+        41.15%, 100% { opacity: 0; transform: translate(852.5px, 80.5px) scaleX(0.2); }
+      }
+      @keyframes boom-8 {
+        0%, 40.70% { opacity: 0; transform: scale(0.2); }
+        40.95% { opacity: 1; transform: scale(0.65); }
+        43.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-8 {
+        0%, 40.70% { opacity: 0; transform: scale(0.3); }
+        41.00% { opacity: 1; transform: scale(0.85); }
+        43.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-9 {
+        0%, 44.45% { opacity: 1; fill: #0284C7; transform: scale(1); }
+        44.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        45.75%, 94.62% { opacity: 0; fill: #0284C7; transform: scale(0.15); }
+        96.23%, 100% { opacity: 1; fill: #0284C7; transform: scale(1); }
+      }
+      @keyframes bolt-9 {
+        0%, 44.01% { opacity: 0; transform: translate(829.5px, 97.0px) scaleX(0.4); }
+        44.16% { opacity: 1; transform: translate(829.5px, 97.0px) scaleX(1.1); }
+        44.80% { opacity: 1; transform: translate(852.5px, 97.0px) scaleX(0.8); }
+        45.15%, 100% { opacity: 0; transform: translate(852.5px, 97.0px) scaleX(0.2); }
+      }
+      @keyframes boom-9 {
+        0%, 44.70% { opacity: 0; transform: scale(0.2); }
+        44.95% { opacity: 1; transform: scale(0.65); }
+        47.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-9 {
+        0%, 44.70% { opacity: 0; transform: scale(0.3); }
+        45.00% { opacity: 1; transform: scale(0.85); }
+        47.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-10 {
+        0%, 48.45% { opacity: 1; fill: #38BDF8; transform: scale(1); }
+        48.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        49.75%, 94.85% { opacity: 0; fill: #38BDF8; transform: scale(0.15); }
+        96.45%, 100% { opacity: 1; fill: #38BDF8; transform: scale(1); }
+      }
+      @keyframes bolt-10 {
+        0%, 48.01% { opacity: 0; transform: translate(829.5px, 113.5px) scaleX(0.4); }
+        48.16% { opacity: 1; transform: translate(829.5px, 113.5px) scaleX(1.1); }
+        48.80% { opacity: 1; transform: translate(852.5px, 113.5px) scaleX(0.8); }
+        49.15%, 100% { opacity: 0; transform: translate(852.5px, 113.5px) scaleX(0.2); }
+      }
+      @keyframes boom-10 {
+        0%, 48.70% { opacity: 0; transform: scale(0.2); }
+        48.95% { opacity: 1; transform: scale(0.65); }
+        51.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-10 {
+        0%, 48.70% { opacity: 0; transform: scale(0.3); }
+        49.00% { opacity: 1; transform: scale(0.85); }
+        51.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-11 {
+        0%, 52.45% { opacity: 1; fill: #F43F5E; transform: scale(1); }
+        52.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        53.75%, 95.07% { opacity: 0; fill: #F43F5E; transform: scale(0.15); }
+        96.67%, 100% { opacity: 1; fill: #F43F5E; transform: scale(1); }
+      }
+      @keyframes bolt-11 {
+        0%, 52.01% { opacity: 0; transform: translate(829.5px, 146.5px) scaleX(0.4); }
+        52.16% { opacity: 1; transform: translate(829.5px, 146.5px) scaleX(1.1); }
+        52.80% { opacity: 1; transform: translate(852.5px, 146.5px) scaleX(0.8); }
+        53.15%, 100% { opacity: 0; transform: translate(852.5px, 146.5px) scaleX(0.2); }
+      }
+      @keyframes boom-11 {
+        0%, 52.70% { opacity: 0; transform: scale(0.2); }
+        52.95% { opacity: 1; transform: scale(0.65); }
+        55.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-11 {
+        0%, 52.70% { opacity: 0; transform: scale(0.3); }
+        53.00% { opacity: 1; transform: scale(0.85); }
+        55.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-12 {
+        0%, 56.45% { opacity: 1; fill: #F43F5E; transform: scale(1); }
+        56.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        57.75%, 95.30% { opacity: 0; fill: #F43F5E; transform: scale(0.15); }
+        96.90%, 100% { opacity: 1; fill: #F43F5E; transform: scale(1); }
+      }
+      @keyframes bolt-12 {
+        0%, 56.01% { opacity: 0; transform: translate(829.5px, 163.0px) scaleX(0.4); }
+        56.16% { opacity: 1; transform: translate(829.5px, 163.0px) scaleX(1.1); }
+        56.80% { opacity: 1; transform: translate(852.5px, 163.0px) scaleX(0.8); }
+        57.15%, 100% { opacity: 0; transform: translate(852.5px, 163.0px) scaleX(0.2); }
+      }
+      @keyframes boom-12 {
+        0%, 56.70% { opacity: 0; transform: scale(0.2); }
+        56.95% { opacity: 1; transform: scale(0.65); }
+        59.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-12 {
+        0%, 56.70% { opacity: 0; transform: scale(0.3); }
+        57.00% { opacity: 1; transform: scale(0.85); }
+        59.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-13 {
+        0%, 60.45% { opacity: 1; fill: #38BDF8; transform: scale(1); }
+        60.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        61.75%, 95.52% { opacity: 0; fill: #38BDF8; transform: scale(0.15); }
+        97.12%, 100% { opacity: 1; fill: #38BDF8; transform: scale(1); }
+      }
+      @keyframes bolt-13 {
+        0%, 60.01% { opacity: 0; transform: translate(829.5px, 179.5px) scaleX(0.4); }
+        60.16% { opacity: 1; transform: translate(829.5px, 179.5px) scaleX(1.1); }
+        60.80% { opacity: 1; transform: translate(852.5px, 179.5px) scaleX(0.8); }
+        61.15%, 100% { opacity: 0; transform: translate(852.5px, 179.5px) scaleX(0.2); }
+      }
+      @keyframes boom-13 {
+        0%, 60.70% { opacity: 0; transform: scale(0.2); }
+        60.95% { opacity: 1; transform: scale(0.65); }
+        63.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-13 {
+        0%, 60.70% { opacity: 0; transform: scale(0.3); }
+        61.00% { opacity: 1; transform: scale(0.85); }
+        63.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-14 {
+        0%, 64.45% { opacity: 1; fill: #0B3654; transform: scale(1); }
+        64.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        65.75%, 95.75% { opacity: 0; fill: #0B3654; transform: scale(0.15); }
+        97.35%, 100% { opacity: 1; fill: #0B3654; transform: scale(1); }
+      }
+      @keyframes bolt-14 {
+        0%, 64.01% { opacity: 0; transform: translate(846.0px, 80.5px) scaleX(0.4); }
+        64.16% { opacity: 1; transform: translate(846.0px, 80.5px) scaleX(1.1); }
+        64.80% { opacity: 1; transform: translate(869.0px, 80.5px) scaleX(0.8); }
+        65.15%, 100% { opacity: 0; transform: translate(869.0px, 80.5px) scaleX(0.2); }
+      }
+      @keyframes boom-14 {
+        0%, 64.70% { opacity: 0; transform: scale(0.2); }
+        64.95% { opacity: 1; transform: scale(0.65); }
+        67.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-14 {
+        0%, 64.70% { opacity: 0; transform: scale(0.3); }
+        65.00% { opacity: 1; transform: scale(0.85); }
+        67.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-15 {
+        0%, 68.45% { opacity: 1; fill: #0284C7; transform: scale(1); }
+        68.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        69.75%, 95.97% { opacity: 0; fill: #0284C7; transform: scale(0.15); }
+        97.58%, 100% { opacity: 1; fill: #0284C7; transform: scale(1); }
+      }
+      @keyframes bolt-15 {
+        0%, 68.01% { opacity: 0; transform: translate(846.0px, 146.5px) scaleX(0.4); }
+        68.16% { opacity: 1; transform: translate(846.0px, 146.5px) scaleX(1.1); }
+        68.80% { opacity: 1; transform: translate(869.0px, 146.5px) scaleX(0.8); }
+        69.15%, 100% { opacity: 0; transform: translate(869.0px, 146.5px) scaleX(0.2); }
+      }
+      @keyframes boom-15 {
+        0%, 68.70% { opacity: 0; transform: scale(0.2); }
+        68.95% { opacity: 1; transform: scale(0.65); }
+        71.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-15 {
+        0%, 68.70% { opacity: 0; transform: scale(0.3); }
+        69.00% { opacity: 1; transform: scale(0.85); }
+        71.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-16 {
+        0%, 72.45% { opacity: 1; fill: #0B3654; transform: scale(1); }
+        72.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        73.75%, 96.20% { opacity: 0; fill: #0B3654; transform: scale(0.15); }
+        97.80%, 100% { opacity: 1; fill: #0B3654; transform: scale(1); }
+      }
+      @keyframes bolt-16 {
+        0%, 72.01% { opacity: 0; transform: translate(862.5px, 163.0px) scaleX(0.4); }
+        72.16% { opacity: 1; transform: translate(862.5px, 163.0px) scaleX(1.1); }
+        72.80% { opacity: 1; transform: translate(885.5px, 163.0px) scaleX(0.8); }
+        73.15%, 100% { opacity: 0; transform: translate(885.5px, 163.0px) scaleX(0.2); }
+      }
+      @keyframes boom-16 {
+        0%, 72.70% { opacity: 0; transform: scale(0.2); }
+        72.95% { opacity: 1; transform: scale(0.65); }
+        75.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-16 {
+        0%, 72.70% { opacity: 0; transform: scale(0.3); }
+        73.00% { opacity: 1; transform: scale(0.85); }
+        75.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-17 {
+        0%, 76.45% { opacity: 1; fill: #F43F5E; transform: scale(1); }
+        76.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        77.75%, 96.42% { opacity: 0; fill: #F43F5E; transform: scale(0.15); }
+        98.03%, 100% { opacity: 1; fill: #F43F5E; transform: scale(1); }
+      }
+      @keyframes bolt-17 {
+        0%, 76.01% { opacity: 0; transform: translate(879.0px, 113.5px) scaleX(0.4); }
+        76.16% { opacity: 1; transform: translate(879.0px, 113.5px) scaleX(1.1); }
+        76.80% { opacity: 1; transform: translate(902.0px, 113.5px) scaleX(0.8); }
+        77.15%, 100% { opacity: 0; transform: translate(902.0px, 113.5px) scaleX(0.2); }
+      }
+      @keyframes boom-17 {
+        0%, 76.70% { opacity: 0; transform: scale(0.2); }
+        76.95% { opacity: 1; transform: scale(0.65); }
+        79.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-17 {
+        0%, 76.70% { opacity: 0; transform: scale(0.3); }
+        77.00% { opacity: 1; transform: scale(0.85); }
+        79.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-18 {
+        0%, 80.45% { opacity: 1; fill: #38BDF8; transform: scale(1); }
+        80.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        81.75%, 96.65% { opacity: 0; fill: #38BDF8; transform: scale(0.15); }
+        98.25%, 100% { opacity: 1; fill: #38BDF8; transform: scale(1); }
+      }
+      @keyframes bolt-18 {
+        0%, 80.01% { opacity: 0; transform: translate(879.0px, 97.0px) scaleX(0.4); }
+        80.16% { opacity: 1; transform: translate(879.0px, 97.0px) scaleX(1.1); }
+        80.80% { opacity: 1; transform: translate(902.0px, 97.0px) scaleX(0.8); }
+        81.15%, 100% { opacity: 0; transform: translate(902.0px, 97.0px) scaleX(0.2); }
+      }
+      @keyframes boom-18 {
+        0%, 80.70% { opacity: 0; transform: scale(0.2); }
+        80.95% { opacity: 1; transform: scale(0.65); }
+        83.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-18 {
+        0%, 80.70% { opacity: 0; transform: scale(0.3); }
+        81.00% { opacity: 1; transform: scale(0.85); }
+        83.00%, 100% { opacity: 0; transform: scale(1.55); }
+      }
+      @keyframes die-19 {
+        0%, 84.45% { opacity: 1; fill: #0284C7; transform: scale(1); }
+        84.80% { opacity: 1; fill: #FFFFFF; transform: scale(1.3); }
+        85.75%, 96.88% { opacity: 0; fill: #0284C7; transform: scale(0.15); }
+        98.48%, 100% { opacity: 1; fill: #0284C7; transform: scale(1); }
+      }
+      @keyframes bolt-19 {
+        0%, 84.01% { opacity: 0; transform: translate(879.0px, 80.5px) scaleX(0.4); }
+        84.16% { opacity: 1; transform: translate(879.0px, 80.5px) scaleX(1.1); }
+        84.80% { opacity: 1; transform: translate(902.0px, 80.5px) scaleX(0.8); }
+        85.15%, 100% { opacity: 0; transform: translate(902.0px, 80.5px) scaleX(0.2); }
+      }
+      @keyframes boom-19 {
+        0%, 84.70% { opacity: 0; transform: scale(0.2); }
+        84.95% { opacity: 1; transform: scale(0.65); }
+        87.00%, 100% { opacity: 0; transform: scale(1.75); }
+      }
+      @keyframes spk-19 {
+        0%, 84.70% { opacity: 0; transform: scale(0.3); }
+        85.00% { opacity: 1; transform: scale(0.85); }
+        87.00%, 100% { opacity: 0; transform: scale(1.55); }
       }
     </style>
   </defs>
@@ -30,8 +515,8 @@
   <rect x="0.5" y="0.5" width="959" height="241" rx="14" fill="url(#dmBg)" stroke="#1A2640" stroke-width="1" />
 
   <rect x="24" y="18" width="4" height="15" rx="2" fill="#38BDF8" />
-  <text x="36" y="30" class="mono" font-size="11.5" font-weight="700" fill="#FFFFFF" letter-spacing="1.2">SENTINEL-01  //  52-WEEK LIVE CONTRIBUTION MATRIX</text>
-  <text x="936" y="30" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#7DD3FC" letter-spacing="0.8">AUTONOMOUS SCANNER [52W GRID]</text>
+  <text x="36" y="30" class="mono" font-size="11.5" font-weight="700" fill="#FFFFFF" letter-spacing="1.2">SENTINEL-01  //  CONTRIBUTION INTERCEPTOR MATRIX</text>
+  <text x="936" y="30" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#7DD3FC" letter-spacing="0.8">LIVE TARGET LOCK [20 NODES]</text>
 
   <text x="58.0" y="62" class="mono" font-size="10" fill="#64748B">Dec</text>
   <text x="107.5" y="62" class="mono" font-size="10" fill="#64748B">Jan</text>
@@ -48,6 +533,8 @@
   <text x="24" y="101.0" class="mono" font-size="10" fill="#64748B">Mon</text>
   <text x="24" y="134.0" class="mono" font-size="10" fill="#64748B">Wed</text>
   <text x="24" y="167.0" class="mono" font-size="10" fill="#64748B">Fri</text>
+
+  <!-- Base Empty Grid Sockets -->
   <rect x="58.0" y="74.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="58.0" y="90.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="58.0" y="107.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
@@ -354,12 +841,12 @@
   <rect x="767.5" y="107.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="767.5" y="123.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="767.5" y="140.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
-  <rect x="767.5" y="156.5" width="13" height="13" rx="2.8" fill="#0284C7" stroke="#38BDF8" stroke-width="0.7" />
+  <rect x="767.5" y="156.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="767.5" y="173.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="784.0" y="74.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="784.0" y="90.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="784.0" y="107.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
-  <rect x="784.0" y="123.5" width="13" height="13" rx="2.8" fill="#38BDF8" stroke="#7DD3FC" stroke-width="0.7" filter="url(#cGlow)" />
+  <rect x="784.0" y="123.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="784.0" y="140.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="784.0" y="156.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="784.0" y="173.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
@@ -371,31 +858,31 @@
   <rect x="800.5" y="156.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="800.5" y="173.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="817.0" y="74.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
-  <rect x="817.0" y="90.5" width="13" height="13" rx="2.8" fill="#38BDF8" stroke="#7DD3FC" stroke-width="0.7" filter="url(#cGlow)" />
-  <rect x="817.0" y="107.0" width="13" height="13" rx="2.8" fill="#0B3654" stroke="#124E78" stroke-width="0.7" />
-  <rect x="817.0" y="123.5" width="13" height="13" rx="2.8" fill="#0B3654" stroke="#124E78" stroke-width="0.7" />
+  <rect x="817.0" y="90.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
+  <rect x="817.0" y="107.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
+  <rect x="817.0" y="123.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="817.0" y="140.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="817.0" y="156.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
-  <rect x="817.0" y="173.0" width="13" height="13" rx="2.8" fill="#0284C7" stroke="#38BDF8" stroke-width="0.7" />
+  <rect x="817.0" y="173.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="833.5" y="74.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="833.5" y="90.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
-  <rect x="833.5" y="107.0" width="13" height="13" rx="2.8" fill="#0B3654" stroke="#124E78" stroke-width="0.7" />
+  <rect x="833.5" y="107.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="833.5" y="123.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="833.5" y="140.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="833.5" y="156.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
-  <rect x="833.5" y="173.0" width="13" height="13" rx="2.8" fill="#F43F5E" stroke="#FDA4AF" stroke-width="0.7" filter="url(#cGlow)" />
-  <rect x="850.0" y="74.0" width="13" height="13" rx="2.8" fill="#0B3654" stroke="#124E78" stroke-width="0.7" />
-  <rect x="850.0" y="90.5" width="13" height="13" rx="2.8" fill="#0284C7" stroke="#38BDF8" stroke-width="0.7" />
-  <rect x="850.0" y="107.0" width="13" height="13" rx="2.8" fill="#38BDF8" stroke="#7DD3FC" stroke-width="0.7" filter="url(#cGlow)" />
+  <rect x="833.5" y="173.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
+  <rect x="850.0" y="74.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
+  <rect x="850.0" y="90.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
+  <rect x="850.0" y="107.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="850.0" y="123.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
-  <rect x="850.0" y="140.0" width="13" height="13" rx="2.8" fill="#F43F5E" stroke="#FDA4AF" stroke-width="0.7" filter="url(#cGlow)" />
-  <rect x="850.0" y="156.5" width="13" height="13" rx="2.8" fill="#F43F5E" stroke="#FDA4AF" stroke-width="0.7" filter="url(#cGlow)" />
-  <rect x="850.0" y="173.0" width="13" height="13" rx="2.8" fill="#38BDF8" stroke="#7DD3FC" stroke-width="0.7" filter="url(#cGlow)" />
-  <rect x="866.5" y="74.0" width="13" height="13" rx="2.8" fill="#0B3654" stroke="#124E78" stroke-width="0.7" />
+  <rect x="850.0" y="140.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
+  <rect x="850.0" y="156.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
+  <rect x="850.0" y="173.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
+  <rect x="866.5" y="74.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="866.5" y="90.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="866.5" y="107.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="866.5" y="123.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
-  <rect x="866.5" y="140.0" width="13" height="13" rx="2.8" fill="#0284C7" stroke="#38BDF8" stroke-width="0.7" />
+  <rect x="866.5" y="140.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="866.5" y="156.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="866.5" y="173.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="883.0" y="74.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
@@ -403,30 +890,251 @@
   <rect x="883.0" y="107.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="883.0" y="123.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="883.0" y="140.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
-  <rect x="883.0" y="156.5" width="13" height="13" rx="2.8" fill="#0B3654" stroke="#124E78" stroke-width="0.7" />
+  <rect x="883.0" y="156.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
   <rect x="883.0" y="173.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
-  <rect x="899.5" y="74.0" width="13" height="13" rx="2.8" fill="#0284C7" stroke="#38BDF8" stroke-width="0.7" />
-  <rect x="899.5" y="90.5" width="13" height="13" rx="2.8" fill="#38BDF8" stroke="#7DD3FC" stroke-width="0.7" filter="url(#cGlow)" />
-  <rect x="899.5" y="107.0" width="13" height="13" rx="2.8" fill="#38BDF8" stroke="#7DD3FC" stroke-width="0.7" filter="url(#cGlow)" />
+  <rect x="899.5" y="74.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
+  <rect x="899.5" y="90.5" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
+  <rect x="899.5" y="107.0" width="13" height="13" rx="2.8" fill="#0C1324" stroke="#15213B" stroke-width="0.7" />
 
-  <!-- Autonomous Cyber-Sentinel Stealth Drone Patrolling Grid -->
-  <g clip-path="url(#dmClip)">
-    <g class="patrol">
-      <!-- Downward Volumetric Scanning Cone -->
-      <polygon points="88,78 52,190 124,190" fill="url(#coneGrad)" />
-      <line x1="88" y1="78" x2="88" y2="190" stroke="#F43F5E" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.75" />
+  <!-- Destructible Active Contribution Nodes -->
+  <rect class="tcell-0" x="767.5" y="156.5" width="13" height="13" rx="2.8" fill="#0284C7" stroke="#38BDF8" stroke-width="0.7" style="transform-origin: 774.0px 163.0px; animation: die-0 15.60s linear infinite;" />
+  <rect class="tcell-1" x="784.0" y="123.5" width="13" height="13" rx="2.8" fill="#38BDF8" stroke="#7DD3FC" stroke-width="0.7" filter="url(#cGlow)" style="transform-origin: 790.5px 130.0px; animation: die-1 15.60s linear infinite;" />
+  <rect class="tcell-2" x="817.0" y="90.5" width="13" height="13" rx="2.8" fill="#38BDF8" stroke="#7DD3FC" stroke-width="0.7" filter="url(#cGlow)" style="transform-origin: 823.5px 97.0px; animation: die-2 15.60s linear infinite;" />
+  <rect class="tcell-3" x="817.0" y="107.0" width="13" height="13" rx="2.8" fill="#0B3654" stroke="#124E78" stroke-width="0.7" style="transform-origin: 823.5px 113.5px; animation: die-3 15.60s linear infinite;" />
+  <rect class="tcell-4" x="817.0" y="123.5" width="13" height="13" rx="2.8" fill="#0B3654" stroke="#124E78" stroke-width="0.7" style="transform-origin: 823.5px 130.0px; animation: die-4 15.60s linear infinite;" />
+  <rect class="tcell-5" x="817.0" y="173.0" width="13" height="13" rx="2.8" fill="#0284C7" stroke="#38BDF8" stroke-width="0.7" style="transform-origin: 823.5px 179.5px; animation: die-5 15.60s linear infinite;" />
+  <rect class="tcell-6" x="833.5" y="107.0" width="13" height="13" rx="2.8" fill="#0B3654" stroke="#124E78" stroke-width="0.7" style="transform-origin: 840.0px 113.5px; animation: die-6 15.60s linear infinite;" />
+  <rect class="tcell-7" x="833.5" y="173.0" width="13" height="13" rx="2.8" fill="#F43F5E" stroke="#FDA4AF" stroke-width="0.7" filter="url(#cGlow)" style="transform-origin: 840.0px 179.5px; animation: die-7 15.60s linear infinite;" />
+  <rect class="tcell-8" x="850.0" y="74.0" width="13" height="13" rx="2.8" fill="#0B3654" stroke="#124E78" stroke-width="0.7" style="transform-origin: 856.5px 80.5px; animation: die-8 15.60s linear infinite;" />
+  <rect class="tcell-9" x="850.0" y="90.5" width="13" height="13" rx="2.8" fill="#0284C7" stroke="#38BDF8" stroke-width="0.7" style="transform-origin: 856.5px 97.0px; animation: die-9 15.60s linear infinite;" />
+  <rect class="tcell-10" x="850.0" y="107.0" width="13" height="13" rx="2.8" fill="#38BDF8" stroke="#7DD3FC" stroke-width="0.7" filter="url(#cGlow)" style="transform-origin: 856.5px 113.5px; animation: die-10 15.60s linear infinite;" />
+  <rect class="tcell-11" x="850.0" y="140.0" width="13" height="13" rx="2.8" fill="#F43F5E" stroke="#FDA4AF" stroke-width="0.7" filter="url(#cGlow)" style="transform-origin: 856.5px 146.5px; animation: die-11 15.60s linear infinite;" />
+  <rect class="tcell-12" x="850.0" y="156.5" width="13" height="13" rx="2.8" fill="#F43F5E" stroke="#FDA4AF" stroke-width="0.7" filter="url(#cGlow)" style="transform-origin: 856.5px 163.0px; animation: die-12 15.60s linear infinite;" />
+  <rect class="tcell-13" x="850.0" y="173.0" width="13" height="13" rx="2.8" fill="#38BDF8" stroke="#7DD3FC" stroke-width="0.7" filter="url(#cGlow)" style="transform-origin: 856.5px 179.5px; animation: die-13 15.60s linear infinite;" />
+  <rect class="tcell-14" x="866.5" y="74.0" width="13" height="13" rx="2.8" fill="#0B3654" stroke="#124E78" stroke-width="0.7" style="transform-origin: 873.0px 80.5px; animation: die-14 15.60s linear infinite;" />
+  <rect class="tcell-15" x="866.5" y="140.0" width="13" height="13" rx="2.8" fill="#0284C7" stroke="#38BDF8" stroke-width="0.7" style="transform-origin: 873.0px 146.5px; animation: die-15 15.60s linear infinite;" />
+  <rect class="tcell-16" x="883.0" y="156.5" width="13" height="13" rx="2.8" fill="#0B3654" stroke="#124E78" stroke-width="0.7" style="transform-origin: 889.5px 163.0px; animation: die-16 15.60s linear infinite;" />
+  <rect class="tcell-17" x="899.5" y="107.0" width="13" height="13" rx="2.8" fill="#F43F5E" stroke="#FDA4AF" stroke-width="0.7" filter="url(#cGlow)" style="transform-origin: 906.0px 113.5px; animation: die-17 15.60s linear infinite;" />
+  <rect class="tcell-18" x="899.5" y="90.5" width="13" height="13" rx="2.8" fill="#38BDF8" stroke="#7DD3FC" stroke-width="0.7" filter="url(#cGlow)" style="transform-origin: 906.0px 97.0px; animation: die-18 15.60s linear infinite;" />
+  <rect class="tcell-19" x="899.5" y="74.0" width="13" height="13" rx="2.8" fill="#0284C7" stroke="#38BDF8" stroke-width="0.7" style="transform-origin: 906.0px 80.5px; animation: die-19 15.60s linear infinite;" />
 
-      <!-- Sleek Diamond-Wing Stealth Drone -->
-      <polygon points="88,64 106,72 88,80 70,72" fill="#0F1B33" stroke="#7DD3FC" stroke-width="1.5" filter="url(#cGlow)" />
-      <polygon points="88,68 97,72 88,76 79,72" fill="#08253A" />
-      <circle cx="88" cy="72" r="2.6" fill="#F43F5E" filter="url(#cGlow)" />
-      <circle cx="70" cy="72" r="1.8" fill="#7DD3FC" />
-      <circle cx="106" cy="72" r="1.8" fill="#7DD3FC" />
+  <!-- Synchronized Plasma Bolts & Shockwave Detonations -->
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-0 15.60s linear infinite;" />
+  <g transform="translate(774.0, 163.0)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-0 15.60s ease-out infinite;" />
+    <g style="animation: spk-0 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-1 15.60s linear infinite;" />
+  <g transform="translate(790.5, 130.0)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-1 15.60s ease-out infinite;" />
+    <g style="animation: spk-1 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-2 15.60s linear infinite;" />
+  <g transform="translate(823.5, 97.0)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-2 15.60s ease-out infinite;" />
+    <g style="animation: spk-2 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-3 15.60s linear infinite;" />
+  <g transform="translate(823.5, 113.5)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-3 15.60s ease-out infinite;" />
+    <g style="animation: spk-3 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-4 15.60s linear infinite;" />
+  <g transform="translate(823.5, 130.0)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-4 15.60s ease-out infinite;" />
+    <g style="animation: spk-4 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-5 15.60s linear infinite;" />
+  <g transform="translate(823.5, 179.5)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-5 15.60s ease-out infinite;" />
+    <g style="animation: spk-5 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-6 15.60s linear infinite;" />
+  <g transform="translate(840.0, 113.5)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-6 15.60s ease-out infinite;" />
+    <g style="animation: spk-6 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#F43F5E" filter="url(#cGlow)" style="animation: bolt-7 15.60s linear infinite;" />
+  <g transform="translate(840.0, 179.5)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#F43F5E" stroke-width="2" filter="url(#cGlow)" style="animation: boom-7 15.60s ease-out infinite;" />
+    <g style="animation: spk-7 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#F43F5E" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#F43F5E" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-8 15.60s linear infinite;" />
+  <g transform="translate(856.5, 80.5)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-8 15.60s ease-out infinite;" />
+    <g style="animation: spk-8 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-9 15.60s linear infinite;" />
+  <g transform="translate(856.5, 97.0)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-9 15.60s ease-out infinite;" />
+    <g style="animation: spk-9 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-10 15.60s linear infinite;" />
+  <g transform="translate(856.5, 113.5)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-10 15.60s ease-out infinite;" />
+    <g style="animation: spk-10 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#F43F5E" filter="url(#cGlow)" style="animation: bolt-11 15.60s linear infinite;" />
+  <g transform="translate(856.5, 146.5)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#F43F5E" stroke-width="2" filter="url(#cGlow)" style="animation: boom-11 15.60s ease-out infinite;" />
+    <g style="animation: spk-11 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#F43F5E" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#F43F5E" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#F43F5E" filter="url(#cGlow)" style="animation: bolt-12 15.60s linear infinite;" />
+  <g transform="translate(856.5, 163.0)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#F43F5E" stroke-width="2" filter="url(#cGlow)" style="animation: boom-12 15.60s ease-out infinite;" />
+    <g style="animation: spk-12 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#F43F5E" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#F43F5E" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-13 15.60s linear infinite;" />
+  <g transform="translate(856.5, 179.5)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-13 15.60s ease-out infinite;" />
+    <g style="animation: spk-13 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-14 15.60s linear infinite;" />
+  <g transform="translate(873.0, 80.5)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-14 15.60s ease-out infinite;" />
+    <g style="animation: spk-14 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-15 15.60s linear infinite;" />
+  <g transform="translate(873.0, 146.5)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-15 15.60s ease-out infinite;" />
+    <g style="animation: spk-15 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-16 15.60s linear infinite;" />
+  <g transform="translate(889.5, 163.0)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-16 15.60s ease-out infinite;" />
+    <g style="animation: spk-16 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#F43F5E" filter="url(#cGlow)" style="animation: bolt-17 15.60s linear infinite;" />
+  <g transform="translate(906.0, 113.5)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#F43F5E" stroke-width="2" filter="url(#cGlow)" style="animation: boom-17 15.60s ease-out infinite;" />
+    <g style="animation: spk-17 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#F43F5E" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#F43F5E" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-18 15.60s linear infinite;" />
+  <g transform="translate(906.0, 97.0)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-18 15.60s ease-out infinite;" />
+    <g style="animation: spk-18 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+  </g>
+  <rect class="bolt" x="0" y="-1.5" width="14" height="3" rx="1.5" fill="#7DD3FC" filter="url(#cGlow)" style="animation: bolt-19 15.60s linear infinite;" />
+  <g transform="translate(906.0, 80.5)">
+    <circle cx="0" cy="0" r="10" fill="none" stroke="#7DD3FC" stroke-width="2" filter="url(#cGlow)" style="animation: boom-19 15.60s ease-out infinite;" />
+    <g style="animation: spk-19 15.60s ease-out infinite;">
+      <line x1="-10" y1="-10" x2="-5" y2="-5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="-10" x2="5" y2="-5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-10" y1="10" x2="-5" y2="5" stroke="#7DD3FC" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="10" y1="10" x2="5" y2="5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
     </g>
   </g>
 
+  <!-- Sleek Stealth Cyber-Interceptor Drone (No red vertical line) -->
+  <g class="sentinel-drone">
+    <!-- Dual Plasma Thruster Plumes -->
+    <polygon class="thruster" points="-12,-3.5 -27,0 -12,3.5" fill="url(#thrusterGrad)" style="transform-origin: -12px 0px;" />
+    <!-- Outer Swept Stealth Wings -->
+    <polygon points="16,0 -4,-10 -14,-6 -8,0 -14,6 -4,10" fill="url(#hullGrad)" stroke="#7DD3FC" stroke-width="1.35" stroke-linejoin="round" filter="url(#cGlow)" />
+    <!-- Inner Cockpit Ridge -->
+    <polygon points="10,0 -2,-4.2 -6,0 -2,4.2" fill="#081529" stroke="#38BDF8" stroke-width="0.9" />
+    <!-- Glowing Crimson Sensor Core & Cannon Tip -->
+    <circle cx="1.5" cy="0" r="2.1" fill="#F43F5E" filter="url(#cGlow)" />
+    <circle cx="16" cy="0" r="1.5" fill="#FFFFFF" />
+  </g>
+
   <line x1="24" y1="201" x2="936" y2="201" stroke="#131C31" stroke-width="1" />
-  <text x="24" y="222" class="mono" font-size="10.5" fill="#94A3B8">CONTRIBUTIONS: <tspan fill="#FFFFFF" font-weight="700">204</tspan>   •   ACTIVE DAYS: <tspan fill="#FFFFFF" font-weight="700">20</tspan>   •   PEAK BURST: <tspan fill="#F43F5E" font-weight="700">29</tspan>   •   BEST STREAK: <tspan fill="#7DD3FC" font-weight="700">4d</tspan></text>
+  <text x="24" y="222" class="mono" font-size="10.5" fill="#94A3B8">CONTRIBUTIONS: <tspan fill="#FFFFFF" font-weight="700">207</tspan>   •   TARGETS: <tspan fill="#7DD3FC" font-weight="700">20</tspan>   •   PEAK BURST: <tspan fill="#F43F5E" font-weight="700">29</tspan>   •   BEST STREAK: <tspan fill="#FFFFFF" font-weight="700">4d</tspan></text>
   <text x="774" y="222" class="mono" font-size="9.5" fill="#64748B">IDLE</text>
   <rect x="806" y="212" width="11" height="11" rx="2.3" fill="#0C1324" stroke="#1E2C4A" stroke-width="0.7" />
   <rect x="821" y="212" width="11" height="11" rx="2.3" fill="#0B3654" stroke="#1E2C4A" stroke-width="0.7" />
