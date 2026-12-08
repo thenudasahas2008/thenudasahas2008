@@ -124,10 +124,6 @@ def build_hero_sentinel() -> str:
     <circle class="f2" cx="586" cy="218" r="1.6" fill="{CYAN_BRIGHT}" />
     <circle class="f1" cx="764" cy="136" r="1.4" fill="{TXT_SLATE}" />
 
-    <!-- Top-Right Minimal HUD Coordinates -->
-    <text x="928" y="34" text-anchor="end" class="mono" font-size="10.5" fill="{TXT_MUTED}" letter-spacing="1">NODE: <tspan fill="{TXT_ICE}">LK-01</tspan></text>
-    <text x="928" y="51" text-anchor="end" class="mono" font-size="10.5" fill="{TXT_MUTED}" letter-spacing="1">TZ: <tspan fill="{CYAN_BRIGHT}">UTC+05:30</tspan></text>
-
     <!-- LEFT SCULPTED CYBER-SENTINEL CREST (cx=146, cy=146) -->
     <g>
       <circle cx="146" cy="146" r="84" fill="#070D1C" stroke="{BORDER}" stroke-width="1.2" />
@@ -185,17 +181,16 @@ def build_live_console() -> str:
         ("focus", "Defensive Security, Packet Analysis, SIEM & AI Firewalls", TXT_ICE),
         ("languages", "Python, JavaScript, TypeScript, C#, Bash, PowerShell", CYAN_BRIGHT),
         ("arsenal", "11 Open-Source Security Tools + 24/7 Automation Systems", TXT_ICE),
-        ("discord", "zyrox_01xi  |  web: https://www.thenudasahas.site", CRIMSON),
     ]
     rows_svg = []
-    ry = 116
+    ry = 122
     for k, v, col in rows:
         rows_svg.append(
             f'    <text x="34" y="{ry}" class="mono" font-size="12.5" fill="{CYAN}">{escape(k):<11}</text>'
             f'<text x="128" y="{ry}" class="mono" font-size="12.5" fill="{TXT_MUTED}">:</text>'
             f'<text x="144" y="{ry}" class="mono" font-size="12.5" fill="{col}">{escape(v)}</text>'
         )
-        ry += 28
+        ry += 32
 
     # Live animated 5-band defense equalizer on right side of console
     bands = [
@@ -443,46 +438,6 @@ def main() -> None:
     files = {
         "hero-sentinel.svg": build_hero_sentinel(),
         "live-console.svg": build_live_console(),
-        "card-sentinel-log.svg": build_flagship_card(
-            "01",
-            "SIEM PLATFORM",
-            "sentinel-log",
-            "Python",
-            "Security log intelligence platform and SIEM with real-time",
-            "threat detection rules and automated incident dossiers.",
-            ["SIEM", "Threat Rules", "Real-Time"],
-            "cyan",
-        ),
-        "card-prompt-sentry.svg": build_flagship_card(
-            "02",
-            "AI FIREWALL",
-            "PromptSentry",
-            "Python",
-            "AI security gateway and LLM firewall built for real-time",
-            "prompt injection filtering and jailbreak defense.",
-            ["LLM Guard", "FastAPI", "Defense"],
-            "crimson",
-        ),
-        "card-packet-sentry.svg": build_flagship_card(
-            "03",
-            "NETWORK IDS",
-            "packet-sentry-ids",
-            "Python",
-            "Light-speed network packet analyzer and anomaly intrusion",
-            "detection system for real-time protocol inspection.",
-            ["Packet Audit", "IDS", "TCP/IP"],
-            "cyan",
-        ),
-        "card-quest-completer.svg": build_flagship_card(
-            "04",
-            "WINDOWS UTILITY",
-            "DiscordAllQuestCompleter",
-            "C#",
-            "Standalone Windows desktop utility that automatically",
-            "detects and completes Discord Quests in the background.",
-            ["Windows", "Node.js", "Standalone"],
-            "crimson",
-        ),
         "footer-wave.svg": build_footer_wave(),
     }
 

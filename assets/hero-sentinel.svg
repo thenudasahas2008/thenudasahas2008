@@ -84,10 +84,6 @@
     <circle class="f2" cx="586" cy="218" r="1.6" fill="#7DD3FC" />
     <circle class="f1" cx="764" cy="136" r="1.4" fill="#94A3B8" />
 
-    <!-- Top-Right Minimal HUD Coordinates -->
-    <text x="928" y="34" text-anchor="end" class="mono" font-size="10.5" fill="#64748B" letter-spacing="1">NODE: <tspan fill="#E2E8F0">LK-01</tspan></text>
-    <text x="928" y="51" text-anchor="end" class="mono" font-size="10.5" fill="#64748B" letter-spacing="1">TZ: <tspan fill="#7DD3FC">UTC+05:30</tspan></text>
-
     <!-- LEFT SCULPTED CYBER-SENTINEL CREST (cx=146, cy=146) -->
     <g>
       <circle cx="146" cy="146" r="84" fill="#070D1C" stroke="#1A2640" stroke-width="1.2" />
