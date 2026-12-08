@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 198" width="310" height="198" role="img" aria-label="api-shield-waf">
+  <defs>
+    <linearGradient id="bBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#12141B" />
+      <stop offset="100%" stop-color="#0A0B0F" />
+    </linearGradient>
+    <style>
+      .mono { font-family: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="309" height="197" rx="10" fill="url(#bBg)" stroke="#22252E" stroke-width="1" />
+  <rect x="18" y="0.5" width="44" height="2" rx="1" fill="#E11D48" />
+
+  <!-- Top Index & Language -->
+  <text x="18" y="27" class="mono" font-size="10" font-weight="700" fill="#F43F5E" letter-spacing="0.9">05 // API WAF</text>
+  <text x="292" y="27" text-anchor="end" class="mono" font-size="10" fill="#71717A">Python</text>
+
+  <!-- Repo Title -->
+  <text x="18" y="54" class="sans" font-size="16.5" font-weight="700" fill="#FAFAFA">api-shield-waf</text>
+  <line x1="18" y1="66" x2="292" y2="66" stroke="#181B22" stroke-width="1" />
+
+  <!-- 3 Compact Technical Lines -->
+  <text x="18" y="86" class="sans" font-size="11.5" fill="#D4D4D8">Reverse proxy API security gateway</text>
+  <text x="18" y="103" class="sans" font-size="11.5" fill="#D4D4D8">combining behavioral rate limiting with</text>
+  <text x="18" y="120" class="sans" font-size="11.5" fill="#71717A">web application firewall protection.</text>
+
+  <!-- Compact Tags -->
+  <rect x="18" y="132" width="33" height="20" rx="4" fill="#260B13" stroke="#5C1628" stroke-width="1" />
+  <text x="34.6" y="145.5" text-anchor="middle" class="mono" font-size="9.5" fill="#F43F5E">WAF</text>
+  <rect x="57" y="132" width="46" height="20" rx="4" fill="#07080A" stroke="#22252E" stroke-width="1" />
+  <text x="80.2" y="145.5" text-anchor="middle" class="mono" font-size="9.5" fill="#71717A">Proxy</text>
+  <rect x="109" y="132" width="91" height="20" rx="4" fill="#07080A" stroke="#22252E" stroke-width="1" />
+  <text x="154.6" y="145.5" text-anchor="middle" class="mono" font-size="9.5" fill="#71717A">Rate Limiter</text>
+
+  <!-- Footer Rule -->
+  <line x1="18" y1="164" x2="292" y2="164" stroke="#181B22" stroke-width="1" />
+  <text x="18" y="182" class="mono" font-size="9.5" fill="#52525B">github.com/thenudasahas2008</text>
+  <text x="292" y="182" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#F43F5E">SOURCE ↗</text>
+</svg>
