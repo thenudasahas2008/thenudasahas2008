@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 168" width="468" height="168" role="img" aria-label="packet-sentry-ids">
+  <defs>
+    <style>
+      .mono { font-family: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="467" height="167" rx="10" fill="#0E141C" stroke="#1D2836" stroke-width="1" />
+  <rect x="0.5" y="18" width="3" height="38" rx="1.5" fill="#10B981" />
+
+  <g stroke="#10B981" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="24" y="24" width="26" height="26" rx="6" fill="#0B2E24" stroke="#164E3D" stroke-width="1" />
+      <polyline points="28,37 32,37 34.5,31 38.5,43 41,37 46,37" />
+    </g>
+
+  <!-- Header & Metadata -->
+  <text x="62" y="34" class="mono" font-size="10" fill="#10B981" letter-spacing="1">MOD-03 // NETWORK IDS</text>
+  <text x="62" y="53" class="sans" font-size="17" font-weight="700" fill="#E6EDF3">packet-sentry-ids</text>
+
+  <!-- Subtle Arrow Indicator -->
+  <text x="444" y="36" text-anchor="end" class="mono" font-size="12" fill="#64748B">↗</text>
+
+  <!-- Divider -->
+  <line x1="24" y1="68" x2="444" y2="68" stroke="#16202C" stroke-width="1" />
+
+  <!-- Description (2 clean lines) -->
+  <text x="24" y="90" class="sans" font-size="12.5" fill="#94A3B8">Light-speed network packet analyzer and anomaly intrusion</text>
+  <text x="24" y="109" class="sans" font-size="12.5" fill="#94A3B8">detection system for real-time traffic inspection.</text>
+
+  <!-- Tech Pills -->
+  <rect x="24" y="128" width="59" height="22" rx="5" fill="#0B2E24" stroke="#164E3D" stroke-width="1" />
+  <text x="53.4" y="142.5" text-anchor="middle" class="mono" font-size="10.5" fill="#34D399">Python</text>
+  <rect x="91" y="128" width="100" height="22" rx="5" fill="#090D12" stroke="#1D2836" stroke-width="1" />
+  <text x="140.6" y="142.5" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3B8">Packet Audit</text>
+  <rect x="198" y="128" width="38" height="22" rx="5" fill="#090D12" stroke="#1D2836" stroke-width="1" />
+  <text x="217.6" y="142.5" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3B8">IDS</text>
+</svg>

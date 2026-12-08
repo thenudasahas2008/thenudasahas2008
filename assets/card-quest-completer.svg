@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 168" width="468" height="168" role="img" aria-label="DiscordAllQuestCompleter">
+  <defs>
+    <style>
+      .mono { font-family: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="467" height="167" rx="10" fill="#0E141C" stroke="#1D2836" stroke-width="1" />
+  <rect x="0.5" y="18" width="3" height="38" rx="1.5" fill="#10B981" />
+
+  <g stroke="#10B981" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="24" y="24" width="26" height="26" rx="6" fill="#0B2E24" stroke="#164E3D" stroke-width="1" />
+      <polyline points="31,33 35,37 31,41" />
+      <line x1="37" y1="41" x2="43" y2="41" />
+    </g>
+
+  <!-- Header & Metadata -->
+  <text x="62" y="34" class="mono" font-size="10" fill="#10B981" letter-spacing="1">MOD-06 // AUTOMATION</text>
+  <text x="62" y="53" class="sans" font-size="17" font-weight="700" fill="#E6EDF3">DiscordAllQuestCompleter</text>
+
+  <!-- Subtle Arrow Indicator -->
+  <text x="444" y="36" text-anchor="end" class="mono" font-size="12" fill="#64748B">↗</text>
+
+  <!-- Divider -->
+  <line x1="24" y1="68" x2="444" y2="68" stroke="#16202C" stroke-width="1" />
+
+  <!-- Description (2 clean lines) -->
+  <text x="24" y="90" class="sans" font-size="12.5" fill="#94A3B8">Standalone Windows utility that automatically detects and</text>
+  <text x="24" y="109" class="sans" font-size="12.5" fill="#94A3B8">completes Discord Quests with packaged CLI execution.</text>
+
+  <!-- Tech Pills -->
+  <rect x="24" y="128" width="32" height="22" rx="5" fill="#0B2E24" stroke="#164E3D" stroke-width="1" />
+  <text x="39.8" y="142.5" text-anchor="middle" class="mono" font-size="10.5" fill="#34D399">C#</text>
+  <rect x="64" y="128" width="66" height="22" rx="5" fill="#090D12" stroke="#1D2836" stroke-width="1" />
+  <text x="96.4" y="142.5" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3B8">Node.js</text>
+  <rect x="137" y="128" width="66" height="22" rx="5" fill="#090D12" stroke="#1D2836" stroke-width="1" />
+  <text x="170.0" y="142.5" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3B8">Windows</text>
+</svg>
