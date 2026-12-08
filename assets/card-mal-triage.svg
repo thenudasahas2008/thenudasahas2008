@@ -1,40 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 168" width="468" height="168" role="img" aria-label="mal-triage-sandbox">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 186" width="468" height="186" role="img" aria-label="mal-triage-sandbox">
   <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101824" />
+      <stop offset="100%" stop-color="#080D14" />
+    </linearGradient>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.7" />
+      <stop offset="55%" stop-color="#2DD4BF" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="iconGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="cClip">
+      <rect x="0.5" y="0.5" width="467" height="185" rx="12" />
+    </clipPath>
     <style>
       .mono { font-family: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="467" height="167" rx="10" fill="#0E141C" stroke="#1D2836" stroke-width="1" />
-  <rect x="0.5" y="18" width="3" height="38" rx="1.5" fill="#10B981" />
+  <g clip-path="url(#cClip)">
+    <rect width="468" height="186" fill="url(#cardBg)" />
+    <circle cx="42" cy="38" r="56" fill="url(#iconGlow)" />
+    <rect x="0" y="0.5" width="240" height="1.5" fill="url(#topGlow)" />
 
-  <g stroke="#10B981" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="24" y="24" width="26" height="26" rx="6" fill="#0B2E24" stroke="#164E3D" stroke-width="1" />
-      <circle cx="36" cy="36" r="5" />
-      <line x1="40" y1="40" x2="44.5" y2="44.5" />
-      <circle cx="36" cy="36" r="1.2" fill="#10B981" />
-    </g>
+      <g stroke="#34D399" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="24" y="22" width="32" height="32" rx="8" fill="#082920" stroke="#155945" stroke-width="1" />
+    <circle cx="38.5" cy="37" r="5.5" /><line x1="42.8" y1="41.3" x2="48" y2="46.5" /><circle cx="38.5" cy="37" r="1.4" fill="#34D399" />
+  </g>
 
-  <!-- Header & Metadata -->
-  <text x="62" y="34" class="mono" font-size="10" fill="#10B981" letter-spacing="1">MOD-04 // MALWARE TRIAGE</text>
-  <text x="62" y="53" class="sans" font-size="17" font-weight="700" fill="#E6EDF3">mal-triage-sandbox</text>
+    <!-- Category & Bold Title -->
+    <text x="68" y="34" class="mono" font-size="10" font-weight="600" fill="#34D399" letter-spacing="1">04 // MALWARE TRIAGE</text>
+    <text x="68" y="54" class="sans" font-size="17.5" font-weight="700" fill="#FFFFFF">mal-triage-sandbox</text>
 
-  <!-- Subtle Arrow Indicator -->
-  <text x="444" y="36" text-anchor="end" class="mono" font-size="12" fill="#64748B">↗</text>
+    <!-- Top-Right Language Badge Pill -->
+    <rect x="377" y="22" width="67" height="22" rx="11" fill="#060A0F" stroke="#25364B" stroke-width="1" />
+    <circle cx="389" cy="33" r="3.2" fill="#34D399" />
+    <text x="398" y="36.5" class="mono" font-size="10.5" fill="#E6EDF3">Python</text>
 
-  <!-- Divider -->
-  <line x1="24" y1="68" x2="444" y2="68" stroke="#16202C" stroke-width="1" />
+    <!-- Description -->
+    <text x="24" y="84" class="sans" font-size="12.5" fill="#94A3B8">Static file and Portable Executable (PE) binary inspector</text>
+    <text x="24" y="102" class="sans" font-size="12.5" fill="#94A3B8">with composite 0-100 risk scoring and verdict engine.</text>
 
-  <!-- Description (2 clean lines) -->
-  <text x="24" y="90" class="sans" font-size="12.5" fill="#94A3B8">Static file and Portable Executable (PE) binary inspector</text>
-  <text x="24" y="109" class="sans" font-size="12.5" fill="#94A3B8">with composite 0-100 risk scoring and verdict engine.</text>
+    <!-- Capability Pills -->
+  <rect x="24" y="118" width="100" height="22" rx="5" fill="#082920" stroke="#155945" stroke-width="1" />
+  <text x="73.8" y="132.5" text-anchor="middle" class="mono" font-size="10" fill="#34D399">PE Forensics</text>
+  <rect x="132" y="118" width="120" height="22" rx="5" fill="#060A0F" stroke="#1C293A" stroke-width="1" />
+  <text x="191.6" y="132.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">Static Analysis</text>
+  <rect x="260" y="118" width="86" height="22" rx="5" fill="#060A0F" stroke="#1C293A" stroke-width="1" />
+  <text x="302.6" y="132.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">Risk Score</text>
 
-  <!-- Tech Pills -->
-  <rect x="24" y="128" width="59" height="22" rx="5" fill="#0B2E24" stroke="#164E3D" stroke-width="1" />
-  <text x="53.4" y="142.5" text-anchor="middle" class="mono" font-size="10.5" fill="#34D399">Python</text>
-  <rect x="91" y="128" width="100" height="22" rx="5" fill="#090D12" stroke="#1D2836" stroke-width="1" />
-  <text x="140.6" y="142.5" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3B8">PE Forensics</text>
-  <rect x="198" y="128" width="120" height="22" rx="5" fill="#090D12" stroke="#1D2836" stroke-width="1" />
-  <text x="258.4" y="142.5" text-anchor="middle" class="mono" font-size="10.5" fill="#94A3B8">Static Analysis</text>
+    <!-- Footer Strip -->
+    <line x1="24" y1="152" x2="444" y2="152" stroke="#141F2D" stroke-width="1" />
+    <text x="24" y="171" class="mono" font-size="10.5" fill="#64748B">thenudasahas2008/mal-triage-sandbox</text>
+    <text x="444" y="171" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#34D399">Inspect ↗</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="467" height="185" rx="12" fill="none" stroke="#1C293A" stroke-width="1" />
 </svg>

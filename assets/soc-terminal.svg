@@ -1,76 +1,125 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" width="960" height="356" role="img" aria-label="Thenuda Sahas Security Analyst Terminal">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 374" width="960" height="374" role="img" aria-label="Thenuda Sahas DFIR Command Console">
   <defs>
+    <linearGradient id="termBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090F17" />
+      <stop offset="100%" stop-color="#060A0F" />
+    </linearGradient>
+    <linearGradient id="termCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111A26" />
+      <stop offset="100%" stop-color="#0B111A" />
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#2DD4BF" />
+    </linearGradient>
+    <linearGradient id="vAccent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#2DD4BF" />
+    </linearGradient>
+    <pattern id="termGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#0E1621" stroke-width="0.6" />
+    </pattern>
+    <filter id="ledGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <clipPath id="termClip">
+      <rect x="0.5" y="0.5" width="959" height="373" rx="14" />
+    </clipPath>
     <style>
       .mono { font-family: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-      .blink { animation: blinkAnim 1.1s step-end infinite; }
+      .blink { animation: blinkAnim 1.05s step-end infinite; }
+      .pulse { animation: p 2.4s ease-in-out infinite; }
       @keyframes blinkAnim {
         0%, 50% { opacity: 1; }
         51%, 100% { opacity: 0; }
       }
+      @keyframes p {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
+      }
     </style>
   </defs>
 
-  <!-- Outer Shell Frame -->
-  <rect x="0.5" y="0.5" width="959" height="355" rx="12" fill="#090D12" stroke="#1D2836" stroke-width="1" />
+  <g clip-path="url(#termClip)">
+    <rect width="960" height="374" fill="url(#termBg)" />
+    <rect width="960" height="374" fill="url(#termGrid)" opacity="0.7" />
 
-  <!-- Terminal Header Chrome -->
-  <path d="M 1 12 Q 1 1 12 1 L 948 1 Q 959 1 959 12 L 959 38 L 1 38 Z" fill="#0D131B" />
-  <line x1="0" y1="38" x2="960" y2="38" stroke="#1D2836" stroke-width="1" />
+    <!-- Terminal Header Chrome -->
+    <rect x="0" y="0" width="960" height="40" fill="#0B121B" />
+    <line x1="0" y1="40" x2="960" y2="40" stroke="#1C293A" stroke-width="1" />
 
-  <!-- Monochrome Window Controls -->
-  <circle cx="22" cy="19.5" r="5" fill="#1F2937" stroke="#334155" stroke-width="1" />
-  <circle cx="38" cy="19.5" r="5" fill="#1F2937" stroke="#334155" stroke-width="1" />
-  <circle cx="54" cy="19.5" r="5" fill="#0B2E24" stroke="#10B981" stroke-width="1" />
+    <!-- Minimalist Monochrome Controls -->
+    <circle cx="22" cy="20" r="5" fill="#182230" stroke="#2D3D52" stroke-width="1" />
+    <circle cx="38" cy="20" r="5" fill="#182230" stroke="#2D3D52" stroke-width="1" />
+    <circle cx="54" cy="20" r="5" fill="#082920" stroke="#34D399" stroke-width="1" />
 
-  <text x="480" y="23.5" text-anchor="middle" class="mono" font-size="11.5" fill="#94A3B8">thenuda@kali-dfir: ~/dossier  [tmux 0:sec-ops]</text>
-  <text x="938" y="23.5" text-anchor="end" class="mono" font-size="10.5" fill="#10B981">ZSH // READONLY</text>
+    <text x="480" y="24" text-anchor="middle" class="mono" font-size="11.5" fill="#94A3B8">thenuda@kali-dfir: ~/sec-dossier  //  tmux [0:ops]</text>
 
-  <!-- Vertical Split Pane Divider -->
-  <line x1="542" y1="38" x2="542" y2="356" stroke="#1D2836" stroke-width="1" />
+    <!-- Right Status Pill -->
+    <rect x="790" y="9" width="152" height="22" rx="11" fill="#082920" stroke="#155945" stroke-width="1" />
+    <circle class="pulse" cx="804" cy="20" r="3" fill="#34D399" filter="url(#ledGlow)" />
+    <text x="815" y="23.5" class="mono" font-size="10" font-weight="600" fill="#34D399" letter-spacing="0.8">DFIR SHELL [LIVE]</text>
 
-  <!-- Left Pane Command Header -->
-  <text x="28" y="68" class="mono" font-size="12" fill="#10B981">thenuda@kali-dfir</text>
-  <text x="150" y="68" class="mono" font-size="12" fill="#64748B">:~$</text>
-  <text x="176" y="68" class="mono" font-size="12" fill="#E6EDF3">cat operator_profile.yml</text>
-  <line x1="28" y1="78" x2="520" y2="78" stroke="#16202C" stroke-width="1" />
+    <!-- Vertical Split Pane Divider -->
+    <line x1="542" y1="40" x2="542" y2="374" stroke="#1C293A" stroke-width="1" />
 
-  <!-- Left Pane Rows -->
-    <text x="28" y="98" class="mono" font-size="12" fill="#10B981">operator   </text><text x="116" y="98" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="98" class="mono" font-size="12" fill="#E6EDF3">Thenuda Sahas Sooriyaarachchi</text>
-    <text x="28" y="122" class="mono" font-size="12" fill="#10B981">handle     </text><text x="116" y="122" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="122" class="mono" font-size="12" fill="#E6EDF3">thenudasahas2008  |  discord: zyrox_01xi</text>
-    <text x="28" y="146" class="mono" font-size="12" fill="#10B981">education  </text><text x="116" y="146" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="146" class="mono" font-size="12" fill="#E6EDF3">Pearson BTEC Level 5 HND - Cyber Security</text>
-    <text x="28" y="170" class="mono" font-size="12" fill="#10B981">credential </text><text x="116" y="170" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="170" class="mono" font-size="12" fill="#34D399">Certified Web Forensic Expert (CWFE-00411)</text>
-    <text x="28" y="194" class="mono" font-size="12" fill="#10B981">focus      </text><text x="116" y="194" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="194" class="mono" font-size="12" fill="#E6EDF3">DFIR, Network IDS, SIEM, AI/LLM Firewalls</text>
-    <text x="28" y="218" class="mono" font-size="12" fill="#10B981">forensics  </text><text x="116" y="218" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="218" class="mono" font-size="12" fill="#E6EDF3">FTK Imager, Autopsy, Kali Linux, UFS Explorer</text>
-    <text x="28" y="242" class="mono" font-size="12" fill="#10B981">stack      </text><text x="116" y="242" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="242" class="mono" font-size="12" fill="#E6EDF3">Python, TypeScript, Node.js, C#, FastAPI</text>
-    <text x="28" y="266" class="mono" font-size="12" fill="#10B981">website    </text><text x="116" y="266" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="266" class="mono" font-size="12" fill="#34D399">https://www.thenudasahas.site</text>
+    <!-- Left Pane Command -->
+    <text x="28" y="70" class="mono" font-size="12" fill="#34D399">thenuda@kali-dfir</text>
+    <text x="150" y="70" class="mono" font-size="12" fill="#64748B">:~$</text>
+    <text x="176" y="70" class="mono" font-size="12" fill="#FFFFFF">cat operator_profile.yml</text>
+    <line x1="28" y1="81" x2="520" y2="81" stroke="#141F2D" stroke-width="1" />
 
-  <!-- Left Pane Bottom Prompt -->
-  <line x1="28" y1="296" x2="520" y2="296" stroke="#16202C" stroke-width="1" />
-  <text x="28" y="324" class="mono" font-size="12" fill="#10B981">thenuda@kali-dfir</text>
-  <text x="150" y="324" class="mono" font-size="12" fill="#64748B">:~$</text>
-  <text x="176" y="324" class="mono" font-size="12" fill="#94A3B8">./monitor --defensive-stack</text>
-  <rect class="blink" x="374" y="312" width="8" height="14" fill="#10B981" />
+    <!-- Left Pane Dossier Output -->
+    <text x="28" y="104" class="mono" font-size="12" fill="#34D399">operator   </text><text x="116" y="104" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="104" class="mono" font-size="12" fill="#E6EDF3">Thenuda Sahas Sooriyaarachchi</text>
+    <text x="28" y="128.5" class="mono" font-size="12" fill="#34D399">handle     </text><text x="116" y="128.5" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="128.5" class="mono" font-size="12" fill="#E6EDF3">thenudasahas2008  |  discord: zyrox_01xi</text>
+    <text x="28" y="153.0" class="mono" font-size="12" fill="#34D399">education  </text><text x="116" y="153.0" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="153.0" class="mono" font-size="12" fill="#E6EDF3">Pearson BTEC Level 5 HND - Cyber Security</text>
+    <text x="28" y="177.5" class="mono" font-size="12" fill="#34D399">credential </text><text x="116" y="177.5" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="177.5" class="mono" font-size="12" fill="#34D399">Certified Web Forensic Expert (CWFE-00411)</text>
+    <text x="28" y="202.0" class="mono" font-size="12" fill="#34D399">focus      </text><text x="116" y="202.0" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="202.0" class="mono" font-size="12" fill="#E6EDF3">DFIR, Network IDS, SIEM, AI/LLM Firewalls</text>
+    <text x="28" y="226.5" class="mono" font-size="12" fill="#34D399">forensics  </text><text x="116" y="226.5" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="226.5" class="mono" font-size="12" fill="#E6EDF3">FTK Imager, Autopsy, Kali Linux, UFS Explorer</text>
+    <text x="28" y="251.0" class="mono" font-size="12" fill="#34D399">stack      </text><text x="116" y="251.0" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="251.0" class="mono" font-size="12" fill="#E6EDF3">Python, TypeScript, Node.js, C#, FastAPI</text>
+    <text x="28" y="275.5" class="mono" font-size="12" fill="#34D399">website    </text><text x="116" y="275.5" class="mono" font-size="12" fill="#64748B">:</text><text x="130" y="275.5" class="mono" font-size="12" fill="#34D399">https://www.thenudasahas.site</text>
 
-  <!-- Right Pane Command Header -->
-  <text x="562" y="68" class="mono" font-size="12" fill="#10B981">$</text>
-  <text x="576" y="68" class="mono" font-size="12" fill="#E6EDF3">sec-domains --active</text>
-  <text x="934" y="68" text-anchor="end" class="mono" font-size="10.5" fill="#64748B">3 MODULES</text>
+    <!-- Left Pane Live Footer Prompt -->
+    <line x1="28" y1="308" x2="520" y2="308" stroke="#141F2D" stroke-width="1" />
+    <text x="28" y="330" class="mono" font-size="10.5" fill="#64748B">[OK] Verified CWFE-00411  •  [OK] Defensive stack loaded</text>
+    <text x="28" y="352" class="mono" font-size="12" fill="#34D399">thenuda@kali-dfir</text>
+    <text x="150" y="352" class="mono" font-size="12" fill="#64748B">:~$</text>
+    <text x="176" y="352" class="mono" font-size="12" fill="#94A3B8">./watch --siem --dfir</text>
+    <rect class="blink" x="332" y="340" width="8" height="14" fill="#34D399" filter="url(#ledGlow)" />
 
-  <!-- Right Pane Domain Cards -->
-    <rect x="562" y="82" width="372" height="76" rx="8" fill="#121A24" stroke="#1D2836" stroke-width="1" />
-    <rect x="562" y="94" width="3" height="52" rx="1.5" fill="#10B981" />
-    <text x="576" y="103" class="mono" font-size="11.5" font-weight="600" fill="#E6EDF3" letter-spacing="0.6">01 // DFIR &amp; WEB FORENSICS</text>
-    <text x="576" y="120" class="sans" font-size="11.5" fill="#94A3B8">Evidence acquisition, integrity &amp; online preservation.</text>
-    <rect x="576" y="129" width="84" height="20" rx="4" fill="#090D12" stroke="#1D2836" stroke-width="1" /><text x="618.0" y="142.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">CWFE-00411</text><rect x="666" y="129" width="84" height="20" rx="4" fill="#090D12" stroke="#1D2836" stroke-width="1" /><text x="708.0" y="142.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">FTK Imager</text><rect x="756" y="129" width="64" height="20" rx="4" fill="#090D12" stroke="#1D2836" stroke-width="1" /><text x="787.8" y="142.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">Autopsy</text><rect x="826" y="129" width="70" height="20" rx="4" fill="#090D12" stroke="#1D2836" stroke-width="1" /><text x="860.8" y="142.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">R-Studio</text>
-    <rect x="562" y="168" width="372" height="76" rx="8" fill="#121A24" stroke="#1D2836" stroke-width="1" />
-    <rect x="562" y="180" width="3" height="52" rx="1.5" fill="#10B981" />
-    <text x="576" y="189" class="mono" font-size="11.5" font-weight="600" fill="#E6EDF3" letter-spacing="0.6">02 // DEFENSIVE SECURITY</text>
-    <text x="576" y="206" class="sans" font-size="11.5" fill="#94A3B8">SIEM detection rules, packet IDS, WAF &amp; LLM defense.</text>
-    <rect x="576" y="215" width="91" height="20" rx="4" fill="#090D12" stroke="#1D2836" stroke-width="1" /><text x="621.4" y="228.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">SentinelLog</text><rect x="673" y="215" width="98" height="20" rx="4" fill="#090D12" stroke="#1D2836" stroke-width="1" /><text x="721.6" y="228.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">PromptSentry</text><rect x="776" y="215" width="98" height="20" rx="4" fill="#090D12" stroke="#1D2836" stroke-width="1" /><text x="825.2" y="228.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">PacketSentry</text>
-    <rect x="562" y="254" width="372" height="76" rx="8" fill="#121A24" stroke="#1D2836" stroke-width="1" />
-    <rect x="562" y="266" width="3" height="52" rx="1.5" fill="#10B981" />
-    <text x="576" y="275" class="mono" font-size="11.5" font-weight="600" fill="#E6EDF3" letter-spacing="0.6">03 // SYSTEMS &amp; AUTOMATION</text>
-    <text x="576" y="292" class="sans" font-size="11.5" fill="#94A3B8">Security CLIs, 24/7 daemons &amp; full-stack platforms.</text>
-    <rect x="576" y="301" width="57" height="20" rx="4" fill="#090D12" stroke="#1D2836" stroke-width="1" /><text x="604.4" y="314.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">Python</text><rect x="639" y="301" width="64" height="20" rx="4" fill="#090D12" stroke="#1D2836" stroke-width="1" /><text x="670.6" y="314.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">Node.js</text><rect x="708" y="301" width="30" height="20" rx="4" fill="#090D12" stroke="#1D2836" stroke-width="1" /><text x="723.2" y="314.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">C#</text><rect x="744" y="301" width="64" height="20" rx="4" fill="#090D12" stroke="#1D2836" stroke-width="1" /><text x="775.8" y="314.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">FastAPI</text><rect x="814" y="301" width="57" height="20" rx="4" fill="#090D12" stroke="#1D2836" stroke-width="1" /><text x="842.0" y="314.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">Docker</text>
+    <!-- Right Pane Header -->
+    <text x="562" y="70" class="mono" font-size="12" fill="#34D399">$</text>
+    <text x="576" y="70" class="mono" font-size="12" fill="#FFFFFF">sec-domains --telemetry</text>
+    <text x="934" y="70" text-anchor="end" class="mono" font-size="10" fill="#64748B">3 ACTIVE MODULES</text>
+
+    <!-- Right Pane Elevated Domain Cards -->
+    <rect x="562" y="82" width="372" height="82" rx="9" fill="url(#termCard)" stroke="#1C293A" stroke-width="1" />
+    <rect x="562" y="94" width="3" height="58" rx="1.5" fill="url(#vAccent)" />
+    <text x="576" y="103" class="mono" font-size="11.5" font-weight="600" fill="#FFFFFF" letter-spacing="0.5">01 // DFIR &amp; WEB FORENSICS</text>
+    <text x="920" y="103" text-anchor="end" class="mono" font-size="9.5" fill="#34D399">ACTIVE</text>
+    <text x="576" y="119" class="sans" font-size="11.5" fill="#94A3B8">Evidence acquisition, integrity &amp; online preservation.</text>
+    <rect x="576" y="126" width="344" height="3" rx="1.5" fill="#141F2D" />
+    <rect x="576" y="126" width="302" height="3" rx="1.5" fill="url(#barGrad)" />
+    <rect x="576" y="134" width="82" height="20" rx="4" fill="#060A0F" stroke="#1C293A" stroke-width="1" /><text x="617.0" y="147.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">CWFE-00411</text><rect x="664" y="134" width="82" height="20" rx="4" fill="#060A0F" stroke="#1C293A" stroke-width="1" /><text x="705.0" y="147.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">FTK Imager</text><rect x="752" y="134" width="62" height="20" rx="4" fill="#060A0F" stroke="#1C293A" stroke-width="1" /><text x="783.0" y="147.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">Autopsy</text><rect x="820" y="134" width="69" height="20" rx="4" fill="#060A0F" stroke="#1C293A" stroke-width="1" /><text x="854.2" y="147.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">R-Studio</text>
+    <rect x="562" y="174" width="372" height="82" rx="9" fill="url(#termCard)" stroke="#1C293A" stroke-width="1" />
+    <rect x="562" y="186" width="3" height="58" rx="1.5" fill="url(#vAccent)" />
+    <text x="576" y="195" class="mono" font-size="11.5" font-weight="600" fill="#FFFFFF" letter-spacing="0.5">02 // DEFENSIVE SECURITY</text>
+    <text x="920" y="195" text-anchor="end" class="mono" font-size="9.5" fill="#34D399">ACTIVE</text>
+    <text x="576" y="211" class="sans" font-size="11.5" fill="#94A3B8">SIEM detection rules, packet IDS, WAF &amp; LLM defense.</text>
+    <rect x="576" y="218" width="344" height="3" rx="1.5" fill="#141F2D" />
+    <rect x="576" y="218" width="323" height="3" rx="1.5" fill="url(#barGrad)" />
+    <rect x="576" y="226" width="89" height="20" rx="4" fill="#060A0F" stroke="#1C293A" stroke-width="1" /><text x="620.4" y="239.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">SentinelLog</text><rect x="671" y="226" width="95" height="20" rx="4" fill="#060A0F" stroke="#1C293A" stroke-width="1" /><text x="718.4" y="239.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">PromptSentry</text><rect x="772" y="226" width="95" height="20" rx="4" fill="#060A0F" stroke="#1C293A" stroke-width="1" /><text x="819.8" y="239.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">PacketSentry</text>
+    <rect x="562" y="266" width="372" height="82" rx="9" fill="url(#termCard)" stroke="#1C293A" stroke-width="1" />
+    <rect x="562" y="278" width="3" height="58" rx="1.5" fill="url(#vAccent)" />
+    <text x="576" y="287" class="mono" font-size="11.5" font-weight="600" fill="#FFFFFF" letter-spacing="0.5">03 // SYSTEMS &amp; AUTOMATION</text>
+    <text x="920" y="287" text-anchor="end" class="mono" font-size="9.5" fill="#34D399">ACTIVE</text>
+    <text x="576" y="303" class="sans" font-size="11.5" fill="#94A3B8">Security CLIs, 24/7 daemons &amp; full-stack platforms.</text>
+    <rect x="576" y="310" width="344" height="3" rx="1.5" fill="#141F2D" />
+    <rect x="576" y="310" width="309" height="3" rx="1.5" fill="url(#barGrad)" />
+    <rect x="576" y="318" width="55" height="20" rx="4" fill="#060A0F" stroke="#1C293A" stroke-width="1" /><text x="603.6" y="331.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">Python</text><rect x="637" y="318" width="62" height="20" rx="4" fill="#060A0F" stroke="#1C293A" stroke-width="1" /><text x="668.2" y="331.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">Node.js</text><rect x="705" y="318" width="28" height="20" rx="4" fill="#060A0F" stroke="#1C293A" stroke-width="1" /><text x="719.3" y="331.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">C#</text><rect x="740" y="318" width="62" height="20" rx="4" fill="#060A0F" stroke="#1C293A" stroke-width="1" /><text x="770.5" y="331.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">FastAPI</text><rect x="807" y="318" width="55" height="20" rx="4" fill="#060A0F" stroke="#1C293A" stroke-width="1" /><text x="835.0" y="331.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">Docker</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="959" height="373" rx="14" fill="none" stroke="#1C293A" stroke-width="1" />
 </svg>

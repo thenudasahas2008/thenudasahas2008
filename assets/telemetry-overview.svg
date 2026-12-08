@@ -1,55 +1,205 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 214" width="960" height="214" role="img" aria-label="GitHub Telemetry Overview">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 476" width="960" height="476" role="img" aria-label="Thenuda Sahas Developer Telemetry Command Grid">
   <defs>
-    <clipPath id="langBarClip">
-      <rect x="24" y="160" width="912" height="10" rx="5" />
-    </clipPath>
+    <linearGradient id="dashBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090F17" />
+      <stop offset="100%" stop-color="#060A0F" />
+    </linearGradient>
+    <linearGradient id="subCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E1621" />
+      <stop offset="100%" stop-color="#090E15" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#2DD4BF" />
+    </linearGradient>
+    <linearGradient id="waveStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="50%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#2DD4BF" />
+    </linearGradient>
+    <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.30" />
+      <stop offset="75%" stop-color="#10B981" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="peakBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.02" />
+    </linearGradient>
+    <filter id="waveGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.8" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
     <style>
       .mono { font-family: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .pulse { animation: p 2.4s ease-in-out infinite; }
+      @keyframes p {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="959" height="213" rx="12" fill="#090D12" stroke="#1D2836" stroke-width="1" />
+  <!-- Main Outer Frame -->
+  <rect x="0.5" y="0.5" width="959" height="475" rx="14" fill="url(#dashBg)" stroke="#1C293A" stroke-width="1" />
 
-  <text x="24" y="29" class="mono" font-size="11" fill="#64748B" letter-spacing="1.2">TELEMETRY OVERVIEW  //  THENUDASAHAS2008</text>
-  <text x="936" y="29" text-anchor="end" class="mono" font-size="10.5" fill="#10B981">SYNCED: 2026-12-08 11:23 UTC</text>
+  <!-- Top Header Rail -->
+  <rect x="24" y="18" width="4" height="15" rx="2" fill="#34D399" />
+  <text x="36" y="30" class="mono" font-size="11.5" font-weight="700" fill="#FFFFFF" letter-spacing="1.2">THENUDASAHAS2008  //  TELEMETRY COMMAND GRID</text>
 
-  <rect x="24" y="46" width="218" height="82" rx="8" fill="#0E141C" stroke="#1D2836" stroke-width="1" />
-  <rect x="24" y="58" width="3" height="24" rx="1.5" fill="#10B981" />
-  <text x="38" y="66" class="mono" font-size="10" fill="#64748B" letter-spacing="0.9">CONTRIBUTIONS (1Y)</text>
-  <text x="38" y="97" class="sans" font-size="26" font-weight="700" fill="#34D399">199</text>
-  <text x="38" y="117" class="mono" font-size="10.5" fill="#94A3B8">20 active days</text>
-  <rect x="256" y="46" width="218" height="82" rx="8" fill="#0E141C" stroke="#1D2836" stroke-width="1" />
-  <rect x="256" y="58" width="3" height="24" rx="1.5" fill="#10B981" />
-  <text x="270" y="66" class="mono" font-size="10" fill="#64748B" letter-spacing="0.9">PUBLIC REPOSITORIES</text>
-  <text x="270" y="97" class="sans" font-size="26" font-weight="700" fill="#E6EDF3">17</text>
-  <text x="270" y="117" class="mono" font-size="10.5" fill="#94A3B8">0 stars  •  1 forks</text>
-  <rect x="488" y="46" width="218" height="82" rx="8" fill="#0E141C" stroke="#1D2836" stroke-width="1" />
-  <rect x="488" y="58" width="3" height="24" rx="1.5" fill="#10B981" />
-  <text x="502" y="66" class="mono" font-size="10" fill="#64748B" letter-spacing="0.9">COMMIT STREAK</text>
-  <text x="502" y="97" class="sans" font-size="26" font-weight="700" fill="#E6EDF3">3d</text>
-  <text x="502" y="117" class="mono" font-size="10.5" fill="#94A3B8">best streak: 4d</text>
-  <rect x="720" y="46" width="218" height="82" rx="8" fill="#0E141C" stroke="#1D2836" stroke-width="1" />
-  <rect x="720" y="58" width="3" height="24" rx="1.5" fill="#10B981" />
-  <text x="734" y="66" class="mono" font-size="10" fill="#64748B" letter-spacing="0.9">COMMITS &amp; NETWORK</text>
-  <text x="734" y="97" class="sans" font-size="26" font-weight="700" fill="#E6EDF3">165</text>
-  <text x="734" y="117" class="mono" font-size="10.5" fill="#94A3B8">7 followers</text>
+  <rect x="748" y="14" width="188" height="22" rx="11" fill="#082920" stroke="#155945" stroke-width="1" />
+  <circle class="pulse" cx="761" cy="25" r="3" fill="#34D399" />
+  <text x="771" y="28.5" class="mono" font-size="9.5" font-weight="600" fill="#34D399" letter-spacing="0.6">SYNC 2026-12-08 17:51 IST</text>
 
-  <!-- Language Distribution Header -->
-  <text x="24" y="151" class="mono" font-size="10" fill="#64748B" letter-spacing="1">PUBLIC REPOSITORY LANGUAGE DISTRIBUTION (TOP 5)</text>
-  <g clip-path="url(#langBarClip)">
-    <rect x="24" y="160" width="912" height="10" fill="#121A24" />
-    <rect x="24.00" y="160" width="734.09" height="10" fill="#10B981" />
-    <rect x="758.09" y="160" width="93.77" height="10" fill="#34D399" />
-    <rect x="851.86" y="160" width="41.84" height="10" fill="#64748B" />
-    <rect x="893.70" y="160" width="36.19" height="10" fill="#475569" />
-    <rect x="929.89" y="160" width="6.11" height="10" fill="#334155" />
+  <!-- PANEL 01: CONTRIBUTIONS & STREAK CORE -->
+  <g>
+    <rect x="24" y="52" width="364" height="204" rx="11" fill="url(#subCard)" stroke="#1C293A" stroke-width="1" />
+    <text x="42" y="75" class="mono" font-size="10.5" font-weight="600" fill="#34D399" letter-spacing="0.9">01 // CONTRIBUTIONS &amp; STREAK CORE</text>
+
+    <!-- Dual Concentric Radial Streak Ring -->
+    <circle cx="110" cy="166" r="54" fill="none" stroke="#141F2D" stroke-width="8" />
+    <circle cx="110" cy="166" r="54" fill="none" stroke="url(#ringGrad)" stroke-width="8" stroke-linecap="round"
+            stroke-dasharray="254.5 339.3" transform="rotate(-90 110 166)" filter="url(#waveGlow)" />
+    <circle cx="110" cy="166" r="42" fill="none" stroke="#141F2D" stroke-width="3" />
+    <circle cx="110" cy="166" r="42" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" opacity="0.65"
+            stroke-dasharray="163.6 263.9" transform="rotate(40 110 166)" />
+
+    <text x="110" y="168" text-anchor="middle" class="sans" font-size="30" font-weight="800" fill="#FFFFFF">03</text>
+    <text x="110" y="185" text-anchor="middle" class="mono" font-size="8.5" fill="#64748B" letter-spacing="0.9">DAYS STREAK</text>
+
+    <!-- Side Metric Stack -->
+    <g transform="translate(186, 92)">
+      <rect x="0" y="0" width="184" height="46" rx="7" fill="#060A0F" stroke="#141F2D" stroke-width="1" />
+      <rect x="0" y="8" width="3" height="30" rx="1.5" fill="#FFFFFF" />
+      <text x="12" y="14" class="mono" font-size="8.5" fill="#64748B" letter-spacing="0.8">TOTAL CONTRIBUTIONS (1Y)</text>
+      <text x="12" y="32" class="sans" font-size="18" font-weight="800" fill="#FFFFFF">201</text>
+      <text x="174" y="31" text-anchor="end" class="mono" font-size="8.5" fill="#64748B">Aug 2025 - Present</text>
+
+      <rect x="0" y="54" width="184" height="46" rx="7" fill="#060A0F" stroke="#141F2D" stroke-width="1" />
+      <rect x="0" y="62" width="3" height="30" rx="1.5" fill="#34D399" />
+      <text x="12" y="68" class="mono" font-size="8.5" fill="#64748B" letter-spacing="0.8">CURRENT STREAK</text>
+      <text x="12" y="86" class="sans" font-size="17" font-weight="800" fill="#34D399">3 days</text>
+      <text x="174" y="85" text-anchor="end" class="mono" font-size="8.5" fill="#64748B">Dec 6 to Dec 8</text>
+
+      <rect x="0" y="108" width="184" height="46" rx="7" fill="#060A0F" stroke="#141F2D" stroke-width="1" />
+      <rect x="0" y="116" width="3" height="30" rx="1.5" fill="#2DD4BF" />
+      <text x="12" y="122" class="mono" font-size="8.5" fill="#64748B" letter-spacing="0.8">LONGEST STREAK</text>
+      <text x="12" y="140" class="sans" font-size="17" font-weight="800" fill="#2DD4BF">4 days</text>
+      <text x="174" y="139" text-anchor="end" class="mono" font-size="8.5" fill="#64748B">Nov 19 to Nov 22</text>
+    </g>
   </g>
 
-  <!-- Language Legend -->
-  <rect x="24" y="182" width="9" height="9" rx="2" fill="#10B981" /><text x="39" y="190" class="mono" font-size="11" fill="#E6EDF3">JavaScript</text><text x="114" y="190" class="mono" font-size="11" fill="#64748B">80.4%</text>
-  <rect x="169" y="182" width="9" height="9" rx="2" fill="#34D399" /><text x="184" y="190" class="mono" font-size="11" fill="#E6EDF3">Python</text><text x="231" y="190" class="mono" font-size="11" fill="#64748B">10.3%</text>
-  <rect x="286" y="182" width="9" height="9" rx="2" fill="#64748B" /><text x="301" y="190" class="mono" font-size="11" fill="#E6EDF3">C#</text><text x="321" y="190" class="mono" font-size="11" fill="#64748B">4.6%</text>
-  <rect x="376" y="182" width="9" height="9" rx="2" fill="#475569" /><text x="391" y="190" class="mono" font-size="11" fill="#E6EDF3">TypeScript</text><text x="466" y="190" class="mono" font-size="11" fill="#64748B">4.0%</text>
-  <rect x="521" y="182" width="9" height="9" rx="2" fill="#334155" /><text x="536" y="190" class="mono" font-size="11" fill="#E6EDF3">HTML</text><text x="570" y="190" class="mono" font-size="11" fill="#64748B">0.7%</text>
+  <!-- PANEL 02: 24H COMMIT VELOCITY WAVEFORM -->
+  <g>
+    <rect x="402" y="52" width="534" height="204" rx="11" fill="url(#subCard)" stroke="#1C293A" stroke-width="1" />
+    <text x="420" y="75" class="mono" font-size="10.5" font-weight="600" fill="#34D399" letter-spacing="0.9">02 // 24H COMMIT VELOCITY WAVEFORM</text>
+    <text x="918" y="75" text-anchor="end" class="mono" font-size="10" fill="#64748B">152 commits  •  Peak 19:00 IST</text>
+
+    <!-- Highlighted Peak Window Band -->
+    <rect x="748.4" y="102" width="103.5" height="122" rx="4" fill="url(#peakBand)" stroke="#155945" stroke-width="0.7" stroke-dasharray="3 3" />
+    <rect x="722.2" y="84" width="156" height="17" rx="4" fill="#082920" stroke="#155945" stroke-width="0.9" />
+    <text x="800.2" y="95.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="600" fill="#34D399">PEAK WINDOW (15:00-20:59)</text>
+
+    <!-- Horizontal Grid & Axes -->
+    <line x1="438" y1="224.0" x2="914" y2="224.0" stroke="#141F2D" stroke-width="1" stroke-dasharray="3 4" /><text x="430" y="227.5" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">0</text>
+    <line x1="438" y1="189.3" x2="914" y2="189.3" stroke="#141F2D" stroke-width="1" stroke-dasharray="3 4" /><text x="430" y="192.8" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">8</text>
+    <line x1="438" y1="154.7" x2="914" y2="154.7" stroke="#141F2D" stroke-width="1" stroke-dasharray="3 4" /><text x="430" y="158.2" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">16</text>
+    <line x1="438" y1="120.0" x2="914" y2="120.0" stroke="#141F2D" stroke-width="1" stroke-dasharray="3 4" /><text x="430" y="123.5" text-anchor="end" class="mono" font-size="9.5" fill="#64748B">24</text>
+    <line x1="438" y1="224" x2="914" y2="224" stroke="#1C293A" stroke-width="1" />
+    <text x="438.0" y="242" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">00</text>
+    <text x="479.4" y="242" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">02</text>
+    <text x="520.8" y="242" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">04</text>
+    <text x="562.2" y="242" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">06</text>
+    <text x="603.6" y="242" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">08</text>
+    <text x="645.0" y="242" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">10</text>
+    <text x="686.3" y="242" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">12</text>
+    <text x="727.7" y="242" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">14</text>
+    <text x="769.1" y="242" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">16</text>
+    <text x="810.5" y="242" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">18</text>
+    <text x="851.9" y="242" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">20</text>
+    <text x="893.3" y="242" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">22</text>
+
+    <!-- Glowing Area & Bezier Curve -->
+    <path d="M 438.00 215.33 C 441.45 215.33, 451.80 223.28, 458.70 215.33 C 465.59 207.39, 472.49 168.39, 479.39 167.67 C 486.29 166.94, 493.19 203.78, 500.09 211.00 C 506.99 218.22, 513.88 209.56, 520.78 211.00 C 527.68 212.44, 534.58 217.50, 541.48 219.67 C 548.38 221.83, 555.28 223.28, 562.17 224.00 C 569.07 224.00, 575.97 224.00, 582.87 224.00 C 589.77 224.00, 596.67 224.00, 603.57 224.00 C 610.46 223.28, 617.36 220.39, 624.26 219.67 C 631.16 218.94, 638.06 218.94, 644.96 219.67 C 651.86 220.39, 658.75 224.00, 665.65 224.00 C 672.55 221.11, 679.45 208.83, 686.35 202.33 C 693.25 195.83, 700.14 184.28, 707.04 185.00 C 713.94 185.72, 720.84 213.17, 727.74 206.67 C 734.64 200.17, 741.54 151.78, 748.43 146.00 C 755.33 140.22, 762.23 168.39, 769.13 172.00 C 776.03 175.61, 782.93 161.17, 789.83 167.67 C 796.72 174.17, 803.62 217.50, 810.52 211.00 C 817.42 204.50, 824.32 140.94, 831.22 128.67 C 838.12 128.67, 845.01 130.83, 851.91 137.33 C 858.81 143.83, 865.71 153.94, 872.61 167.67 C 879.51 181.39, 886.41 214.61, 893.30 219.67 C 900.20 224.00, 910.55 201.61, 914.00 198.00 L 914.00 224.00 L 438.00 224.00 Z" fill="url(#waveFill)" />
+    <path d="M 438.00 215.33 C 441.45 215.33, 451.80 223.28, 458.70 215.33 C 465.59 207.39, 472.49 168.39, 479.39 167.67 C 486.29 166.94, 493.19 203.78, 500.09 211.00 C 506.99 218.22, 513.88 209.56, 520.78 211.00 C 527.68 212.44, 534.58 217.50, 541.48 219.67 C 548.38 221.83, 555.28 223.28, 562.17 224.00 C 569.07 224.00, 575.97 224.00, 582.87 224.00 C 589.77 224.00, 596.67 224.00, 603.57 224.00 C 610.46 223.28, 617.36 220.39, 624.26 219.67 C 631.16 218.94, 638.06 218.94, 644.96 219.67 C 651.86 220.39, 658.75 224.00, 665.65 224.00 C 672.55 221.11, 679.45 208.83, 686.35 202.33 C 693.25 195.83, 700.14 184.28, 707.04 185.00 C 713.94 185.72, 720.84 213.17, 727.74 206.67 C 734.64 200.17, 741.54 151.78, 748.43 146.00 C 755.33 140.22, 762.23 168.39, 769.13 172.00 C 776.03 175.61, 782.93 161.17, 789.83 167.67 C 796.72 174.17, 803.62 217.50, 810.52 211.00 C 817.42 204.50, 824.32 140.94, 831.22 128.67 C 838.12 128.67, 845.01 130.83, 851.91 137.33 C 858.81 143.83, 865.71 153.94, 872.61 167.67 C 879.51 181.39, 886.41 214.61, 893.30 219.67 C 900.20 224.00, 910.55 201.61, 914.00 198.00" fill="none" stroke="url(#waveStroke)" stroke-width="2.4" stroke-linecap="round" filter="url(#waveGlow)" />
+
+    <!-- Peak Markers -->
+    <circle cx="831.2" cy="128.7" r="4.2" fill="#34D399" filter="url(#waveGlow)" />
+    <circle cx="831.2" cy="128.7" r="1.6" fill="#FFFFFF" />
+    <text x="831.2" y="119.7" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#34D399">22</text>
+    <circle cx="748.4" cy="146.0" r="3.2" fill="#2DD4BF" filter="url(#waveGlow)" />
+    <circle cx="748.4" cy="146.0" r="1.6" fill="#FFFFFF" />
+    <text x="748.4" y="137.0" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#2DD4BF">18</text>
+    <circle cx="479.4" cy="167.7" r="3.2" fill="#2DD4BF" filter="url(#waveGlow)" />
+    <circle cx="479.4" cy="167.7" r="1.6" fill="#FFFFFF" />
+    <text x="479.4" y="158.7" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#2DD4BF">13</text>
+    <circle cx="789.8" cy="167.7" r="3.2" fill="#2DD4BF" filter="url(#waveGlow)" />
+    <circle cx="789.8" cy="167.7" r="1.6" fill="#FFFFFF" />
+    <text x="789.8" y="158.7" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="#2DD4BF">13</text>
+  </g>
+
+  <!-- PANEL 03 & PANEL 04: LANGUAGE MATRICES -->
+  <g>
+    <defs>
+      <clipPath id="segClip_24_270">
+        <rect x="42" y="310" width="414" height="8" rx="4" />
+      </clipPath>
+    </defs>
+    <rect x="24" y="270" width="450" height="184" rx="11" fill="url(#subCard)" stroke="#1C293A" stroke-width="1" />
+    <text x="42" y="294" class="mono" font-size="10.5" font-weight="600" fill="#34D399" letter-spacing="0.9">03 // REPOSITORY LANGUAGE MATRIX</text>
+    <text x="456" y="294" text-anchor="end" class="mono" font-size="10" fill="#64748B">TOP: PYTHON (69%)</text>
+    <g clip-path="url(#segClip_24_270)">
+      <rect x="42" y="310" width="414" height="8" fill="#141F2D" />
+    <rect x="42.00" y="310" width="284.62" height="8" fill="#10B981" />
+    <rect x="326.62" y="310" width="103.50" height="8" fill="#2DD4BF" />
+    <rect x="430.12" y="310" width="25.88" height="8" fill="#64748B" />
+    </g>
+  <circle cx="47" cy="348.5" r="3.2" fill="#10B981" />
+  <text x="58" y="352" class="mono" font-size="11.5" fill="#E6EDF3">Python</text>
+  <rect x="138" y="344.5" width="272" height="6.5" rx="3.25" fill="#141F2D" />
+  <rect x="138" y="344.5" width="187.0" height="6.5" rx="3.25" fill="#10B981" />
+  <text x="456" y="352" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#34D399">69%</text>
+  <circle cx="47" cy="382.5" r="3.2" fill="#2DD4BF" />
+  <text x="58" y="386" class="mono" font-size="11.5" fill="#E6EDF3">JavaScript</text>
+  <rect x="138" y="378.5" width="272" height="6.5" rx="3.25" fill="#141F2D" />
+  <rect x="138" y="378.5" width="68.0" height="6.5" rx="3.25" fill="#2DD4BF" />
+  <text x="456" y="386" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">25%</text>
+  <circle cx="47" cy="416.5" r="3.2" fill="#64748B" />
+  <text x="58" y="420" class="mono" font-size="11.5" fill="#E6EDF3">C#</text>
+  <rect x="138" y="412.5" width="272" height="6.5" rx="3.25" fill="#141F2D" />
+  <rect x="138" y="412.5" width="17.0" height="6.5" rx="3.25" fill="#64748B" />
+  <text x="456" y="420" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">6%</text>
+  </g>
+  <g>
+    <defs>
+      <clipPath id="segClip_486_270">
+        <rect x="504" y="310" width="414" height="8" rx="4" />
+      </clipPath>
+    </defs>
+    <rect x="486" y="270" width="450" height="184" rx="11" fill="url(#subCard)" stroke="#1C293A" stroke-width="1" />
+    <text x="504" y="294" class="mono" font-size="10.5" font-weight="600" fill="#34D399" letter-spacing="0.9">04 // COMMIT WEIGHT BY LANGUAGE</text>
+    <text x="918" y="294" text-anchor="end" class="mono" font-size="10" fill="#64748B">TOP: JAVASCRIPT (61%)</text>
+    <g clip-path="url(#segClip_486_270)">
+      <rect x="504" y="310" width="414" height="8" fill="#141F2D" />
+    <rect x="504.00" y="310" width="252.12" height="8" fill="#10B981" />
+    <rect x="756.12" y="310" width="130.04" height="8" fill="#2DD4BF" />
+    <rect x="886.15" y="310" width="31.85" height="8" fill="#64748B" />
+    </g>
+  <circle cx="509" cy="348.5" r="3.2" fill="#10B981" />
+  <text x="520" y="352" class="mono" font-size="11.5" fill="#E6EDF3">JavaScript</text>
+  <rect x="600" y="344.5" width="272" height="6.5" rx="3.25" fill="#141F2D" />
+  <rect x="600" y="344.5" width="165.6" height="6.5" rx="3.25" fill="#10B981" />
+  <text x="918" y="352" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#34D399">61%</text>
+  <circle cx="509" cy="382.5" r="3.2" fill="#2DD4BF" />
+  <text x="520" y="386" class="mono" font-size="11.5" fill="#E6EDF3">Python</text>
+  <rect x="600" y="378.5" width="272" height="6.5" rx="3.25" fill="#141F2D" />
+  <rect x="600" y="378.5" width="85.4" height="6.5" rx="3.25" fill="#2DD4BF" />
+  <text x="918" y="386" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">31%</text>
+  <circle cx="509" cy="416.5" r="3.2" fill="#64748B" />
+  <text x="520" y="420" class="mono" font-size="11.5" fill="#E6EDF3">C#</text>
+  <rect x="600" y="412.5" width="272" height="6.5" rx="3.25" fill="#141F2D" />
+  <rect x="600" y="412.5" width="20.9" height="6.5" rx="3.25" fill="#64748B" />
+  <text x="918" y="420" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">8%</text>
+  </g>
 </svg>

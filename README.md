@@ -3,7 +3,7 @@
 <!-- ========================================================================= -->
 
 <div align="center">
-  <img src="assets/hero-dossier.svg?v=1" width="100%" alt="Thenuda Sahas - Cybersecurity and Digital Forensics Profile" />
+  <img src="assets/hero-dossier.svg?v=2" width="100%" alt="Thenuda Sahas - Cybersecurity and Digital Forensics Profile" />
 
   <br /><br />
 
@@ -23,7 +23,7 @@
 ## Operator Dossier
 
 <p align="center">
-  <img src="assets/soc-terminal.svg?v=1" width="100%" alt="Thenuda Sahas DFIR and Security Analyst Terminal" />
+  <img src="assets/soc-terminal.svg?v=2" width="100%" alt="Thenuda Sahas DFIR and Security Analyst Terminal" />
 </p>
 
 ---
@@ -32,31 +32,31 @@
 
 <p align="center">
   <a href="https://github.com/thenudasahas2008/sentinel-log">
-    <img src="assets/card-sentinel-log.svg?v=1" width="48.5%" alt="sentinel-log - Security Log Intelligence Platform & SIEM" />
+    <img src="assets/card-sentinel-log.svg?v=2" width="48.5%" alt="sentinel-log - Security Log Intelligence Platform & SIEM" />
   </a>
   &nbsp;
   <a href="https://github.com/thenudasahas2008/PromptSentry">
-    <img src="assets/card-prompt-sentry.svg?v=1" width="48.5%" alt="PromptSentry - AI Security Gateway & LLM Firewall" />
+    <img src="assets/card-prompt-sentry.svg?v=2" width="48.5%" alt="PromptSentry - AI Security Gateway & LLM Firewall" />
   </a>
 </p>
 
 <p align="center">
   <a href="https://github.com/thenudasahas2008/packet-sentry-ids">
-    <img src="assets/card-packet-sentry.svg?v=1" width="48.5%" alt="packet-sentry-ids - Network Packet Analyzer & Anomaly IDS" />
+    <img src="assets/card-packet-sentry.svg?v=2" width="48.5%" alt="packet-sentry-ids - Network Packet Analyzer & Anomaly IDS" />
   </a>
   &nbsp;
   <a href="https://github.com/thenudasahas2008/mal-triage-sandbox">
-    <img src="assets/card-mal-triage.svg?v=1" width="48.5%" alt="mal-triage-sandbox - Static PE Binary Malware Inspector" />
+    <img src="assets/card-mal-triage.svg?v=2" width="48.5%" alt="mal-triage-sandbox - Static PE Binary Malware Inspector" />
   </a>
 </p>
 
 <p align="center">
   <a href="https://github.com/thenudasahas2008/api-shield-waf">
-    <img src="assets/card-api-shield.svg?v=1" width="48.5%" alt="api-shield-waf - Reverse Proxy API Gateway & WAF" />
+    <img src="assets/card-api-shield.svg?v=2" width="48.5%" alt="api-shield-waf - Reverse Proxy API Gateway & WAF" />
   </a>
   &nbsp;
   <a href="https://github.com/thenudasahas2008/DiscordAllQuestCompleter">
-    <img src="assets/card-quest-completer.svg?v=1" width="48.5%" alt="DiscordAllQuestCompleter - Standalone Windows Discord Quest Auto-Completer" />
+    <img src="assets/card-quest-completer.svg?v=2" width="48.5%" alt="DiscordAllQuestCompleter - Standalone Windows Discord Quest Auto-Completer" />
   </a>
 </p>
 
@@ -82,7 +82,7 @@
 ## Capability Matrix & Credentials
 
 <p align="center">
-  <img src="assets/stack-matrix.svg?v=1" width="100%" alt="Technical Stack, DFIR Tools and Verified Credentials" />
+  <img src="assets/stack-matrix.svg?v=2" width="100%" alt="Technical Stack, DFIR Tools and Verified Credentials" />
 </p>
 
 <div align="center">
@@ -100,16 +100,16 @@
 ## Live GitHub Telemetry
 
 <p align="center">
-  <img src="assets/telemetry-overview.svg?v=1" width="100%" alt="Live GitHub Telemetry Overview" />
+  <img src="assets/telemetry-overview.svg?v=2" width="100%" alt="Live GitHub Telemetry Overview" />
 </p>
 
 <p align="center">
-  <img src="assets/contrib-heatmap.svg?v=1" width="100%" alt="52-Week Contribution Activity Matrix" />
+  <img src="assets/contrib-heatmap.svg?v=2" width="100%" alt="52-Week Contribution Activity Matrix" />
 </p>
 
 <p align="center">
   <a href="https://github.com/thenudasahas2008?tab=overview">
-    <img src="assets/live-audit-log.svg?v=1" width="100%" alt="Live Public GitHub SOC Audit Feed" />
+    <img src="assets/live-audit-log.svg?v=2" width="100%" alt="Live Public GitHub SOC Audit Feed" />
   </a>
 </p>
 
@@ -136,5 +136,5 @@
 
   <br /><br />
 
-  <img src="assets/footer-seal.svg?v=1" width="100%" alt="Thenuda Sahas Footer" />
+  <img src="assets/footer-seal.svg?v=2" width="100%" alt="Thenuda Sahas Footer" />
 </div>
