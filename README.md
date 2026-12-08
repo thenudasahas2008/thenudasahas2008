@@ -3,63 +3,67 @@
 <!-- ========================================================================= -->
 
 <div align="center">
-  <img src="assets/hero-cyber-ops.svg?v=4" width="100%" alt="Thenuda Sahas - Cybersecurity and Security Engineering" />
+  <img src="assets/hero-sentinel.svg?v=5" width="100%" alt="Thenuda Sahas - Cybersecurity and Security Engineering" />
 
   <br /><br />
 
-  <!-- Carbon & Tactical Crimson Quick Navigation -->
-  <a href="#defense-pipeline"><img src="https://img.shields.io/badge/Defense_Pipeline-101217?style=flat-square&logo=owasp&logoColor=F43F5E" alt="Defense Pipeline" /></a>
-  <a href="#featured-systems"><img src="https://img.shields.io/badge/Systems-101217?style=flat-square&logo=gnubash&logoColor=F43F5E" alt="Featured Systems" /></a>
-  <a href="#technical-arsenal"><img src="https://img.shields.io/badge/Tech_Arsenal-101217?style=flat-square&logo=kalilinux&logoColor=F43F5E" alt="Technical Arsenal" /></a>
-  <a href="#live-telemetry"><img src="https://img.shields.io/badge/Telemetry-101217?style=flat-square&logo=githubactions&logoColor=F43F5E" alt="Live Telemetry" /></a>
+  <!-- Sleek Midnight Navigation & Social Dock -->
+  <a href="#live-console"><img src="https://img.shields.io/badge/Console-080D1A?style=flat-square&logo=windowsterminal&logoColor=38BDF8" alt="Console" /></a>
+  <a href="#featured-projects"><img src="https://img.shields.io/badge/Projects-080D1A?style=flat-square&logo=owasp&logoColor=F43F5E" alt="Projects" /></a>
+  <a href="#tech-stack"><img src="https://img.shields.io/badge/Tech_Stack-080D1A?style=flat-square&logo=kalilinux&logoColor=38BDF8" alt="Tech Stack" /></a>
+  <a href="#live-telemetry"><img src="https://img.shields.io/badge/Telemetry-080D1A?style=flat-square&logo=githubactions&logoColor=F43F5E" alt="Telemetry" /></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://www.thenudasahas.site/"><img src="https://img.shields.io/badge/SITE-thenudasahas.site-E11D48?style=flat-square&logo=googlechrome&logoColor=FAFAFA&labelColor=101217" alt="Website" /></a>
-  <a href="https://discord.com/users/1130940782145183864"><img src="https://img.shields.io/badge/DISCORD-zyrox__01xi-101217?style=flat-square&logo=discord&logoColor=D4D4D8" alt="Discord" /></a>
-  <img src="https://komarev.com/ghpvc/?username=thenudasahas2008&label=VIEWS&color=E11D48&labelColor=101217&style=flat-square" alt="Profile Views" />
+  <a href="https://www.thenudasahas.site/"><img src="https://img.shields.io/badge/Portfolio-thenudasahas.site-0284C7?style=flat-square&logo=googlechrome&logoColor=FFFFFF&labelColor=080D1A" alt="Portfolio" /></a>
+  <a href="https://discord.com/users/1130940782145183864"><img src="https://img.shields.io/badge/Discord-zyrox__01xi-080D1A?style=flat-square&logo=discord&logoColor=7DD3FC" alt="Discord" /></a>
+  <img src="https://komarev.com/ghpvc/?username=thenudasahas2008&label=VIEWS&color=E11D48&labelColor=080D1A&style=flat-square" alt="Profile Views" />
 </div>
 
 ---
 
-## Defense Pipeline
+## Live Console
 
 <p align="center">
-  <img src="assets/defense-architecture.svg?v=4" width="100%" alt="5-Stage Cyber Defense Pipeline" />
+  <img src="assets/live-console.svg?v=5" width="100%" alt="Thenuda Sahas Live Cyber-Ops Console" />
 </p>
 
 ---
 
-## Featured Systems
+## Featured Projects
 
 <p align="center">
-  <a href="https://github.com/thenudasahas2008/sentinel-log"><img src="assets/flagship-sentinel-log.svg?v=4" width="48.5%" alt="sentinel-log - Flagship SIEM" /></a>
+  <a href="https://github.com/thenudasahas2008/sentinel-log">
+    <img src="assets/card-sentinel-log.svg?v=5" width="48.5%" alt="sentinel-log - SIEM Platform" />
+  </a>
   &nbsp;
-  <a href="https://github.com/thenudasahas2008/PromptSentry"><img src="assets/flagship-prompt-sentry.svg?v=4" width="48.5%" alt="PromptSentry - Flagship AI Firewall" /></a>
+  <a href="https://github.com/thenudasahas2008/PromptSentry">
+    <img src="assets/card-prompt-sentry.svg?v=5" width="48.5%" alt="PromptSentry - AI Firewall" />
+  </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/thenudasahas2008/packet-sentry-ids"><img src="assets/bento-packet-sentry.svg?v=4" width="32%" alt="packet-sentry-ids - Network IDS" /></a>
+  <a href="https://github.com/thenudasahas2008/packet-sentry-ids">
+    <img src="assets/card-packet-sentry.svg?v=5" width="48.5%" alt="packet-sentry-ids - Network IDS" />
+  </a>
   &nbsp;
-  <a href="https://github.com/thenudasahas2008/mal-triage-sandbox"><img src="assets/bento-mal-triage.svg?v=4" width="32%" alt="mal-triage-sandbox - Static PE Malware Inspector" /></a>
-  &nbsp;
-  <a href="https://github.com/thenudasahas2008/api-shield-waf"><img src="assets/bento-api-shield.svg?v=4" width="32%" alt="api-shield-waf - Reverse Proxy API WAF" /></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/thenudasahas2008/DiscordAllQuestCompleter"><img src="assets/wide-quest-completer.svg?v=4" width="100%" alt="DiscordAllQuestCompleter - Standalone Windows Utility" /></a>
+  <a href="https://github.com/thenudasahas2008/DiscordAllQuestCompleter">
+    <img src="assets/card-quest-completer.svg?v=5" width="48.5%" alt="DiscordAllQuestCompleter - Windows Utility" />
+  </a>
 </p>
 
 <details>
-<summary><b>More Open-Source Security &amp; Automation Repositories (8 Additional Repos)</b></summary>
+<summary><b>Explore All 10 Additional Security &amp; Automation Repositories</b></summary>
 <br />
 
-| Repository | Layer | Language | Summary |
+| Repository | Focus | Language | Description |
 | :--- | :--- | :--- | :--- |
-| [`recon-nexus`](https://github.com/thenudasahas2008/recon-nexus) | Recon & ASM | `Python` | Attack Surface Management & OSINT reconnaissance framework |
-| [`threat-lens-cve`](https://github.com/thenudasahas2008/threat-lens-cve) | Vulnerability Intel | `Python` | Vulnerability prioritization & CVE intelligence ticker |
-| [`canary-vault`](https://github.com/thenudasahas2008/canary-vault) | Active Deception | `Python` | Cyber deception & honeytoken deployment toolkit |
+| [`mal-triage-sandbox`](https://github.com/thenudasahas2008/mal-triage-sandbox) | Malware Triage | `Python` | Static PE binary malware inspector with 0-100 composite threat scoring |
+| [`api-shield-waf`](https://github.com/thenudasahas2008/api-shield-waf) | API Security | `Python` | Reverse proxy API gateway with behavioral rate limiter & WAF |
+| [`recon-nexus`](https://github.com/thenudasahas2008/recon-nexus) | ASM & OSINT | `Python` | Attack Surface Management & OSINT reconnaissance framework |
 | [`vault-guard-secrets`](https://github.com/thenudasahas2008/vault-guard-secrets) | DevSecOps | `Python` | Pre-commit cryptographic secret & API key leak prevention engine |
+| [`canary-vault`](https://github.com/thenudasahas2008/canary-vault) | Cyber Deception | `Python` | Active deception & honeytoken deployment toolkit |
 | [`cloud-posture-audit`](https://github.com/thenudasahas2008/cloud-posture-audit) | Cloud Security | `Python` | Multi-cloud CIS benchmark & IAM security posture auditor |
-| [`Password-Strength-Checker`](https://github.com/thenudasahas2008/Password-Strength-Checker) | Cryptography | `Python` | CLI password entropy & strength assessment utility |
+| [`threat-lens-cve`](https://github.com/thenudasahas2008/threat-lens-cve) | Threat Intel | `Python` | Vulnerability prioritization & CVE intelligence ticker |
+| [`Password-Strength-Checker`](https://github.com/thenudasahas2008/Password-Strength-Checker) | Cryptography | `Python` | Educational CLI password entropy & strength assessment tool |
 | [`Baduwa`](https://github.com/thenudasahas2008/Baduwa) | Bot Systems | `JavaScript` | 24/7 Discord music bot with interactive controls & autoplay |
 | [`nexo-music`](https://github.com/thenudasahas2008/nexo-music) | Audio Engine | `JavaScript` | Zero-drop Discord music bot powered by multi-node Lavalink v4 |
 
@@ -67,24 +71,32 @@
 
 ---
 
-## Technical Arsenal
+## Tech Stack
 
-<p align="center">
-  <img src="assets/tech-arsenal.svg?v=4" width="100%" alt="Technical Arsenal - Security Tooling, Languages and Labs" />
-</p>
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=kali,linux,windows,powershell,python,cs,js,ts,nodejs&theme=dark" height="44" alt="Security OS and Languages" />
+  <br />
+  <img src="https://skillicons.dev/icons?i=fastapi,react,postgres,supabase,docker,git,github,vscode&theme=dark" height="44" alt="Frameworks and Infrastructure" />
+
+  <br /><br />
+
+  <img src="https://img.shields.io/badge/BLUE_TEAM-SIEM_%E2%80%A2_IDS_%E2%80%A2_PACKET_AUDIT-0B1222?style=for-the-badge&logo=owasp&logoColor=38BDF8" alt="Blue Team" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/APPSEC_%26_AI-WAF_%E2%80%A2_LLM_FIREWALLS-0B1222?style=for-the-badge&logo=kalilinux&logoColor=F43F5E" alt="AppSec and AI Security" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/SYSTEMS-PYTHON_%E2%80%A2_NODE_%E2%80%A2_C%23-0B1222?style=for-the-badge&logo=python&logoColor=7DD3FC" alt="Systems" />
+</div>
 
 ---
 
 ## Live Telemetry
 
 <p align="center">
-  <img src="assets/forensic-telemetry.svg?v=4" width="100%" alt="Live GitHub Telemetry Metrics" />
+  <img src="assets/cyber-interceptor-grid.svg?v=5" width="100%" alt="Sentinel-01 Animated 52-Week Contribution Matrix" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/thenudasahas2008?tab=overview">
-    <img src="assets/evidence-timeline.svg?v=4" width="100%" alt="Live Public GitHub Event Stream" />
-  </a>
+  <img src="assets/telemetry-command.svg?v=5" width="100%" alt="Live GitHub Telemetry Command Deck" />
 </p>
 
 ---
@@ -93,22 +105,22 @@
 
 <div align="center">
   <a href="https://www.thenudasahas.site/">
-    <img src="https://img.shields.io/badge/WEBSITE-thenudasahas.site-E11D48?style=for-the-badge&logo=googlechrome&logoColor=FAFAFA&labelColor=101217" height="32" alt="Website" />
-  </a>
-  &nbsp;
-  <a href="mailto:sahas.thenu@gmail.com">
-    <img src="https://img.shields.io/badge/EMAIL-sahas.thenu%40gmail.com-101217?style=for-the-badge&logo=gmail&logoColor=F43F5E" height="32" alt="Email" />
+    <img src="https://img.shields.io/badge/WEBSITE-thenudasahas.site-0284C7?style=for-the-badge&logo=googlechrome&logoColor=FFFFFF&labelColor=0B1222" height="34" alt="Website" />
   </a>
   &nbsp;
   <a href="https://discord.com/users/1130940782145183864">
-    <img src="https://img.shields.io/badge/DISCORD-zyrox__01xi-101217?style=for-the-badge&logo=discord&logoColor=D4D4D8" height="32" alt="Discord" />
+    <img src="https://img.shields.io/badge/DISCORD-zyrox__01xi-0B1222?style=for-the-badge&logo=discord&logoColor=38BDF8" height="34" alt="Discord" />
   </a>
   &nbsp;
   <a href="https://www.instagram.com/thenuda_sahas_/">
-    <img src="https://img.shields.io/badge/INSTAGRAM-thenuda__sahas__-101217?style=for-the-badge&logo=instagram&logoColor=D4D4D8" height="32" alt="Instagram" />
+    <img src="https://img.shields.io/badge/INSTAGRAM-thenuda__sahas__-0B1222?style=for-the-badge&logo=instagram&logoColor=F43F5E" height="34" alt="Instagram" />
+  </a>
+  &nbsp;
+  <a href="mailto:sahas.thenu@gmail.com">
+    <img src="https://img.shields.io/badge/EMAIL-sahas.thenu%40gmail.com-0B1222?style=for-the-badge&logo=gmail&logoColor=E2E8F0" height="34" alt="Email" />
   </a>
 
   <br /><br />
 
-  <img src="assets/dossier-footer.svg?v=4" width="100%" alt="Thenuda Sahas Footer" />
+  <img src="assets/footer-wave.svg?v=5" width="100%" alt="Thenuda Sahas Cyber Wave Footer" />
 </div>

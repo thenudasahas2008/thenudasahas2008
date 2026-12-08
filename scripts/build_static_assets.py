@@ -1,6 +1,5 @@
-"""Generate pure-tech Stealth Carbon & Tactical Crimson cybersecurity SVGs
-for Thenuda Sahas (thenudasahas2008) GitHub profile README.
-Zero academic/CV/certificate clutter - 100% security engineering & systems focus.
+"""Generate luminous Midnight Obsidian + Ice-Cyan (Blue Team) & Crimson (Red Team)
+cybersecurity SVGs for Thenuda Sahas (thenudasahas2008) GitHub profile.
 """
 
 from html import escape
@@ -9,613 +8,482 @@ from pathlib import Path
 ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
-# Stealth Carbon & Tactical Crimson Palette
-CARBON_VOID = "#07080A"
-CARBON_BASE = "#0B0C10"
-CARBON_PANEL = "#101217"
-CARBON_ELEV = "#151820"
-RULE = "#22252E"
-RULE_LIGHT = "#2E323F"
-RULE_DIM = "#181B22"
+# Midnight Obsidian + Blue-Team Ice-Cyan & Red-Team Crimson
+BG_ABYSS = "#050811"
+BG_DARK = "#080D1A"
+BG_CARD = "#0B1222"
+BG_ELEV = "#10192E"
+BORDER = "#1A2640"
+BORDER_GLOW = "#25375C"
+BORDER_DIM = "#131C31"
 
-TXT_WHITE = "#FAFAFA"
-TXT_SILVER = "#D4D4D8"
-TXT_MUTED = "#71717A"
-TXT_DIM = "#52525B"
+TXT_WHITE = "#FFFFFF"
+TXT_ICE = "#E2E8F0"
+TXT_SLATE = "#94A3B8"
+TXT_MUTED = "#64748B"
 
-CRIMSON = "#E11D48"
-CRIMSON_BRIGHT = "#F43F5E"
-CRIMSON_DIM = "#260B13"
-CRIMSON_BORDER = "#5C1628"
+CYAN = "#38BDF8"
+CYAN_BRIGHT = "#7DD3FC"
+CYAN_DEEP = "#0284C7"
+CYAN_DIM = "#08253A"
+CYAN_BRD = "#144C73"
+
+CRIMSON = "#F43F5E"
+CRIMSON_DEEP = "#E11D48"
+CRIMSON_DIM = "#2C0B17"
+CRIMSON_BRD = "#6B1732"
 
 FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 FONT_MONO = "'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace"
 
 
-def build_hero_cyber_ops() -> str:
-    # Live network topology nodes on right side (x: 610..925, y: 58..248)
-    nodes = [
-        ("SIEM", 772, 148, True),
-        ("IDS", 654, 96, False),
-        ("WAF", 662, 206, False),
-        ("LLM", 888, 96, False),
-        ("PE", 886, 204, False),
-        ("OSINT", 772, 66, False),
-        ("AUTO", 772, 232, False),
-    ]
-    edges = [
-        (654, 96, 772, 148),
-        (662, 206, 772, 148),
-        (888, 96, 772, 148),
-        (886, 204, 772, 148),
-        (772, 66, 772, 148),
-        (772, 232, 772, 148),
-        (654, 96, 772, 66),
-        (772, 66, 888, 96),
-        (654, 96, 662, 206),
-        (888, 96, 886, 204),
-        (662, 206, 772, 232),
-        (772, 232, 886, 204),
-    ]
-
-    edge_svg = []
-    for idx, (x1, y1, x2, y2) in enumerate(edges):
-        is_core = idx < 6
-        col = CRIMSON_BORDER if is_core else RULE
-        dash = ' stroke-dasharray="4 4"' if not is_core else ""
-        edge_svg.append(
-            f'      <line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{col}" stroke-width="{1.2 if is_core else 0.9}"{dash} />'
-        )
-
-    # Animated traveling crimson packets along core edges using SMIL animateMotion
-    packets = [
-        ("M 654 96 L 772 148", "2.6s", "0s"),
-        ("M 888 96 L 772 148", "3.1s", "0.8s"),
-        ("M 662 206 L 772 148", "2.9s", "1.4s"),
-        ("M 772 148 L 886 204", "3.4s", "0.4s"),
-        ("M 772 66 L 772 148", "2.4s", "1.1s"),
-        ("M 772 232 L 772 148", "2.8s", "1.9s"),
-    ]
-    pkt_svg = []
-    for path_d, dur, begin in packets:
-        pkt_svg.append(
-            f'''      <circle r="2.6" fill="{CRIMSON_BRIGHT}" filter="url(#redGlow)">
-        <animateMotion dur="{dur}" begin="{begin}" repeatCount="indefinite" path="{path_d}" />
-      </circle>'''
-        )
-
-    node_svg = []
-    for label, nx, ny, is_hub in nodes:
-        if is_hub:
-            node_svg.append(
-                f'''      <circle cx="{nx}" cy="{ny}" r="28" fill="{CRIMSON_DIM}" stroke="{CRIMSON_BRIGHT}" stroke-width="1.8" filter="url(#redGlow)" />
-      <circle cx="{nx}" cy="{ny}" r="36" fill="none" stroke="{CRIMSON}" stroke-width="0.9" stroke-dasharray="6 6" class="hub-spin" />
-      <text x="{nx}" y="{ny + 4}" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="{TXT_WHITE}" letter-spacing="1">{label}</text>'''
-            )
-        else:
-            node_svg.append(
-                f'''      <rect x="{nx - 24}" y="{ny - 12}" width="48" height="24" rx="6" fill="{CARBON_PANEL}" stroke="{RULE_LIGHT}" stroke-width="1" />
-      <text x="{nx}" y="{ny + 3.5}" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="{TXT_SILVER}" letter-spacing="0.6">{label}</text>'''
-            )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 296" width="960" height="296" role="img" aria-label="Thenuda Sahas - Cybersecurity and Security Engineering">
+def build_hero_sentinel() -> str:
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 288" width="960" height="288" role="img" aria-label="Thenuda Sahas - Cybersecurity and Security Engineering">
   <defs>
-    <linearGradient id="hBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0E1015" />
-      <stop offset="55%" stop-color="#090A0D" />
-      <stop offset="100%" stop-color="#060709" />
+    <linearGradient id="bgMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A1226" />
+      <stop offset="52%" stop-color="#060A14" />
+      <stop offset="100%" stop-color="#090814" />
     </linearGradient>
-    <linearGradient id="topCrim" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{CRIMSON}" stop-opacity="0.95" />
-      <stop offset="45%" stop-color="{CRIMSON_BRIGHT}" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="{CRIMSON}" stop-opacity="0" />
-    </linearGradient>
-    <radialGradient id="hubAura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="{CRIMSON}" stop-opacity="0.22" />
-      <stop offset="60%" stop-color="{CRIMSON}" stop-opacity="0.04" />
+    <radialGradient id="cyanAura" cx="18%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="{CYAN}" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="{CYAN_DEEP}" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="{CYAN}" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="redAura" cx="88%" cy="30%" r="42%">
+      <stop offset="0%" stop-color="{CRIMSON}" stop-opacity="0.16" />
+      <stop offset="60%" stop-color="{CRIMSON_DEEP}" stop-opacity="0.03" />
       <stop offset="100%" stop-color="{CRIMSON}" stop-opacity="0" />
     </radialGradient>
-    <pattern id="microDot" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="0.8" fill="#20232C" />
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#E0F2FE" />
+      <stop offset="100%" stop-color="{CYAN_BRIGHT}" />
+    </linearGradient>
+    <linearGradient id="crestRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{CYAN_BRIGHT}" />
+      <stop offset="60%" stop-color="{CYAN_DEEP}" />
+      <stop offset="100%" stop-color="{CRIMSON}" />
+    </linearGradient>
+    <linearGradient id="topEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{CYAN}" stop-opacity="0" />
+      <stop offset="30%" stop-color="{CYAN}" stop-opacity="0.85" />
+      <stop offset="72%" stop-color="{CRIMSON}" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="{CRIMSON}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{CYAN}" stop-opacity="0" />
+      <stop offset="50%" stop-color="{CYAN}" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="{CYAN}" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="fineGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#13203A" stroke-width="0.65" />
     </pattern>
-    <filter id="redGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2.8" result="b" />
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="b" />
       <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
     </filter>
     <clipPath id="hClip">
-      <rect x="0.5" y="0.5" width="959" height="295" rx="12" />
+      <rect x="0.5" y="0.5" width="959" height="287" rx="16" />
     </clipPath>
     <style>
       .mono {{ font-family: {FONT_MONO}; }}
       .sans {{ font-family: {FONT_SANS}; }}
-      .pulse {{ animation: p 2.1s ease-in-out infinite; }}
-      .blink {{ animation: b 1.05s step-end infinite; }}
-      .hub-spin {{ transform-origin: 772px 148px; animation: spin 24s linear infinite; }}
-      @keyframes p {{
-        0%, 100% {{ opacity: 1; }}
-        50% {{ opacity: 0.3; }}
-      }}
-      @keyframes b {{
-        0%, 50% {{ opacity: 1; }}
-        51%, 100% {{ opacity: 0; }}
-      }}
-      @keyframes spin {{
-        from {{ transform: rotate(0deg); }}
-        to {{ transform: rotate(360deg); }}
-      }}
+      .pulse {{ animation: p 2.2s ease-in-out infinite; }}
+      .cw {{ transform-origin: 146px 146px; animation: spinCW 22s linear infinite; }}
+      .ccw {{ transform-origin: 146px 146px; animation: spinCCW 16s linear infinite; }}
+      .sweep {{ animation: sw 9.5s linear infinite; }}
+      .f1 {{ animation: fl1 6s ease-in-out infinite; }}
+      .f2 {{ animation: fl2 8s ease-in-out infinite; }}
+      @keyframes p {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+      @keyframes spinCW {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
+      @keyframes spinCCW {{ from {{ transform: rotate(360deg); }} to {{ transform: rotate(0deg); }} }}
+      @keyframes sw {{ 0% {{ transform: translateX(-240px); }} 100% {{ transform: translateX(1060px); }} }}
+      @keyframes fl1 {{ 0%, 100% {{ transform: translateY(0px); opacity: 0.45; }} 50% {{ transform: translateY(-7px); opacity: 0.95; }} }}
+      @keyframes fl2 {{ 0%, 100% {{ transform: translateY(0px); opacity: 0.35; }} 50% {{ transform: translateY(7px); opacity: 0.85; }} }}
     </style>
   </defs>
 
   <g clip-path="url(#hClip)">
-    <rect width="960" height="296" fill="url(#hBg)" />
-    <rect width="960" height="296" fill="url(#microDot)" opacity="0.9" />
-    <rect x="0" y="0" width="960" height="2.5" fill="url(#topCrim)" />
+    <!-- Velvet Midnight Canvas & Dual Atmospheric Auras -->
+    <rect width="960" height="288" fill="url(#bgMain)" />
+    <rect width="960" height="288" fill="url(#fineGrid)" opacity="0.65" />
+    <rect width="960" height="288" fill="url(#cyanAura)" />
+    <rect width="960" height="288" fill="url(#redAura)" />
+    <rect class="sweep" x="0" y="0" width="210" height="288" fill="url(#sweepGrad)" />
+    <rect x="80" y="0.5" width="800" height="2" fill="url(#topEdge)" />
 
-    <!-- Right Topology Ambient Glow -->
-    <circle cx="772" cy="148" r="145" fill="url(#hubAura)" />
+    <!-- Subtle Horizon Wave Accent -->
+    <path d="M 0 254 Q 240 228 480 250 T 960 240 L 960 288 L 0 288 Z" fill="#0B1528" opacity="0.55" />
+    <path d="M 0 254 Q 240 228 480 250 T 960 240" fill="none" stroke="{CYAN}" stroke-width="1" opacity="0.22" />
 
-    <!-- Top Minimalist Status Bar -->
-    <rect x="0" y="2.5" width="960" height="34" fill="#0C0E13" />
-    <line x1="0" y1="36.5" x2="960" y2="36.5" stroke="{RULE}" stroke-width="1" />
+    <!-- Floating Ambient Particles -->
+    <circle class="f1" cx="694" cy="68" r="2" fill="{CYAN_BRIGHT}" filter="url(#glow)" />
+    <circle class="f2" cx="842" cy="192" r="2.2" fill="{CRIMSON}" filter="url(#glow)" />
+    <circle class="f1" cx="892" cy="112" r="1.5" fill="{CYAN}" />
+    <circle class="f2" cx="586" cy="218" r="1.6" fill="{CYAN_BRIGHT}" />
+    <circle class="f1" cx="764" cy="136" r="1.4" fill="{TXT_SLATE}" />
 
-    <circle class="pulse" cx="26" cy="19.5" r="3.5" fill="{CRIMSON_BRIGHT}" filter="url(#redGlow)" />
-    <text x="38" y="23" class="mono" font-size="10.5" font-weight="700" fill="{TXT_WHITE}" letter-spacing="1.4">SYSTEM.ONLINE</text>
-    <text x="150" y="23" class="mono" font-size="10.5" fill="{RULE_LIGHT}">|</text>
-    <text x="164" y="23" class="mono" font-size="10.5" fill="{TXT_MUTED}" letter-spacing="1">HANDLE: <tspan fill="{TXT_SILVER}">@thenudasahas2008</tspan></text>
+    <!-- Top-Right Minimal HUD Coordinates -->
+    <text x="928" y="34" text-anchor="end" class="mono" font-size="10.5" fill="{TXT_MUTED}" letter-spacing="1">NODE: <tspan fill="{TXT_ICE}">LK-01</tspan></text>
+    <text x="928" y="51" text-anchor="end" class="mono" font-size="10.5" fill="{TXT_MUTED}" letter-spacing="1">TZ: <tspan fill="{CYAN_BRIGHT}">UTC+05:30</tspan></text>
 
-    <text x="936" y="23" text-anchor="end" class="mono" font-size="10" fill="{TXT_MUTED}" letter-spacing="1">SRI LANKA  •  UTC+05:30</text>
-
-    <!-- Left Bold Identity Block (Zero Academic / CV Clutter) -->
-    <text x="38" y="78" class="mono" font-size="11" font-weight="600" fill="{CRIMSON_BRIGHT}" letter-spacing="1.5">&gt; CYBERSECURITY  •  SECURITY ENGINEERING  •  AUTOMATION</text>
-
-    <text x="36" y="138" class="sans" font-size="52" font-weight="800" fill="{TXT_WHITE}" letter-spacing="2">THENUDA</text>
-    <text x="36" y="188" class="sans" font-size="46" font-weight="700" fill="{TXT_SILVER}" letter-spacing="2">SAHAS<tspan class="blink" fill="{CRIMSON_BRIGHT}">_</tspan></text>
-
-    <text x="38" y="218" class="sans" font-size="14" fill="{TXT_MUTED}">Building defensive security engines, packet analyzers, AI firewalls &amp; 24/7 systems.</text>
-
-    <!-- Bottom Pure-Engineering Telemetry Ticker -->
-    <line x1="38" y1="242" x2="588" y2="242" stroke="{RULE}" stroke-width="1" />
-    <text x="38" y="264" class="mono" font-size="10.5" fill="{TXT_MUTED}">ARSENAL: <tspan fill="{TXT_WHITE}" font-weight="600">11 SECURITY TOOLS</tspan>   <tspan fill="{CRIMSON}">/</tspan>   CORE: <tspan fill="{TXT_SILVER}">PYTHON • NODE • C#</tspan>   <tspan fill="{CRIMSON}">/</tspan>   <tspan fill="{CRIMSON_BRIGHT}">thenudasahas.site</tspan></text>
-
-    <!-- Subtle Vertical Separator -->
-    <line x1="612" y1="54" x2="612" y2="274" stroke="{RULE_DIM}" stroke-width="1" stroke-dasharray="3 4" />
-
-    <!-- Right Interactive-Style Live Security Mesh Topology -->
+    <!-- LEFT SCULPTED CYBER-SENTINEL CREST (cx=146, cy=146) -->
     <g>
-{chr(10).join(edge_svg)}
-{chr(10).join(pkt_svg)}
-{chr(10).join(node_svg)}
-      <text x="772" y="274" text-anchor="middle" class="mono" font-size="9.5" fill="{TXT_DIM}" letter-spacing="1.3">ACTIVE DEFENSE MESH  //  LIVE PACKET FLOW</text>
+      <circle cx="146" cy="146" r="84" fill="#070D1C" stroke="{BORDER}" stroke-width="1.2" />
+      <circle class="cw" cx="146" cy="146" r="76" fill="none" stroke="url(#crestRing)" stroke-width="2" stroke-dasharray="28 14 8 14" opacity="0.9" />
+      <circle class="ccw" cx="146" cy="146" r="62" fill="none" stroke="{CYAN}" stroke-width="1" stroke-dasharray="18 14" opacity="0.55" />
+
+      <!-- Glowing Glass Hex-Shield Emblem -->
+      <path d="M 146 98 L 184 114 L 184 148 C 184 174 167 189 146 198 C 125 189 108 174 108 148 L 108 114 Z"
+            fill="#0A162C" stroke="url(#crestRing)" stroke-width="2.2" filter="url(#glow)" />
+      <path d="M 146 108 L 174 120 L 174 147 C 174 167 162 178 146 186 C 130 178 118 167 118 147 L 118 120 Z"
+            fill="#071122" stroke="{CYAN_BRD}" stroke-width="1" />
+
+      <!-- Stylized Geometric "TS" Visor Core -->
+      <path d="M 128 134 L 164 134 M 146 134 L 146 168" fill="none" stroke="{TXT_WHITE}" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M 132 146 L 141 155 L 132 164" fill="none" stroke="{CYAN_BRIGHT}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 160 146 L 151 155 L 160 164" fill="none" stroke="{CRIMSON}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <circle class="pulse" cx="146" cy="122" r="3" fill="{CRIMSON}" filter="url(#glow)" />
+    </g>
+
+    <!-- MAIN IDENTITY BLOCK -->
+    <g transform="translate(264, 58)">
+      <!-- Glowing Status Pill -->
+      <rect x="0" y="0" width="276" height="26" rx="13" fill="{CYAN_DIM}" stroke="{CYAN_BRD}" stroke-width="1" />
+      <circle class="pulse" cx="15" cy="13" r="3.5" fill="{CYAN_BRIGHT}" filter="url(#glow)" />
+      <text x="27" y="17" class="mono" font-size="10.5" font-weight="600" fill="{CYAN_BRIGHT}" letter-spacing="1.2">OPERATOR // CYBERSECURITY</text>
+
+      <!-- Bold Luminous Display Title -->
+      <text x="-2" y="84" class="sans" font-size="52" font-weight="800" fill="url(#titleGrad)" letter-spacing="2">THENUDA SAHAS</text>
+
+      <!-- Clean Subtitle -->
+      <text x="0" y="114" class="sans" font-size="15.5" fill="{TXT_ICE}" opacity="0.92">Security Engineering  <tspan fill="{CYAN}">◆</tspan>  Network &amp; AI Defense  <tspan fill="{CRIMSON}">◆</tspan>  Automation</text>
+
+      <!-- 3 Restrained Glassmorphic Spec Pills -->
+      <g transform="translate(0, 138)">
+        <rect x="0" y="0" width="176" height="32" rx="8" fill="{BG_CARD}" stroke="{CYAN_BRD}" stroke-width="1" />
+        <text x="88" y="20" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="{CYAN_BRIGHT}">PYTHON / NODE / C#</text>
+
+        <rect x="188" y="0" width="186" height="32" rx="8" fill="{BG_CARD}" stroke="{CRIMSON_BRD}" stroke-width="1" />
+        <text x="281" y="20" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="{CRIMSON}">SIEM • IDS • WAF • LLM</text>
+
+        <rect x="386" y="0" width="166" height="32" rx="8" fill="{BG_CARD}" stroke="{BORDER_GLOW}" stroke-width="1" />
+        <text x="469" y="20" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="{TXT_WHITE}">thenudasahas.site</text>
+      </g>
     </g>
   </g>
 
-  <rect x="0.5" y="0.5" width="959" height="295" rx="12" fill="none" stroke="{RULE}" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="959" height="287" rx="16" fill="none" stroke="{BORDER}" stroke-width="1" />
 </svg>
 '''
 
 
-def build_defense_architecture() -> str:
-    stages = [
-        ("01", "RECON & ASM", ["recon-nexus", "threat-lens-cve"], "Attack surface & CVE intel"),
-        ("02", "EDGE & AI GUARD", ["api-shield-waf", "PromptSentry"], "API WAF & LLM firewall"),
-        ("03", "NET & DECEPTION", ["packet-sentry-ids", "canary-vault"], "Packet IDS & honeytokens"),
-        ("04", "TRIAGE & CLOUD", ["mal-triage-sandbox", "vault-guard-secrets", "cloud-posture-audit"], "PE malware, secrets & IAM"),
-        ("05", "SIEM & CRYPTO", ["sentinel-log", "Password-Strength"], "Log SIEM & entropy audit"),
+def build_live_console() -> str:
+    rows = [
+        ("operator", "Thenuda Sahas (@thenudasahas2008)", TXT_WHITE),
+        ("focus", "Defensive Security, Packet Analysis, SIEM & AI Firewalls", TXT_ICE),
+        ("languages", "Python, JavaScript, TypeScript, C#, Bash, PowerShell", CYAN_BRIGHT),
+        ("arsenal", "11 Open-Source Security Tools + 24/7 Automation Systems", TXT_ICE),
+        ("discord", "zyrox_01xi  |  web: https://www.thenudasahas.site", CRIMSON),
     ]
-
-    col_w = 172
-    gap = 13
-    start_x = 24
-    nodes_svg = []
-
-    for idx, (num, title, repos, sub) in enumerate(stages):
-        x = start_x + idx * (col_w + gap)
-        cx = x + col_w / 2.0
-        is_end = idx == 4
-
-        repo_rows = []
-        ry = 148
-        for r in repos:
-            is_hi = r in ("PromptSentry", "sentinel-log")
-            bg = CRIMSON_DIM if is_hi else CARBON_VOID
-            brd = CRIMSON_BORDER if is_hi else RULE
-            fg = TXT_WHITE if is_hi else TXT_SILVER
-            repo_rows.append(
-                f'    <rect x="{x + 10}" y="{ry}" width="{col_w - 20}" height="24" rx="5" fill="{bg}" stroke="{brd}" stroke-width="1" />\n'
-                f'    <circle cx="{x + 21}" cy="{ry + 12}" r="2.2" fill="{CRIMSON_BRIGHT if is_hi else TXT_MUTED}" />\n'
-                f'    <text x="{x + 30}" y="{ry + 15.5}" class="mono" font-size="10" fill="{fg}">{escape(r)}</text>'
-            )
-            ry += 30
-
-        nodes_svg.append(
-            f'''  <g>
-    <circle cx="{cx:.1f}" cy="76" r="13" fill="{CARBON_BASE}" stroke="{CRIMSON if is_end else RULE_LIGHT}" stroke-width="1.6" />
-    <text x="{cx:.1f}" y="80" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="{CRIMSON_BRIGHT if is_end else TXT_WHITE}">{num}</text>
-    <line x1="{cx:.1f}" y1="89" x2="{cx:.1f}" y2="108" stroke="{RULE_LIGHT}" stroke-width="1" stroke-dasharray="2 2" />
-
-    <rect x="{x}" y="108" width="{col_w}" height="154" rx="8" fill="url(#stageCard)" stroke="{CRIMSON_BORDER if is_end else RULE}" stroke-width="1" />
-    <rect x="{x}" y="108" width="{col_w}" height="2" rx="1" fill="{CRIMSON if is_end else RULE_LIGHT}" />
-    <text x="{x + 12}" y="127" class="mono" font-size="10" font-weight="700" fill="{CRIMSON_BRIGHT if is_end else TXT_WHITE}" letter-spacing="0.6">{escape(title)}</text>
-    <text x="{x + 12}" y="140" class="sans" font-size="9.5" fill="{TXT_MUTED}">{escape(sub)}</text>
-{chr(10).join(repo_rows)}
-  </g>'''
+    rows_svg = []
+    ry = 116
+    for k, v, col in rows:
+        rows_svg.append(
+            f'    <text x="34" y="{ry}" class="mono" font-size="12.5" fill="{CYAN}">{escape(k):<11}</text>'
+            f'<text x="128" y="{ry}" class="mono" font-size="12.5" fill="{TXT_MUTED}">:</text>'
+            f'<text x="144" y="{ry}" class="mono" font-size="12.5" fill="{col}">{escape(v)}</text>'
         )
+        ry += 28
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 286" width="960" height="286" role="img" aria-label="5-Stage Cyber Defense Pipeline">
+    # Live animated 5-band defense equalizer on right side of console
+    bands = [
+        ("SIEM", 74, CYAN, "eq1", "2.1s"),
+        ("IDS", 58, CYAN_BRIGHT, "eq2", "1.7s"),
+        ("WAF", 66, CRIMSON, "eq3", "2.4s"),
+        ("LLM", 82, CYAN, "eq4", "1.9s"),
+        ("PE", 52, CRIMSON, "eq5", "2.2s"),
+    ]
+    eq_svg = []
+    bx = 706
+    for lbl, h, col, cls, dur in bands:
+        eq_svg.append(
+            f'    <rect x="{bx}" y="114" width="24" height="106" rx="5" fill="#070D1A" stroke="{BORDER_DIM}" stroke-width="1" />\n'
+            f'    <rect class="{cls}" x="{bx + 3}" y="{220 - h}" width="18" height="{h}" rx="3.5" fill="{col}" opacity="0.88" style="transform-origin: {bx + 12}px 220px; animation: {cls} {dur} ease-in-out infinite;" />\n'
+            f'    <text x="{bx + 12}" y="238" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="{TXT_SLATE}">{lbl}</text>'
+        )
+        bx += 42
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img" aria-label="Thenuda Sahas Live Cyber-Ops Console">
   <defs>
-    <linearGradient id="archBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0D0F14" />
-      <stop offset="100%" stop-color="#08090C" />
+    <linearGradient id="cBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#091022" />
+      <stop offset="100%" stop-color="#050811" />
     </linearGradient>
-    <linearGradient id="stageCard" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#13161E" />
-      <stop offset="100%" stop-color="#0C0E13" />
-    </linearGradient>
-    <linearGradient id="pulseBeam" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{CRIMSON}" stop-opacity="0" />
-      <stop offset="70%" stop-color="{CRIMSON_BRIGHT}" stop-opacity="0.95" />
-      <stop offset="100%" stop-color="{TXT_WHITE}" stop-opacity="1" />
-    </linearGradient>
-    <filter id="pktGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="2.2" result="b" />
+    <radialGradient id="eqGlow" cx="84%" cy="55%" r="34%">
+      <stop offset="0%" stop-color="{CYAN}" stop-opacity="0.16" />
+      <stop offset="60%" stop-color="{CRIMSON}" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="{CYAN}" stop-opacity="0" />
+    </radialGradient>
+    <filter id="cGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="b" />
       <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
     </filter>
-    <clipPath id="spineClip">
-      <rect x="110" y="68" width="740" height="16" />
+    <clipPath id="cClip">
+      <rect x="0.5" y="0.5" width="959" height="309" rx="14" />
     </clipPath>
     <style>
       .mono {{ font-family: {FONT_MONO}; }}
-      .sans {{ font-family: {FONT_SANS}; }}
-      .pkt {{ animation: flowAnim 5.5s linear infinite; }}
-      @keyframes flowAnim {{
-        0% {{ transform: translateX(-80px); }}
-        100% {{ transform: translateX(780px); }}
-      }}
+      .blink {{ animation: bl 1s step-end infinite; }}
+      .pulse {{ animation: pl 2.3s ease-in-out infinite; }}
+      @keyframes bl {{ 0%, 50% {{ opacity: 1; }} 51%, 100% {{ opacity: 0; }} }}
+      @keyframes pl {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+      @keyframes eq1 {{ 0%, 100% {{ transform: scaleY(0.95); }} 50% {{ transform: scaleY(0.55); }} }}
+      @keyframes eq2 {{ 0%, 100% {{ transform: scaleY(0.60); }} 50% {{ transform: scaleY(1.00); }} }}
+      @keyframes eq3 {{ 0%, 100% {{ transform: scaleY(0.85); }} 50% {{ transform: scaleY(0.45); }} }}
+      @keyframes eq4 {{ 0%, 100% {{ transform: scaleY(0.70); }} 50% {{ transform: scaleY(1.00); }} }}
+      @keyframes eq5 {{ 0%, 100% {{ transform: scaleY(0.90); }} 50% {{ transform: scaleY(0.50); }} }}
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="959" height="285" rx="12" fill="url(#archBg)" stroke="{RULE}" stroke-width="1" />
+  <g clip-path="url(#cClip)">
+    <rect width="960" height="310" fill="url(#cBg)" />
+    <rect width="960" height="310" fill="url(#eqGlow)" />
 
-  <rect x="24" y="18" width="4" height="14" rx="1" fill="{CRIMSON}" />
-  <text x="36" y="29" class="mono" font-size="11" font-weight="700" fill="{TXT_WHITE}" letter-spacing="1.2">DEFENSE-IN-DEPTH PIPELINE  //  11 OPEN-SOURCE SECURITY REPOS MAPPED</text>
-  <text x="936" y="29" text-anchor="end" class="mono" font-size="10" fill="{CRIMSON_BRIGHT}" letter-spacing="0.8">5 KILL-CHAIN STAGES</text>
+    <!-- Glass Header Bar -->
+    <rect x="0" y="0" width="960" height="42" fill="#0B1325" />
+    <line x1="0" y1="42" x2="960" y2="42" stroke="{BORDER}" stroke-width="1" />
 
-  <line x1="110" y1="76" x2="850" y2="76" stroke="{RULE_LIGHT}" stroke-width="1.5" />
-  <g clip-path="url(#spineClip)">
-    <rect class="pkt" x="110" y="74.5" width="72" height="3" rx="1.5" fill="url(#pulseBeam)" filter="url(#pktGlow)" />
+    <!-- Sleek Window Dots -->
+    <circle cx="24" cy="21" r="5" fill="{CRIMSON}" opacity="0.85" />
+    <circle cx="42" cy="21" r="5" fill="#334155" />
+    <circle cx="60" cy="21" r="5" fill="{CYAN}" opacity="0.85" />
+
+    <text x="480" y="25" text-anchor="middle" class="mono" font-size="11.5" fill="{TXT_SLATE}">thenuda@sec-ops: ~/arsenal  (zsh)</text>
+
+    <rect x="782" y="10" width="158" height="22" rx="11" fill="{CYAN_DIM}" stroke="{CYAN_BRD}" stroke-width="1" />
+    <circle class="pulse" cx="796" cy="21" r="3" fill="{CYAN_BRIGHT}" filter="url(#cGlow)" />
+    <text x="807" y="24.5" class="mono" font-size="9.5" font-weight="600" fill="{CYAN_BRIGHT}" letter-spacing="0.8">SEC SHELL [ONLINE]</text>
+
+    <!-- Left Console Output -->
+    <text x="34" y="78" class="mono" font-size="12.5" fill="{CYAN_BRIGHT}">thenuda@sec-ops</text>
+    <text x="156" y="78" class="mono" font-size="12.5" fill="{TXT_MUTED}">:~$</text>
+    <text x="184" y="78" class="mono" font-size="12.5" fill="{TXT_WHITE}">whoami --arsenal</text>
+    <line x1="34" y1="90" x2="646" y2="90" stroke="{BORDER_DIM}" stroke-width="1" />
+
+{chr(10).join(rows_svg)}
+
+    <line x1="34" y1="252" x2="646" y2="252" stroke="{BORDER_DIM}" stroke-width="1" />
+    <text x="34" y="282" class="mono" font-size="12.5" fill="{CYAN_BRIGHT}">thenuda@sec-ops</text>
+    <text x="156" y="282" class="mono" font-size="12.5" fill="{TXT_MUTED}">:~$</text>
+    <text x="184" y="282" class="mono" font-size="12.5" fill="{TXT_SLATE}">./monitor --live-defenses</text>
+    <rect class="blink" x="374" y="270" width="8.5" height="14.5" fill="{CRIMSON}" filter="url(#cGlow)" />
+
+    <!-- Right Animated Live Defense Monitor -->
+    <line x1="674" y1="58" x2="674" y2="290" stroke="{BORDER_DIM}" stroke-width="1" />
+    <text x="706" y="78" class="mono" font-size="10.5" font-weight="700" fill="{TXT_WHITE}" letter-spacing="1">DEFENSE TELEMETRY</text>
+    <text x="706" y="95" class="mono" font-size="9.5" fill="{TXT_MUTED}">5 ACTIVE SECURITY LAYERS</text>
+{chr(10).join(eq_svg)}
+    <text x="802" y="278" text-anchor="middle" class="mono" font-size="9.5" fill="{CYAN_BRIGHT}" letter-spacing="1">STATUS: ALL MODULES ARMED</text>
   </g>
 
-{chr(10).join(nodes_svg)}
+  <rect x="0.5" y="0.5" width="959" height="309" rx="14" fill="none" stroke="{BORDER}" stroke-width="1" />
 </svg>
 '''
 
 
 def build_flagship_card(
-    index: str,
+    num: str,
     tag: str,
     repo: str,
     lang: str,
     line1: str,
     line2: str,
     pills: list[str],
-    visual: str,
+    accent: str,
 ) -> str:
-    pill_svg = []
-    px = 22
+    is_red = accent == "crimson"
+    acc = CRIMSON if is_red else CYAN
+    acc_dim = CRIMSON_DIM if is_red else CYAN_DIM
+    acc_brd = CRIMSON_BRD if is_red else CYAN_BRD
+
+    lang_w = len(lang) * 6.8 + 26
+    lang_x = 444 - lang_w
+
+    pills_svg = []
+    px = 24
     for i, p in enumerate(pills):
-        pw = len(p) * 6.5 + 16
-        bg = CRIMSON_DIM if i == 0 else CARBON_VOID
-        brd = CRIMSON_BORDER if i == 0 else RULE
-        fg = CRIMSON_BRIGHT if i == 0 else TXT_MUTED
-        pill_svg.append(
-            f'  <rect x="{px:.0f}" y="128" width="{pw:.0f}" height="21" rx="4" fill="{bg}" stroke="{brd}" stroke-width="1" />\n'
-            f'  <text x="{px + pw / 2:.1f}" y="142" text-anchor="middle" class="mono" font-size="9.5" fill="{fg}">{escape(p)}</text>'
+        pw = len(p) * 6.7 + 18
+        bg = acc_dim if i == 0 else BG_ABYSS
+        brd = acc_brd if i == 0 else BORDER
+        fg = acc if i == 0 else TXT_SLATE
+        pills_svg.append(
+            f'  <rect x="{px:.0f}" y="114" width="{pw:.0f}" height="22" rx="6" fill="{bg}" stroke="{brd}" stroke-width="1" />\n'
+            f'  <text x="{px + pw / 2:.1f}" y="128.5" text-anchor="middle" class="mono" font-size="10" fill="{fg}">{escape(p)}</text>'
         )
-        px += pw + 7
+        px += pw + 8
 
-    # Crisp mini embedded technical schematic on right side of flagship card
-    if visual == "siem":
-        bars = [18, 32, 22, 46, 28, 56, 38, 26]
-        mini_items = []
-        for bi, bh in enumerate(bars):
-            bx = 342 + bi * 13
-            by = 110 - bh
-            col = CRIMSON_BRIGHT if bi == 5 else "#2B2F3A"
-            mini_items.append(
-                f'  <rect x="{bx}" y="{by}" width="8" height="{bh}" rx="2" fill="{col}" />'
-            )
-        mini = (
-            f'  <rect x="330" y="34" width="118" height="86" rx="8" fill="{CARBON_VOID}" stroke="{RULE}" stroke-width="1" />\n'
-            f'  <text x="342" y="48" class="mono" font-size="8" fill="{TXT_DIM}">ALERT STREAM</text>\n'
-            + "\n".join(mini_items)
-        )
-    else:
-        # AI firewall filter gate diagram
-        mini = f'''  <rect x="330" y="34" width="118" height="86" rx="8" fill="{CARBON_VOID}" stroke="{RULE}" stroke-width="1" />
-  <text x="342" y="48" class="mono" font-size="8" fill="{TXT_DIM}">PROMPT FILTER</text>
-  <line x1="342" y1="66" x2="380" y2="66" stroke="{TXT_MUTED}" stroke-width="1.3" />
-  <line x1="342" y1="82" x2="380" y2="82" stroke="{CRIMSON_BRIGHT}" stroke-width="1.5" />
-  <line x1="342" y1="98" x2="380" y2="98" stroke="{TXT_MUTED}" stroke-width="1.3" />
-  <rect x="382" y="56" width="14" height="52" rx="3" fill="{CRIMSON_DIM}" stroke="{CRIMSON_BRIGHT}" stroke-width="1.2" />
-  <line x1="398" y1="66" x2="436" y2="66" stroke="{TXT_SILVER}" stroke-width="1.3" />
-  <line x1="398" y1="98" x2="436" y2="98" stroke="{TXT_SILVER}" stroke-width="1.3" />
-  <text x="417" y="85" text-anchor="middle" class="mono" font-size="8" font-weight="700" fill="{CRIMSON_BRIGHT}">BLOCK</text>'''
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 196" width="468" height="196" role="img" aria-label="{escape(repo)}">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 178" width="468" height="178" role="img" aria-label="{escape(repo)}">
   <defs>
-    <linearGradient id="flBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#13161E" />
-      <stop offset="100%" stop-color="#0A0B0F" />
+    <linearGradient id="cGrad_{num}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E172B" />
+      <stop offset="100%" stop-color="#060A14" />
     </linearGradient>
+    <linearGradient id="tLine_{num}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{acc}" stop-opacity="0.9" />
+      <stop offset="55%" stop-color="{acc}" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="{acc}" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="cAura_{num}" cx="10%" cy="15%" r="48%">
+      <stop offset="0%" stop-color="{acc}" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="{acc}" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="cp_{num}">
+      <rect x="0.5" y="0.5" width="467" height="177" rx="13" />
+    </clipPath>
     <style>
       .mono {{ font-family: {FONT_MONO}; }}
       .sans {{ font-family: {FONT_SANS}; }}
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="467" height="195" rx="11" fill="url(#flBg)" stroke="{RULE}" stroke-width="1" />
-  <rect x="22" y="0.5" width="66" height="2" rx="1" fill="{CRIMSON_BRIGHT}" />
+  <g clip-path="url(#cp_{num})">
+    <rect width="468" height="178" fill="url(#cGrad_{num})" />
+    <rect width="468" height="178" fill="url(#cAura_{num})" />
+    <rect x="0" y="0.5" width="310" height="2" fill="url(#tLine_{num})" />
 
-  <text x="22" y="28" class="mono" font-size="10" font-weight="700" fill="{CRIMSON_BRIGHT}" letter-spacing="1">{escape(index)} // {escape(tag)}</text>
-  <text x="22" y="56" class="sans" font-size="20" font-weight="800" fill="{TXT_WHITE}">{escape(repo)}</text>
+    <!-- Eyebrow & Language Pill -->
+    <text x="24" y="30" class="mono" font-size="10" font-weight="700" fill="{acc}" letter-spacing="1.1">{escape(num)} // {escape(tag)}</text>
+    <rect x="{lang_x:.0f}" y="16" width="{lang_w:.0f}" height="22" rx="11" fill="{BG_ABYSS}" stroke="{BORDER_GLOW}" stroke-width="1" />
+    <circle cx="{lang_x + 12:.0f}" cy="27" r="3.2" fill="{acc}" />
+    <text x="{lang_x + 21:.0f}" y="30.5" class="mono" font-size="10.5" fill="{TXT_ICE}">{escape(lang)}</text>
 
-  <text x="22" y="84" class="sans" font-size="12" fill="{TXT_SILVER}">{escape(line1)}</text>
-  <text x="22" y="102" class="sans" font-size="12" fill="{TXT_MUTED}">{escape(line2)}</text>
+    <!-- Bold Title -->
+    <text x="24" y="58" class="sans" font-size="20" font-weight="800" fill="{TXT_WHITE}">{escape(repo)}</text>
 
-{mini}
+    <!-- Clean 2-Line Description -->
+    <text x="24" y="83" class="sans" font-size="12.5" fill="{TXT_SLATE}">{escape(line1)}</text>
+    <text x="24" y="101" class="sans" font-size="12.5" fill="{TXT_SLATE}">{escape(line2)}</text>
 
-{chr(10).join(pill_svg)}
+    <!-- Pills -->
+{chr(10).join(pills_svg)}
 
-  <line x1="22" y1="162" x2="446" y2="162" stroke="{RULE_DIM}" stroke-width="1" />
-  <text x="22" y="180" class="mono" font-size="10" fill="{TXT_DIM}">thenudasahas2008/{escape(repo)}  •  {escape(lang)}</text>
-  <text x="446" y="180" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="{CRIMSON_BRIGHT}">INSPECT ↗</text>
+    <!-- Footer Strip -->
+    <line x1="24" y1="147" x2="444" y2="147" stroke="{BORDER_DIM}" stroke-width="1" />
+    <text x="24" y="165" class="mono" font-size="10.5" fill="{TXT_MUTED}">thenudasahas2008/{escape(repo)}</text>
+    <text x="444" y="165" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="{acc}">Explore ↗</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="467" height="177" rx="13" fill="none" stroke="{BORDER}" stroke-width="1" />
 </svg>
 '''
 
 
-def build_bento_card(
-    index: str,
-    stage: str,
-    repo: str,
-    lang: str,
-    line1: str,
-    line2: str,
-    tags: list[str],
-) -> str:
-    tag_svg = []
-    tx = 18
-    for i, t in enumerate(tags):
-        tw = len(t) * 6.4 + 14
-        bg = CRIMSON_DIM if i == 0 else CARBON_VOID
-        brd = CRIMSON_BORDER if i == 0 else RULE
-        fg = CRIMSON_BRIGHT if i == 0 else TXT_MUTED
-        tag_svg.append(
-            f'  <rect x="{tx:.0f}" y="118" width="{tw:.0f}" height="20" rx="4" fill="{bg}" stroke="{brd}" stroke-width="1" />\n'
-            f'  <text x="{tx + tw / 2:.1f}" y="131.5" text-anchor="middle" class="mono" font-size="9.5" fill="{fg}">{escape(t)}</text>'
-        )
-        tx += tw + 6
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 182" width="310" height="182" role="img" aria-label="{escape(repo)}">
+def build_footer_wave() -> str:
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 112" width="960" height="112" role="img" aria-label="Thenuda Sahas Cyber Wave Footer">
   <defs>
-    <linearGradient id="bBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#12141B" />
-      <stop offset="100%" stop-color="#0A0B0F" />
+    <linearGradient id="fwBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080F1E" />
+      <stop offset="100%" stop-color="#050811" />
     </linearGradient>
+    <linearGradient id="waveCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{CYAN}" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="{CYAN_BRIGHT}" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="{CYAN}" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="waveRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{CRIMSON}" stop-opacity="0.08" />
+      <stop offset="50%" stop-color="{CRIMSON}" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="{CRIMSON}" stop-opacity="0.08" />
+    </linearGradient>
+    <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{CYAN}" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="{CYAN}" stop-opacity="0" />
+    </linearGradient>
+    <filter id="wGlow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <clipPath id="fwClip">
+      <rect x="0.5" y="0.5" width="959" height="111" rx="14" />
+    </clipPath>
     <style>
       .mono {{ font-family: {FONT_MONO}; }}
-      .sans {{ font-family: {FONT_SANS}; }}
+      .w1 {{ animation: slide1 9s linear infinite; }}
+      .w2 {{ animation: slide2 13s linear infinite; }}
+      @keyframes slide1 {{ from {{ transform: translateX(0px); }} to {{ transform: translateX(-480px); }} }}
+      @keyframes slide2 {{ from {{ transform: translateX(-480px); }} to {{ transform: translateX(0px); }} }}
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="309" height="181" rx="10" fill="url(#bBg)" stroke="{RULE}" stroke-width="1" />
-  <rect x="18" y="0.5" width="40" height="2" rx="1" fill="{CRIMSON}" />
+  <g clip-path="url(#fwClip)">
+    <rect width="960" height="112" fill="url(#fwBg)" />
 
-  <text x="18" y="27" class="mono" font-size="10" font-weight="700" fill="{CRIMSON_BRIGHT}" letter-spacing="0.9">{escape(index)} // {escape(stage)}</text>
-  <text x="292" y="27" text-anchor="end" class="mono" font-size="10" fill="{TXT_MUTED}">{escape(lang)}</text>
+    <!-- Animated Undulating Cyber Waves -->
+    <g class="w1">
+      <path d="M 0 82 Q 120 66 240 82 T 480 82 T 720 82 T 960 82 T 1200 82 T 1440 82 L 1440 112 L 0 112 Z" fill="url(#waveFill)" />
+      <path d="M 0 82 Q 120 66 240 82 T 480 82 T 720 82 T 960 82 T 1200 82 T 1440 82" fill="none" stroke="url(#waveCyan)" stroke-width="1.8" filter="url(#wGlow)" />
+    </g>
+    <g class="w2">
+      <path d="M 0 88 Q 120 102 240 88 T 480 88 T 720 88 T 960 88 T 1200 88 T 1440 88" fill="none" stroke="url(#waveRed)" stroke-width="1.4" />
+    </g>
 
-  <text x="18" y="54" class="sans" font-size="16.5" font-weight="700" fill="{TXT_WHITE}">{escape(repo)}</text>
-  <line x1="18" y1="65" x2="292" y2="65" stroke="{RULE_DIM}" stroke-width="1" />
+    <!-- Centered Minimalist Sign-Off -->
+    <text x="480" y="34" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="{TXT_WHITE}" letter-spacing="2">THENUDA SAHAS</text>
+    <text x="480" y="52" text-anchor="middle" class="mono" font-size="10" fill="{TXT_SLATE}" letter-spacing="1.4">CYBERSECURITY  <tspan fill="{CYAN}">◆</tspan>  SECURITY ENGINEERING  <tspan fill="{CRIMSON}">◆</tspan>  thenudasahas.site</text>
+  </g>
 
-  <text x="18" y="85" class="sans" font-size="11.5" fill="{TXT_SILVER}">{escape(line1)}</text>
-  <text x="18" y="102" class="sans" font-size="11.5" fill="{TXT_MUTED}">{escape(line2)}</text>
-
-{chr(10).join(tag_svg)}
-
-  <line x1="18" y1="149" x2="292" y2="149" stroke="{RULE_DIM}" stroke-width="1" />
-  <text x="18" y="167" class="mono" font-size="9.5" fill="{TXT_DIM}">thenudasahas2008/{escape(repo)}</text>
-  <text x="292" y="167" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="{CRIMSON_BRIGHT}">SOURCE ↗</text>
-</svg>
-'''
-
-
-def build_wide_utility_banner() -> str:
-    specs = ["Auto-Detection", "Standalone Windows .exe", "C# & Node.js", "Background Runner"]
-    spec_svg = []
-    sx = 524
-    for i, s in enumerate(specs):
-        sw = len(s) * 6.2 + 16
-        if sx + sw > 936:
-            break
-        bg = CRIMSON_DIM if i == 0 else CARBON_VOID
-        brd = CRIMSON_BORDER if i == 0 else RULE
-        fg = CRIMSON_BRIGHT if i == 0 else TXT_SILVER
-        spec_svg.append(
-            f'  <rect x="{sx:.0f}" y="44" width="{sw:.0f}" height="24" rx="5" fill="{bg}" stroke="{brd}" stroke-width="1" />\n'
-            f'  <text x="{sx + sw / 2:.1f}" y="59.5" text-anchor="middle" class="mono" font-size="9.5" fill="{fg}">{escape(s)}</text>'
-        )
-        sx += sw + 7
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 112" width="960" height="112" role="img" aria-label="DiscordAllQuestCompleter Featured Utility">
-  <defs>
-    <linearGradient id="uBg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#141720" />
-      <stop offset="100%" stop-color="#0B0C10" />
-    </linearGradient>
-    <style>
-      .mono {{ font-family: {FONT_MONO}; }}
-      .sans {{ font-family: {FONT_SANS}; }}
-    </style>
-  </defs>
-
-  <rect x="0.5" y="0.5" width="959" height="111" rx="11" fill="url(#uBg)" stroke="{RULE}" stroke-width="1" />
-  <rect x="0.5" y="18" width="3.5" height="76" rx="1.5" fill="{CRIMSON_BRIGHT}" />
-
-  <text x="24" y="28" class="mono" font-size="10" font-weight="700" fill="{CRIMSON_BRIGHT}" letter-spacing="1">06 // PINNED WINDOWS AUTOMATION UTILITY</text>
-  <text x="24" y="56" class="sans" font-size="20" font-weight="800" fill="{TXT_WHITE}">DiscordAllQuestCompleter</text>
-  <text x="24" y="79" class="sans" font-size="12.5" fill="{TXT_SILVER}">Standalone Windows desktop utility that automatically detects and completes Discord Quests with zero-setup execution.</text>
-
-  <!-- Right Spec Strip & Inspect Link -->
-{chr(10).join(spec_svg)}
-  <text x="936" y="94" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="{CRIMSON_BRIGHT}">github.com/thenudasahas2008/DiscordAllQuestCompleter  ↗</text>
-</svg>
-'''
-
-
-def build_tech_arsenal() -> str:
-    tracks = [
-        (
-            "01 // SECURITY & ANALYSIS",
-            ["Kali Linux", "Wireshark", "Packet Inspection", "PE Static Analysis", "SIEM Rules", "API WAF", "LLM Firewalls", "OSINT / ASM", "Honeytokens"],
-        ),
-        (
-            "02 // LANGUAGES & RUNTIMES",
-            ["Python 3", "TypeScript", "JavaScript", "Node.js", "C# (.NET)", "FastAPI", "React", "Bash", "PowerShell", "SQL"],
-        ),
-        (
-            "03 // INFRASTRUCTURE & LABS",
-            ["Linux Hardening", "Docker", "VMware Labs", "PostgreSQL", "Supabase", "Git & Actions", "Render Cloud", "Windows Internals"],
-        ),
-    ]
-
-    rows_svg = []
-    ry = 54
-    for heading, items in tracks:
-        chips = []
-        cx = 236
-        for i, item in enumerate(items):
-            cw = len(item) * 6.6 + 18
-            if cx + cw > 926:
-                break
-            is_first = i == 0
-            bg = CRIMSON_DIM if is_first else CARBON_VOID
-            brd = CRIMSON_BORDER if is_first else RULE
-            fg = CRIMSON_BRIGHT if is_first else TXT_SILVER
-            chips.append(
-                f'    <rect x="{cx:.0f}" y="{ry + 11}" width="{cw:.0f}" height="24" rx="5" fill="{bg}" stroke="{brd}" stroke-width="1" />\n'
-                f'    <text x="{cx + cw / 2:.1f}" y="{ry + 26.5}" text-anchor="middle" class="mono" font-size="10" fill="{fg}">{escape(item)}</text>'
-            )
-            cx += cw + 7
-
-        rows_svg.append(
-            f'''  <rect x="24" y="{ry}" width="912" height="46" rx="8" fill="{CARBON_PANEL}" stroke="{RULE}" stroke-width="1" />
-  <rect x="24" y="{ry + 11}" width="3" height="24" rx="1.5" fill="{CRIMSON}" />
-  <text x="40" y="{ry + 27}" class="mono" font-size="10.5" font-weight="700" fill="{TXT_WHITE}" letter-spacing="0.8">{escape(heading)}</text>
-{chr(10).join(chips)}'''
-        )
-        ry += 56
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 232" width="960" height="232" role="img" aria-label="Technical Arsenal and Security Lab Stack">
-  <defs>
-    <linearGradient id="arBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0D0F14" />
-      <stop offset="100%" stop-color="#08090C" />
-    </linearGradient>
-    <style>
-      .mono {{ font-family: {FONT_MONO}; }}
-    </style>
-  </defs>
-
-  <rect x="0.5" y="0.5" width="959" height="231" rx="12" fill="url(#arBg)" stroke="{RULE}" stroke-width="1" />
-
-  <rect x="24" y="18" width="4" height="14" rx="1" fill="{CRIMSON}" />
-  <text x="36" y="29" class="mono" font-size="11" font-weight="700" fill="{TXT_WHITE}" letter-spacing="1.2">TECHNICAL ARSENAL  //  SECURITY TOOLING, LANGUAGES &amp; LABS</text>
-  <text x="936" y="29" text-anchor="end" class="mono" font-size="10" fill="{TXT_MUTED}" letter-spacing="0.8">PRODUCTION STACK</text>
-
-{chr(10).join(rows_svg)}
-</svg>
-'''
-
-
-def build_dossier_footer() -> str:
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 78" width="960" height="78" role="img" aria-label="Thenuda Sahas Footer">
-  <defs>
-    <linearGradient id="fLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{CRIMSON}" stop-opacity="0" />
-      <stop offset="50%" stop-color="{CRIMSON_BRIGHT}" stop-opacity="0.85" />
-      <stop offset="100%" stop-color="{CRIMSON}" stop-opacity="0" />
-    </linearGradient>
-    <style>
-      .mono {{ font-family: {FONT_MONO}; }}
-    </style>
-  </defs>
-
-  <rect x="0.5" y="0.5" width="959" height="77" rx="10" fill="{CARBON_BASE}" stroke="{RULE}" stroke-width="1" />
-  <rect x="140" y="0.5" width="680" height="1.5" fill="url(#fLine)" />
-
-  <rect x="24" y="24" width="3" height="30" rx="1" fill="{CRIMSON}" />
-  <text x="38" y="37" class="mono" font-size="11.5" font-weight="700" fill="{TXT_WHITE}" letter-spacing="1.2">THENUDA SAHAS  //  @thenudasahas2008</text>
-  <text x="38" y="53" class="mono" font-size="10" fill="{TXT_MUTED}" letter-spacing="0.9">BREAK  •  ANALYZE  •  BUILD  •  DEFEND</text>
-
-  <text x="936" y="37" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="{CRIMSON_BRIGHT}" letter-spacing="0.8">thenudasahas.site</text>
-  <text x="936" y="53" text-anchor="end" class="mono" font-size="9.5" fill="{TXT_DIM}" letter-spacing="0.9">CYBERSECURITY &amp; SYSTEMS  •  SRI LANKA</text>
+  <rect x="0.5" y="0.5" width="959" height="111" rx="14" fill="none" stroke="{BORDER}" stroke-width="1" />
 </svg>
 '''
 
 
 def main() -> None:
     files = {
-        "hero-cyber-ops.svg": build_hero_cyber_ops(),
-        "defense-architecture.svg": build_defense_architecture(),
-        "flagship-sentinel-log.svg": build_flagship_card(
+        "hero-sentinel.svg": build_hero_sentinel(),
+        "live-console.svg": build_live_console(),
+        "card-sentinel-log.svg": build_flagship_card(
             "01",
-            "FLAGSHIP SIEM",
+            "SIEM PLATFORM",
             "sentinel-log",
             "Python",
-            "Security log intelligence platform and SIEM",
-            "with real-time threat rules & incident dossiers.",
+            "Security log intelligence platform and SIEM with real-time",
+            "threat detection rules and automated incident dossiers.",
             ["SIEM", "Threat Rules", "Real-Time"],
-            "siem",
+            "cyan",
         ),
-        "flagship-prompt-sentry.svg": build_flagship_card(
+        "card-prompt-sentry.svg": build_flagship_card(
             "02",
-            "FLAGSHIP AI FIREWALL",
+            "AI FIREWALL",
             "PromptSentry",
             "Python",
-            "AI security gateway and LLM firewall engineered",
-            "for live prompt injection & jailbreak defense.",
-            ["LLM Guard", "FastAPI", "Heuristics"],
-            "llm",
+            "AI security gateway and LLM firewall built for real-time",
+            "prompt injection filtering and jailbreak defense.",
+            ["LLM Guard", "FastAPI", "Defense"],
+            "crimson",
         ),
-        "bento-packet-sentry.svg": build_bento_card(
+        "card-packet-sentry.svg": build_flagship_card(
             "03",
             "NETWORK IDS",
             "packet-sentry-ids",
             "Python",
-            "Light-speed network packet analyzer and",
-            "anomaly intrusion detection engine.",
-            ["IDS", "Packet Audit", "TCP/IP"],
+            "Light-speed network packet analyzer and anomaly intrusion",
+            "detection system for real-time protocol inspection.",
+            ["Packet Audit", "IDS", "TCP/IP"],
+            "cyan",
         ),
-        "bento-mal-triage.svg": build_bento_card(
+        "card-quest-completer.svg": build_flagship_card(
             "04",
-            "PE TRIAGE",
-            "mal-triage-sandbox",
-            "Python",
-            "Static file & Portable Executable (PE) binary",
-            "inspector with 0-100 composite risk scoring.",
-            ["PE Analysis", "Static", "Verdicts"],
+            "WINDOWS UTILITY",
+            "DiscordAllQuestCompleter",
+            "C#",
+            "Standalone Windows desktop utility that automatically",
+            "detects and completes Discord Quests in the background.",
+            ["Windows", "Node.js", "Standalone"],
+            "crimson",
         ),
-        "bento-api-shield.svg": build_bento_card(
-            "05",
-            "API WAF",
-            "api-shield-waf",
-            "Python",
-            "Reverse proxy API gateway combining behavioral",
-            "rate limiting with WAF protection.",
-            ["WAF", "Proxy", "Rate Limiter"],
-        ),
-        "wide-quest-completer.svg": build_wide_utility_banner(),
-        "tech-arsenal.svg": build_tech_arsenal(),
-        "dossier-footer.svg": build_dossier_footer(),
+        "footer-wave.svg": build_footer_wave(),
     }
 
     for fname, content in files.items():

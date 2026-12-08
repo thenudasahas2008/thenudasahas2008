@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 112" width="960" height="112" role="img" aria-label="Thenuda Sahas Cyber Wave Footer">
+  <defs>
+    <linearGradient id="fwBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080F1E" />
+      <stop offset="100%" stop-color="#050811" />
+    </linearGradient>
+    <linearGradient id="waveCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.1" />
+    </linearGradient>
+    <linearGradient id="waveRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.08" />
+      <stop offset="50%" stop-color="#F43F5E" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.08" />
+    </linearGradient>
+    <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </linearGradient>
+    <filter id="wGlow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <clipPath id="fwClip">
+      <rect x="0.5" y="0.5" width="959" height="111" rx="14" />
+    </clipPath>
+    <style>
+      .mono { font-family: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
+      .w1 { animation: slide1 9s linear infinite; }
+      .w2 { animation: slide2 13s linear infinite; }
+      @keyframes slide1 { from { transform: translateX(0px); } to { transform: translateX(-480px); } }
+      @keyframes slide2 { from { transform: translateX(-480px); } to { transform: translateX(0px); } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#fwClip)">
+    <rect width="960" height="112" fill="url(#fwBg)" />
+
+    <!-- Animated Undulating Cyber Waves -->
+    <g class="w1">
+      <path d="M 0 82 Q 120 66 240 82 T 480 82 T 720 82 T 960 82 T 1200 82 T 1440 82 L 1440 112 L 0 112 Z" fill="url(#waveFill)" />
+      <path d="M 0 82 Q 120 66 240 82 T 480 82 T 720 82 T 960 82 T 1200 82 T 1440 82" fill="none" stroke="url(#waveCyan)" stroke-width="1.8" filter="url(#wGlow)" />
+    </g>
+    <g class="w2">
+      <path d="M 0 88 Q 120 102 240 88 T 480 88 T 720 88 T 960 88 T 1200 88 T 1440 88" fill="none" stroke="url(#waveRed)" stroke-width="1.4" />
+    </g>
+
+    <!-- Centered Minimalist Sign-Off -->
+    <text x="480" y="34" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF" letter-spacing="2">THENUDA SAHAS</text>
+    <text x="480" y="52" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8" letter-spacing="1.4">CYBERSECURITY  <tspan fill="#38BDF8">◆</tspan>  SECURITY ENGINEERING  <tspan fill="#F43F5E">◆</tspan>  thenudasahas.site</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="959" height="111" rx="14" fill="none" stroke="#1A2640" stroke-width="1" />
+</svg>
