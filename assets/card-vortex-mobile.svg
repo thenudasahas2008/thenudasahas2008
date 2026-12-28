@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 178" width="468" height="178" role="img" aria-label="VortexVPN-Mobile">
+  <defs>
+    <linearGradient id="cGrad_02" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E172B" />
+      <stop offset="100%" stop-color="#060A14" />
+    </linearGradient>
+    <linearGradient id="tLine_02" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.9" />
+      <stop offset="55%" stop-color="#F43F5E" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="cAura_02" cx="10%" cy="15%" r="48%">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="cp_02">
+      <rect x="0.5" y="0.5" width="467" height="177" rx="13" />
+    </clipPath>
+    <style>
+      .mono { font-family: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cp_02)">
+    <rect width="468" height="178" fill="url(#cGrad_02)" />
+    <rect width="468" height="178" fill="url(#cAura_02)" />
+    <rect x="0" y="0.5" width="310" height="2" fill="url(#tLine_02)" />
+
+    <text x="24" y="30" class="mono" font-size="10" font-weight="700" fill="#F43F5E" letter-spacing="1.1">02 // MOBILE NETWORK</text>
+    <rect x="377" y="16" width="67" height="22" rx="11" fill="#050811" stroke="#1A2640" stroke-width="1" />
+    <circle cx="389" cy="27" r="3.2" fill="#F43F5E" />
+    <text x="398" y="30.5" class="mono" font-size="10.5" fill="#E2E8F0">Kotlin</text>
+
+    <text x="24" y="58" class="sans" font-size="20" font-weight="800" fill="#FFFFFF">VortexVPN-Mobile</text>
+
+    <text x="24" y="83" class="sans" font-size="12.5" fill="#94A3B8">High-speed Android VPN client powered by Kotlin,</text>
+    <text x="24" y="101" class="sans" font-size="12.5" fill="#94A3B8">Jetpack Compose, Xray-core &amp; hev-socks5-tunnel.</text>
+
+  <rect x="24" y="114" width="58" height="22" rx="6" fill="#2C0B17" stroke="#6B1732" stroke-width="1" />
+  <text x="53.1" y="128.5" text-anchor="middle" class="mono" font-size="10" fill="#F43F5E">Kotlin</text>
+  <rect x="90" y="114" width="78" height="22" rx="6" fill="#050811" stroke="#1A2640" stroke-width="1" />
+  <text x="129.4" y="128.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">Xray-core</text>
+  <rect x="176" y="114" width="65" height="22" rx="6" fill="#050811" stroke="#1A2640" stroke-width="1" />
+  <text x="208.9" y="128.5" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8">Compose</text>
+
+    <line x1="24" y1="147" x2="444" y2="147" stroke="#131C31" stroke-width="1" />
+    <text x="24" y="165" class="mono" font-size="10.5" fill="#64748B">thenudasahas2008/VortexVPN-Mobile</text>
+    <text x="444" y="165" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#F43F5E">Synced 14m ago  •  Explore ↗</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="467" height="177" rx="13" fill="none" stroke="#1A2640" stroke-width="1" />
+</svg>

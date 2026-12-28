@@ -46,7 +46,7 @@ CRIMSON_DEEP = "#E11D48"
 CRIMSON_DIM = "#2C0B17"
 CRIMSON_BRD = "#6B1732"
 
-LANG_COLORS = [CYAN, CRIMSON, "#64748B", "#475569"]
+LANG_COLORS = [CYAN, CRIMSON, CYAN_BRIGHT, "#818CF8", "#64748B"]
 
 FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
 FONT_MONO = "'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace"
@@ -76,11 +76,21 @@ def fetch_graphql_profile() -> dict[str, Any]:
       user(login: $login) {
         createdAt
         followers { totalCount }
-        repositories(first: 40, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}) {
+        repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}) {
           totalCount
           nodes {
             name
+            description
+            stargazerCount
+            forkCount
+            pushedAt
             primaryLanguage { name }
+            languages(first: 6, orderBy: {field: SIZE, direction: DESC}) {
+              edges {
+                size
+                node { name }
+              }
+            }
             defaultBranchRef {
               target {
                 ... on Commit {
@@ -550,9 +560,17 @@ def build_telemetry_command(user: dict[str, Any], streak: dict[str, Any], events
     for r in user["repositories"]["nodes"]:
         if r["name"].lower() == USERNAME.lower():
             continue
-        pl = r.get("primaryLanguage")
-        if pl and pl.get("name"):
-            lang_counts[pl["name"]] = lang_counts.get(pl["name"], 0) + 1
+        edges = (r.get("languages") or {}).get("edges") or []
+        if edges:
+            for edge in edges:
+                lname = (edge.get("node") or {}).get("name")
+                lsize = edge.get("size") or 0
+                if lname and lsize > 0:
+                    lang_counts[lname] = lang_counts.get(lname, 0) + lsize
+        else:
+            pl = r.get("primaryLanguage")
+            if pl and pl.get("name"):
+                lang_counts[pl["name"]] = lang_counts.get(pl["name"], 0) + 1
         ref = r.get("defaultBranchRef")
         if ref and ref.get("target") and ref["target"].get("history"):
             for c in ref["target"]["history"].get("nodes") or []:
@@ -620,14 +638,14 @@ def build_telemetry_command(user: dict[str, Any], streak: dict[str, Any], events
 
     # Panel 03: Repository Stack Breakdown (x=24..474, y=268..444)
     tot_l = sum(lang_counts.values()) or 1
-    ranked = sorted(lang_counts.items(), key=lambda kv: kv[1], reverse=True)[:4]
+    ranked = sorted(lang_counts.items(), key=lambda kv: kv[1], reverse=True)[:5]
     top_l_txt = f"TOP: {ranked[0][0].upper()} ({ranked[0][1] / tot_l * 100:.0f}%)" if ranked else "N/A"
     bx, bw = 42.0, 414.0
     seg_x = bx
     segs = []
     rows_l = []
-    ry = 342
-    r_step = 32 if len(ranked) <= 3 else 25
+    ry = 337
+    r_step = 30 if len(ranked) <= 3 else (25 if len(ranked) == 4 else 21)
     for i, (ln, cnt) in enumerate(ranked):
         pct = (cnt / tot_l) * 100.0
         col = LANG_COLORS[i % len(LANG_COLORS)]
@@ -637,10 +655,10 @@ def build_telemetry_command(user: dict[str, Any], streak: dict[str, Any], events
         fw = max(6.0, (pct / 100.0) * 268.0)
         rows_l.append(
             f'    <circle cx="47" cy="{ry - 3.5}" r="3.3" fill="{col}" />\n'
-            f'    <text x="58" y="{ry}" class="mono" font-size="11.5" fill="{TXT_ICE}">{escape(ln)}</text>\n'
-            f'    <rect x="144" y="{ry - 7.5}" width="268" height="6.5" rx="3.25" fill="{BORDER_DIM}" />\n'
-            f'    <rect x="144" y="{ry - 7.5}" width="{fw:.1f}" height="6.5" rx="3.25" fill="{col}" />\n'
-            f'    <text x="456" y="{ry}" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="{col}">{pct:.0f}%</text>'
+            f'    <text x="58" y="{ry}" class="mono" font-size="11" fill="{TXT_ICE}">{escape(ln)}</text>\n'
+            f'    <rect x="148" y="{ry - 7.5}" width="264" height="6.5" rx="3.25" fill="{BORDER_DIM}" />\n'
+            f'    <rect x="148" y="{ry - 7.5}" width="{fw:.1f}" height="6.5" rx="3.25" fill="{col}" />\n'
+            f'    <text x="456" y="{ry}" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="{col}">{pct:.1f}%</text>'
         )
         ry += r_step
 
@@ -794,6 +812,162 @@ def build_telemetry_command(user: dict[str, Any], streak: dict[str, Any], events
 '''
 
 
+def build_flagship_card(
+    num: str,
+    tag: str,
+    repo: str,
+    lang: str,
+    line1: str,
+    line2: str,
+    pills: list[str],
+    accent: str,
+    stars: int = 0,
+    updated_rel: str = "active",
+) -> str:
+    is_red = accent == "crimson"
+    acc = CRIMSON if is_red else CYAN
+    acc_dim = CRIMSON_DIM if is_red else CYAN_DIM
+    acc_brd = CRIMSON_BRD if is_red else CYAN_BRD
+
+    lang_w = len(lang) * 6.8 + 26
+    lang_x = 444 - lang_w
+
+    pills_svg = []
+    px = 24
+    for i, p in enumerate(pills):
+        pw = len(p) * 6.7 + 18
+        bg = acc_dim if i == 0 else BG_ABYSS
+        brd = acc_brd if i == 0 else BORDER
+        fg = acc if i == 0 else TXT_SLATE
+        pills_svg.append(
+            f'  <rect x="{px:.0f}" y="114" width="{pw:.0f}" height="22" rx="6" fill="{bg}" stroke="{brd}" stroke-width="1" />\n'
+            f'  <text x="{px + pw / 2:.1f}" y="128.5" text-anchor="middle" class="mono" font-size="10" fill="{fg}">{escape(p)}</text>'
+        )
+        px += pw + 8
+
+    meta_right = f"★ {stars}  •  {updated_rel}  •  Explore ↗" if stars > 0 else f"Synced {updated_rel}  •  Explore ↗"
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 178" width="468" height="178" role="img" aria-label="{escape(repo)}">
+  <defs>
+    <linearGradient id="cGrad_{num}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E172B" />
+      <stop offset="100%" stop-color="#060A14" />
+    </linearGradient>
+    <linearGradient id="tLine_{num}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{acc}" stop-opacity="0.9" />
+      <stop offset="55%" stop-color="{acc}" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="{acc}" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="cAura_{num}" cx="10%" cy="15%" r="48%">
+      <stop offset="0%" stop-color="{acc}" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="{acc}" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="cp_{num}">
+      <rect x="0.5" y="0.5" width="467" height="177" rx="13" />
+    </clipPath>
+    <style>
+      .mono {{ font-family: {FONT_MONO}; }}
+      .sans {{ font-family: {FONT_SANS}; }}
+    </style>
+  </defs>
+
+  <g clip-path="url(#cp_{num})">
+    <rect width="468" height="178" fill="url(#cGrad_{num})" />
+    <rect width="468" height="178" fill="url(#cAura_{num})" />
+    <rect x="0" y="0.5" width="310" height="2" fill="url(#tLine_{num})" />
+
+    <text x="24" y="30" class="mono" font-size="10" font-weight="700" fill="{acc}" letter-spacing="1.1">{escape(num)} // {escape(tag)}</text>
+    <rect x="{lang_x:.0f}" y="16" width="{lang_w:.0f}" height="22" rx="11" fill="{BG_ABYSS}" stroke="{BORDER}" stroke-width="1" />
+    <circle cx="{lang_x + 12:.0f}" cy="27" r="3.2" fill="{acc}" />
+    <text x="{lang_x + 21:.0f}" y="30.5" class="mono" font-size="10.5" fill="{TXT_ICE}">{escape(lang)}</text>
+
+    <text x="24" y="58" class="sans" font-size="20" font-weight="800" fill="{TXT_WHITE}">{escape(repo)}</text>
+
+    <text x="24" y="83" class="sans" font-size="12.5" fill="{TXT_SLATE}">{escape(line1)}</text>
+    <text x="24" y="101" class="sans" font-size="12.5" fill="{TXT_SLATE}">{escape(line2)}</text>
+
+{chr(10).join(pills_svg)}
+
+    <line x1="24" y1="147" x2="444" y2="147" stroke="{BORDER_DIM}" stroke-width="1" />
+    <text x="24" y="165" class="mono" font-size="10.5" fill="{TXT_MUTED}">{escape(USERNAME)}/{escape(repo)}</text>
+    <text x="444" y="165" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="{acc}">{escape(meta_right)}</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="467" height="177" rx="13" fill="none" stroke="{BORDER}" stroke-width="1" />
+</svg>
+'''
+
+
+FLAGSHIP_SPECS = [
+    (
+        "card-vortex-pc.svg",
+        "01",
+        "SYSTEMS & VPN",
+        "VortexVPN-PC",
+        "Rust",
+        "Full-system Windows VPN client built with Rust +",
+        "Tauri v2, sing-box & Wintun zero-leak shield.",
+        ["Rust + Tauri", "sing-box", "Wintun"],
+        "cyan",
+    ),
+    (
+        "card-vortex-mobile.svg",
+        "02",
+        "MOBILE NETWORK",
+        "VortexVPN-Mobile",
+        "Kotlin",
+        "High-speed Android VPN client powered by Kotlin,",
+        "Jetpack Compose, Xray-core & hev-socks5-tunnel.",
+        ["Kotlin", "Xray-core", "Compose"],
+        "crimson",
+    ),
+    (
+        "card-cloud-ssd.svg",
+        "03",
+        "STORAGE ENGINE",
+        "cloud-ssd-drive",
+        "Python",
+        "Mount Google Drive as a real local Windows SSD",
+        "with pure M.2 RAM streaming & Union Pool.",
+        ["WinFsp", "RAM Stream", "16x Sync"],
+        "cyan",
+    ),
+    (
+        "card-prompt-sentry.svg",
+        "04",
+        "AI SECURITY",
+        "PromptSentry",
+        "Python",
+        "Production AI Security Gateway & LLM Firewall for",
+        "real-time prompt injection & jailbreak defense.",
+        ["LLM Firewall", "FastAPI", "OWASP AI"],
+        "crimson",
+    ),
+    (
+        "card-sentinel-log.svg",
+        "05",
+        "BLUE TEAM SIEM",
+        "sentinel-log",
+        "Python",
+        "Production Security Log Intelligence Platform &",
+        "SIEM engine with real-time threat detection rules.",
+        ["SIEM", "Detection", "Telemetry"],
+        "cyan",
+    ),
+    (
+        "card-recon-nexus.svg",
+        "06",
+        "ASM & OSINT",
+        "recon-nexus",
+        "Python",
+        "Attack Surface Management (ASM) & automated",
+        "OSINT reconnaissance framework for red/blue ops.",
+        ["OSINT", "ASM", "Recon"],
+        "crimson",
+    ),
+]
+
+
 def main() -> None:
     now = datetime.now(timezone.utc)
     user = fetch_graphql_profile()
@@ -804,10 +978,20 @@ def main() -> None:
     all_days = [d for w in weeks for d in w["contributionDays"]]
     streak = compute_streaks(all_days)
 
+    repo_map = {r["name"]: r for r in user["repositories"]["nodes"]}
+
     outputs = {
         "cyber-interceptor-grid.svg": build_drone_matrix(weeks, cal["totalContributions"], streak),
         "telemetry-command.svg": build_telemetry_command(user, streak, events, now),
     }
+
+    for fname, num, tag, repo, fallback_lang, l1, l2, pills, accent in FLAGSHIP_SPECS:
+        rmeta = repo_map.get(repo, {})
+        lang = (rmeta.get("primaryLanguage") or {}).get("name") or fallback_lang
+        stars = rmeta.get("stargazerCount") or 0
+        pushed = rmeta.get("pushedAt")
+        rel = f"{format_rel(pushed, now)} ago" if pushed else "active"
+        outputs[fname] = build_flagship_card(num, tag, repo, lang, l1, l2, pills, accent, stars, rel)
 
     for fname, content in outputs.items():
         (ASSETS_DIR / fname).write_text(content, encoding="utf-8")

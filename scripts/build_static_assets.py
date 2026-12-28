@@ -146,26 +146,26 @@ def build_hero_sentinel() -> str:
     <!-- MAIN IDENTITY BLOCK -->
     <g transform="translate(264, 58)">
       <!-- Glowing Status Pill -->
-      <rect x="0" y="0" width="276" height="26" rx="13" fill="{CYAN_DIM}" stroke="{CYAN_BRD}" stroke-width="1" />
+      <rect x="0" y="0" width="326" height="26" rx="13" fill="{CYAN_DIM}" stroke="{CYAN_BRD}" stroke-width="1" />
       <circle class="pulse" cx="15" cy="13" r="3.5" fill="{CYAN_BRIGHT}" filter="url(#glow)" />
-      <text x="27" y="17" class="mono" font-size="10.5" font-weight="600" fill="{CYAN_BRIGHT}" letter-spacing="1.2">OPERATOR // CYBERSECURITY</text>
+      <text x="27" y="17" class="mono" font-size="10.5" font-weight="600" fill="{CYAN_BRIGHT}" letter-spacing="1.1">OPERATOR // CYBERSECURITY &amp; SYSTEMS</text>
 
       <!-- Bold Luminous Display Title -->
       <text x="-2" y="84" class="sans" font-size="52" font-weight="800" fill="url(#titleGrad)" letter-spacing="2">THENUDA SAHAS</text>
 
       <!-- Clean Subtitle -->
-      <text x="0" y="114" class="sans" font-size="15.5" fill="{TXT_ICE}" opacity="0.92">Security Engineering  <tspan fill="{CYAN}">◆</tspan>  Network &amp; AI Defense  <tspan fill="{CRIMSON}">◆</tspan>  Automation</text>
+      <text x="0" y="114" class="sans" font-size="15.5" fill="{TXT_ICE}" opacity="0.92">Security Engineering  <tspan fill="{CYAN}">◆</tspan>  VPN &amp; Systems  <tspan fill="{CRIMSON}">◆</tspan>  AI Defense</text>
 
       <!-- 3 Restrained Glassmorphic Spec Pills -->
       <g transform="translate(0, 138)">
-        <rect x="0" y="0" width="176" height="32" rx="8" fill="{BG_CARD}" stroke="{CYAN_BRD}" stroke-width="1" />
-        <text x="88" y="20" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="{CYAN_BRIGHT}">PYTHON / NODE / C#</text>
+        <rect x="0" y="0" width="186" height="32" rx="8" fill="{BG_CARD}" stroke="{CYAN_BRD}" stroke-width="1" />
+        <text x="93" y="20" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="{CYAN_BRIGHT}">RUST • PYTHON • KOTLIN</text>
 
-        <rect x="188" y="0" width="186" height="32" rx="8" fill="{BG_CARD}" stroke="{CRIMSON_BRD}" stroke-width="1" />
-        <text x="281" y="20" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="{CRIMSON}">SIEM • IDS • WAF • LLM</text>
+        <rect x="198" y="0" width="184" height="32" rx="8" fill="{BG_CARD}" stroke="{CRIMSON_BRD}" stroke-width="1" />
+        <text x="290" y="20" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="{CRIMSON}">VPN • SIEM • WAF • LLM</text>
 
-        <rect x="386" y="0" width="166" height="32" rx="8" fill="{BG_CARD}" stroke="{BORDER_GLOW}" stroke-width="1" />
-        <text x="469" y="20" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="{TXT_WHITE}">thenudasahas.site</text>
+        <rect x="394" y="0" width="162" height="32" rx="8" fill="{BG_CARD}" stroke="{BORDER_GLOW}" stroke-width="1" />
+        <text x="475" y="20" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="{TXT_WHITE}">thenudasahas.site</text>
       </g>
     </g>
   </g>
@@ -178,9 +178,9 @@ def build_hero_sentinel() -> str:
 def build_live_console() -> str:
     rows = [
         ("operator", "Thenuda Sahas (@thenudasahas2008)", TXT_WHITE),
-        ("focus", "Defensive Security, Packet Analysis, SIEM & AI Firewalls", TXT_ICE),
-        ("languages", "Python, JavaScript, TypeScript, C#, Bash, PowerShell", CYAN_BRIGHT),
-        ("arsenal", "11 Open-Source Security Tools + 24/7 Automation Systems", TXT_ICE),
+        ("systems", "VortexVPN (Rust/Tauri & Kotlin/Xray) | Cloud SSD", CYAN_BRIGHT),
+        ("security", "PromptSentry LLM Firewall | SIEM | IDS | WAF | OSINT", TXT_ICE),
+        ("stack", "Rust, Python, Kotlin, TypeScript, Go, C#, Bash", TXT_ICE),
     ]
     rows_svg = []
     ry = 122
@@ -194,11 +194,11 @@ def build_live_console() -> str:
 
     # Live animated 5-band defense equalizer on right side of console
     bands = [
-        ("SIEM", 74, CYAN, "eq1", "2.1s"),
-        ("IDS", 58, CYAN_BRIGHT, "eq2", "1.7s"),
-        ("WAF", 66, CRIMSON, "eq3", "2.4s"),
-        ("LLM", 82, CYAN, "eq4", "1.9s"),
-        ("PE", 52, CRIMSON, "eq5", "2.2s"),
+        ("VPN", 82, CYAN, "eq1", "2.1s"),
+        ("SIEM", 70, CYAN_BRIGHT, "eq2", "1.7s"),
+        ("IDS", 60, CRIMSON, "eq3", "2.4s"),
+        ("WAF", 68, CYAN, "eq4", "1.9s"),
+        ("LLM", 86, CRIMSON, "eq5", "2.2s"),
     ]
     eq_svg = []
     bx = 706
@@ -426,7 +426,7 @@ def build_footer_wave() -> str:
 
     <!-- Centered Minimalist Sign-Off -->
     <text x="480" y="34" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="{TXT_WHITE}" letter-spacing="2">THENUDA SAHAS</text>
-    <text x="480" y="52" text-anchor="middle" class="mono" font-size="10" fill="{TXT_SLATE}" letter-spacing="1.4">CYBERSECURITY  <tspan fill="{CYAN}">◆</tspan>  SECURITY ENGINEERING  <tspan fill="{CRIMSON}">◆</tspan>  thenudasahas.site</text>
+    <text x="480" y="52" text-anchor="middle" class="mono" font-size="10" fill="{TXT_SLATE}" letter-spacing="1.4">CYBERSECURITY  <tspan fill="{CYAN}">◆</tspan>  SYSTEMS &amp; AI DEFENSE  <tspan fill="{CRIMSON}">◆</tspan>  thenudasahas.site</text>
   </g>
 
   <rect x="0.5" y="0.5" width="959" height="111" rx="14" fill="none" stroke="{BORDER}" stroke-width="1" />

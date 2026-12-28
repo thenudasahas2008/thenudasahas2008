@@ -48,7 +48,7 @@
 
     <!-- Centered Minimalist Sign-Off -->
     <text x="480" y="34" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#FFFFFF" letter-spacing="2">THENUDA SAHAS</text>
-    <text x="480" y="52" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8" letter-spacing="1.4">CYBERSECURITY  <tspan fill="#38BDF8">◆</tspan>  SECURITY ENGINEERING  <tspan fill="#F43F5E">◆</tspan>  thenudasahas.site</text>
+    <text x="480" y="52" text-anchor="middle" class="mono" font-size="10" fill="#94A3B8" letter-spacing="1.4">CYBERSECURITY  <tspan fill="#38BDF8">◆</tspan>  SYSTEMS &amp; AI DEFENSE  <tspan fill="#F43F5E">◆</tspan>  thenudasahas.site</text>
   </g>
 
   <rect x="0.5" y="0.5" width="959" height="111" rx="14" fill="none" stroke="#1A2640" stroke-width="1" />
